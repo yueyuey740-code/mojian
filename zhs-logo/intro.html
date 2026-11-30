@@ -1,4 +1,4 @@
-<title>开场动画 · Zenix / Heirloom</title>
+<title>开场动画 · Zenix / Noble</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Fraunces:opsz,wght@9..144,700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
 <style>
@@ -34,7 +34,7 @@ section{display:grid;gap:.9rem}
 <div class="wrap">
 <header style="display:grid;gap:.8rem">
   <p class="eyebrow">开场动画 · 纯代码绘制</p>
-  <h1>Zenix 与 Heirloom 的开场</h1>
+  <h1>Zenix 与 Noble 的开场</h1>
   <p class="lede">两段动画都参考了大公司片头和开机动画的手法，比如 Pixar 的弹跳挤压、Google 的弹性字母、Netflix 落定时的光束、PlayStation 开机时粒子汇聚、电影公司的金属扫光，但动作都是围绕自己的 logo 重新设计的。每一拍参考了谁，写在动画下面。</p>
 </header>
 
@@ -53,15 +53,15 @@ section{display:grid;gap:.9rem}
 </section>
 
 <section>
-  <p class="eyebrow">Heirloom · 种子落水，年轮荡开</p>
-  <h2>heirloom</h2>
-  <div class="stage"><svg id="svgH" viewBox="0 0 1600 900" role="img" aria-label="heirloom 开场动画"></svg></div>
-  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="6.2" step="0.01" value="0" aria-label="heirloom 动画进度"><output id="timeH">0.00s</output></div>
+  <p class="eyebrow">Noble · 种子落水，年轮荡开</p>
+  <h2>noble</h2>
+  <div class="stage"><svg id="svgH" viewBox="0 0 1600 900" role="img" aria-label="noble 开场动画"></svg></div>
+  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="6.2" step="0.01" value="0" aria-label="noble 动画进度"><output id="timeH">0.00s</output></div>
   <div class="beats">
     <div><b>0.0s</b><span>画面四周飘来几十粒微光，汇聚到中心，凝成绿色的种子。</span><i>PlayStation 开机动画里粒子汇聚成形</i></div>
     <div><b>1.1s</b><span>种子像落进水里，三圈年轮像水波一样荡开，先冲过头再收回到原位；还有一圈很淡的波纹一直散到消失。</span><i>水波和年轮的双关是自己的想法；冲过头再收回借了 iOS 动效里的弹簧手感</i></div>
     <div><b>2.8s</b><span>标志缩小、移到左边。</span><i>大多数品牌片头的收尾都是「图形让位给字标」</i></div>
-    <div><b>3.3s</b><span>heirloom 从左到右被擦亮显现，最后一道暖光从字面上扫过。</span><i>电影公司片头的金属扫光，这里换成柔和的暖色</i></div>
+    <div><b>3.3s</b><span>noble 从左到右被擦亮显现，最后一道暖光从字面上扫过。</span><i>电影公司片头的金属扫光，这里换成柔和的暖色</i></div>
   </div>
 </section>
 </div>
@@ -170,12 +170,12 @@ function buildZ(svg){
   };
 }
 
-/* ---------- Heirloom ---------- */
+/* ---------- Noble (tree rings) ---------- */
 function buildH(svg){
   svg.innerHTML="";
   el("rect",{width:1600,height:900,fill:"#F4EFE6"},svg);
   const COL="#5A3E2B", GREEN="#1F8A70", FS=180, BASE=520;
-  const chars=[..."heirloom"], w=measure(`700 ${FS}px Fraunces`,chars), total=w.reduce((a,b)=>a+b,0);
+  const chars=[..."noble"], w=measure(`700 ${FS}px Fraunces`,chars), total=w.reduce((a,b)=>a+b,0);
   const MARK_S=1.6, gap=70, markW=160*MARK_S, groupW=markW+gap+total, gx=800-groupW/2;
   const finalC={x:gx+markW/2,y:450}, startC={x:800,y:450}, S0=2.3;
   const defs=el("defs",{},svg);
