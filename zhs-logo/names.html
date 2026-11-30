@@ -1,0 +1,174 @@
+<title>Heirloom 与 Zenith House</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@600;700&family=Outfit:wght@500;600;700&family=Inter:wght@600;700&family=Space+Grotesk:wght@500;700&family=Unbounded:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@900&display=swap">
+<style>
+/* Layout: a designer's presentation board. Shared-stroke analysis first, then three proposals, each a 4-step derivation strip + final mark on light/dark tiles. */
+:root{
+  --bg:#F2F2EF; --panel:#FFFFFF; --ink:#16161A; --muted:#6B6B72; --line:#DEDED8;
+  --dark:#141418; --on-dark:#F4F4F6; --ghost:#C9C9CF; --hi:#FF5A36; --coin:#FFC83D;
+  --ga1:#5B5CFF; --ga2:#FF6A5C;
+  --f-display:"Unbounded","Space Grotesk",system-ui,sans-serif;
+  --f-head:"Space Grotesk","Noto Sans SC",system-ui,sans-serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F0F12; --panel:#18181D; --ink:#EDEDF0; --muted:#9A9AA3; --line:#2A2A31;
+  --dark:#050507; --on-dark:#F4F4F6; --ghost:#3A3A43; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F0F12; --panel:#18181D; --ink:#EDEDF0; --muted:#9A9AA3; --line:#2A2A31;
+  --dark:#050507; --on-dark:#F4F4F6; --ghost:#3A3A43; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:4.5rem}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+.lede{max-width:40em;color:var(--muted)}
+.eyebrow{font-family:var(--f-head);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+header{padding-top:3.5rem;display:grid;gap:1.2rem}
+header h1{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.02em}
+.method{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.method span{border:1px solid var(--line);padding:.35rem .75rem;border-radius:999px;font-size:.85rem;background:var(--panel)}
+.method b{font-family:var(--f-head);color:var(--hi);margin-right:.35rem}
+section{display:grid;gap:1.6rem}
+.sec-head{display:grid;gap:.6rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}
+.tag{font-family:var(--f-display);font-weight:800;color:var(--hi);margin-right:.5rem}
+svg{display:block}
+.shared{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem;display:grid;gap:.8rem;min-width:0}
+.card svg{width:100%;height:auto;max-width:220px;margin:0 auto}
+.card h3{font-size:1.05rem}
+.card p{font-size:.9rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem;display:grid;gap:.6rem;align-content:start}
+.step svg{width:100%;height:auto;aspect-ratio:1}
+.step p{font-size:.85rem;color:var(--muted)}
+.step p::before{counter-increment:s;content:counter(s) "  ";font-family:var(--f-head);font-weight:700;color:var(--ink)}
+.show{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem}
+.tile{border-radius:16px;display:grid;place-items:center;padding:2rem 1rem;gap:1rem;min-height:300px}
+.tile.light{background:#FAFAF8;color:#16161A;border:1px solid var(--line)}
+.tile.dark{background:var(--dark);color:var(--on-dark)}
+.lockup{display:flex;align-items:center;gap:1.1rem}
+.lockup svg{width:96px;height:96px}
+.word{display:grid;line-height:1}
+.word b{font-family:var(--f-display);font-weight:800;font-size:2.6rem;letter-spacing:.04em}
+.word small{font-family:var(--f-head);font-size:.72rem;letter-spacing:.42em;margin-top:.5rem;opacity:.7}
+.side{display:grid;gap:1rem}
+.apps{display:flex;gap:1rem;align-items:end;flex-wrap:wrap}
+.app{display:grid;gap:.35rem;justify-items:center;font-size:.72rem;color:var(--muted)}
+.app i{display:grid;place-items:center;border-radius:22%;width:72px;height:72px}
+.app i svg{width:70%;height:70%}.app i[style*="transparent"] svg{width:100%;height:100%}
+.app.s i{width:40px;height:40px}.app.xs i{width:24px;height:24px;border-radius:6px}
+.notes{display:grid;gap:.7rem;font-size:.92rem}
+.notes div{display:grid;grid-template-columns:5.5em 1fr;gap:.8rem}
+.notes dt{font-family:var(--f-head);font-weight:700;font-size:.8rem;letter-spacing:.06em;color:var(--muted);padding-top:.15rem}
+.notes dd{margin:0;min-width:0}
+dl{margin:0}
+.verdict{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--hi);border-radius:4px 14px 14px 4px;padding:1.4rem;display:grid;gap:.6rem}
+.verdict h2{font-size:1.4rem}
+.coin{fill:var(--coin)}
+.ghost{stroke:var(--ghost)}
+.ink{stroke:var(--ink)}
+.hiS{stroke:var(--hi)}
+.fillInk{fill:var(--ink)}
+@media (max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.show{grid-template-columns:1fr}.lockup svg{width:72px;height:72px}.word b{font-size:2rem}}
+@media (prefers-reduced-motion:no-preference){.tile.dark .spin{transform-origin:100px 100px;transform-box:view-box;animation:turn 1.2s cubic-bezier(.6,0,.2,1) .4s both}@keyframes turn{from{transform:rotate(-180deg)}to{transform:none}}}
+.vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem}.var{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem;display:grid;gap:.6rem;align-content:start}.var svg{width:100%;height:auto;aspect-ratio:1}.var figcaption{font-size:.8rem;color:var(--muted)}.var b{font-family:var(--f-head);color:var(--ink);margin-right:.2rem}
+.word b.cn{font-family:"Noto Sans SC",var(--f-body);font-weight:900;font-size:2.3rem;letter-spacing:.06em}.word b.cn.serif{font-family:"Noto Serif SC",serif}
+@media (max-width:760px){.word b.cn{font-size:1.55rem}}
+.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.logo{display:grid;gap:.9rem;min-width:0}
+.stage{border-radius:16px;min-height:280px;display:grid;place-items:center;padding:2rem 1rem;border:1px solid var(--line)}
+.lk{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:center}
+.lk svg{width:92px;height:92px;flex:none}
+.wm{line-height:1;white-space:nowrap}
+.logo h3{font-size:1.15rem;display:flex;gap:.5rem;align-items:baseline}
+.logo h3 span{font-family:var(--f-head);color:var(--hi);font-size:.9rem}
+.logo dl{display:grid;gap:.5rem;font-size:.9rem}
+.logo dl div{display:grid;grid-template-columns:4.5em 1fr;gap:.6rem}
+.logo dt{font-family:var(--f-head);font-weight:700;font-size:.78rem;color:var(--muted);padding-top:.15rem}
+.logo dd{margin:0;min-width:0}
+.minis{display:flex;gap:.6rem;align-items:center}
+.minis i{display:grid;place-items:center;width:44px;height:44px;border-radius:11px}
+.minis i svg{width:76%;height:76%}
+.minis i.t{width:26px;height:26px;border-radius:7px}
+@media (max-width:760px){.logos{grid-template-columns:1fr}.lk svg{width:72px;height:72px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="sD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="cg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5B5CFF"/><stop offset="1" stop-color="#3EE6C1"/></linearGradient>
+<linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+<mask id="kh" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"/><circle cx="100" cy="104" r="14" fill="#000"/><path d="M93 108 L88 142 H112 L107 108Z" fill="#000"/></mask>
+<mask id="zh" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"/><circle cx="100" cy="84" r="16" fill="#000"/></mask>
+<symbol id="h1" viewBox="0 0 200 200"><rect x="46" y="30" width="32" height="140" rx="3" fill="#8E1B2E"/><rect x="46" y="114" width="32" height="16" fill="url(#sD)"/><rect x="24" y="86" width="152" height="28" rx="3" fill="#D9A93A"/><rect x="104" y="86" width="18" height="28" fill="url(#sR)"/><rect x="122" y="30" width="32" height="140" rx="3" fill="#8E1B2E"/></symbol>
+<symbol id="h2" viewBox="0 0 200 200"><circle cx="100" cy="36" r="13" fill="none" stroke="currentColor" stroke-width="8"/><path d="M100 52 C148 52 166 84 166 112 C166 150 136 176 100 176 C64 176 34 150 34 112 C34 84 52 52 100 52Z" fill="currentColor" mask="url(#kh)"/></symbol>
+<symbol id="h3" viewBox="0 0 200 200"><path d="M52 58 H148 V112 Q148 152 100 172 Q52 152 52 112Z" fill="none" stroke="#D9A93A" stroke-width="6" stroke-linejoin="round"/><g fill="none" stroke="#D9A93A" stroke-width="7" stroke-linecap="round"><circle cx="100" cy="86" r="12"/><path d="M100 98 V146 M100 132 H112 M100 144 H110"/></g><g fill="#D9A93A"><path id="st" d="M100 20 l3.5 7 7.7 1.1 -5.6 5.4 1.3 7.7 -6.9 -3.6 -6.9 3.6 1.3 -7.7 -5.6 -5.4 7.7 -1.1Z"/><use href="#st" x="-32" y="9"/><use href="#st" x="32" y="9"/></g></symbol>
+<symbol id="h4" viewBox="0 0 200 200"><g fill="none" stroke-width="18"><circle cx="78" cy="100" r="46" stroke="#1F8A70"/><circle cx="122" cy="100" r="46" stroke="#D9A93A"/><path d="M87.6 55.0 A46 46 0 0 1 112.2 69.2" stroke="#1F8A70"/></g></symbol>
+<symbol id="z1" viewBox="0 0 200 200"><path d="M100 24 L168 92 V166 Q168 176 158 176 H42 Q32 176 32 166 V92Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round" mask="url(#zh)"/></symbol>
+<symbol id="z2" viewBox="0 0 200 200"><g fill="none" stroke="url(#cg)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M44 164 L100 116 L156 164"/><path d="M58 122 L100 86 L142 122"/><path d="M72 80 L100 56 L128 80"/></g><circle cx="100" cy="30" r="9" fill="#3EE6C1"/></symbol>
+<symbol id="z3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="66" r="18" fill="#E0573A"/><path d="M40 108 H160 L64 148 H136" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="z4" viewBox="0 0 200 200"><path d="M118 70 H150 L82 130 H50Z" fill="#A8240C"/><path d="M118 70 H150 L82 130 H50Z" fill="url(#f1)"/><rect x="46" y="40" width="108" height="30" fill="#F0441C"/><rect x="46" y="130" width="108" height="30" fill="#F0441C"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+  <p class="eyebrow">游戏小组英文名 · 标志提案</p>
+  <h1>Heirloom 与 Zenith House</h1>
+  <p class="lede">两个英文名各做了四个 logo，标志里不出现汉字。每个 logo 都借了一家公司「怎么设计」的手法，比如 Netflix 的折叠阴影、Apple 的剪影减法、NVIDIA 的图形加粗字标、电影公司的徽章、AI 品牌的渐变和交织，但图形本身都是从名字的意思推出来的。每个 logo 下面写了参考了谁、哪里不一样。</p>
+</header>
+<section>
+  <div class="sec-head"><p class="eyebrow">Heirloom · 传家宝</p><h2>Heirloom</h2><p class="lede">关键词：传家、织物（loom）、钥匙、家徽、戒指。适合偏叙事、有温度、有年代感的游戏。</p></div>
+  <div class="logos"><article class="logo">
+  <div class="stage" style="background:#F7F3EC;color:#16161A"><div class="lk"><svg viewBox="0 0 200 200" role="img" aria-label="织 · Woven H"><use href="#h1"/></svg><span class="wm" style="font-family:'Bebas Neue',sans-serif;font-size:3.4rem;letter-spacing:.04em;color:#8E1B2E">HEIRLOOM</span></div></div>
+  <h3><span>H1</span>织 · Woven H</h3>
+  <div class="minis"><i class="" style="background:#F7F3EC;color:#16161A"><svg viewBox="0 0 200 200"><use href="#h1"/></svg></i><i class="" style="background:#16161A;color:#fff"><svg viewBox="0 0 200 200"><use href="#h1"/></svg></i><i class="t" style="background:#8E1B2E;color:#fff"><svg viewBox="0 0 200 200"><use href="#h1"/></svg></i></div>
+  <dl><div><dt>创意</dt><dd>Heir<b>loom</b> 里的 loom 是织布机。H 由三条布带织成：金色横带压住左边那根竖带，又从右边那根下面穿过去，一上一下就是「织」。传家宝常常就是一块织物。</dd></div><div><dt>参考</dt><dd>Netflix 的 N 只用两处阴影，就让平面字母看起来像折起来的丝带。这里用同样的办法，只加两处阴影，就把穿插关系交代清楚。</dd></div><div><dt>不同之处</dt><dd>Netflix 做的是一条折叠的丝带，这里做的是三条布带的编织；配色用酒红和金，不用它的正红。</dd></div></dl>
+</article><article class="logo">
+  <div class="stage" style="background:#FFFFFF;color:#16161A"><div class="lk"><svg viewBox="0 0 200 200" role="img" aria-label="锁 · Locket"><use href="#h2"/></svg><span class="wm" style="font-family:Inter,sans-serif;font-weight:700;font-size:2.6rem;letter-spacing:-.03em">Heirloom</span></div></div>
+  <h3><span>H2</span>锁 · Locket</h3>
+  <div class="minis"><i class="" style="background:#FFFFFF;color:#16161A"><svg viewBox="0 0 200 200"><use href="#h2"/></svg></i><i class="" style="background:#16161A;color:#FFFFFF"><svg viewBox="0 0 200 200"><use href="#h2"/></svg></i><i class="t" style="background:#16161A;color:#FFFFFF"><svg viewBox="0 0 200 200"><use href="#h2"/></svg></i></div>
+  <dl><div><dt>创意</dt><dd>一个挂坠锁，正面挖出一个钥匙孔。传家宝要锁起来、要有钥匙才能打开，像游戏里的宝箱。</dd></div><div><dt>参考</dt><dd>Apple 的思路：一个实心剪影，只减掉一处（苹果被咬掉一口）。图形不带字母，单色，缩到多小都能认出来。</dd></div><div><dt>不同之处</dt><dd>形状、减掉的部位和含义都不一样，只借了「一个剪影 + 一处减法」的做法；字标用紧凑的无衬线粗体。</dd></div></dl>
+</article><article class="logo">
+  <div class="stage" style="background:#14213D;color:#D9A93A"><div class="lk"><svg viewBox="0 0 200 200" role="img" aria-label="徽 · Crest"><use href="#h3"/></svg><span class="wm" style="font-family:Cinzel,serif;font-weight:700;font-size:2.2rem;letter-spacing:.14em;color:#D9A93A">HEIRLOOM</span></div></div>
+  <h3><span>H3</span>徽 · Crest</h3>
+  <div class="minis"><i class="" style="background:#14213D;color:#D9A93A"><svg viewBox="0 0 200 200"><use href="#h3"/></svg></i><i class="" style="background:#FFFFFF;color:#14213D"><svg viewBox="0 0 200 200"><use href="#h3"/></svg></i><i class="t" style="background:#14213D;color:#D9A93A"><svg viewBox="0 0 200 200"><use href="#h3"/></svg></i></div>
+  <dl><div><dt>创意</dt><dd>家族盾徽里放一把钥匙，顶上三颗星代表三位组员。最直接地讲「名门望族」：家徽、传家钥匙、三个人。</dd></div><div><dt>参考</dt><dd>老牌电影公司的片头徽章，比如 Paramount 山峰上的一圈星、Warner Bros. 的盾形。金色细线配深蓝底、罗马大写衬线字，一看就有分量。</dd></div><div><dt>不同之处</dt><dd>没有山也没有字母盾，星星只有三颗、排成一个小拱形；中间是钥匙，不是字母。</dd></div></dl>
+</article><article class="logo">
+  <div class="stage" style="background:#FFFFFF;color:#16161A"><div class="lk"><svg viewBox="0 0 200 200" role="img" aria-label="环 · Bond"><use href="#h4"/></svg><span class="wm" style="font-family:Outfit,sans-serif;font-weight:600;font-size:2.7rem;letter-spacing:-.01em;color:#16161A">heirl<span style="color:#1F8A70">o</span><span style="color:#D9A93A">o</span>m</span></div></div>
+  <h3><span>H4</span>环 · Bond</h3>
+  <div class="minis"><i class="" style="background:#FFFFFF;color:#16161A"><svg viewBox="0 0 200 200"><use href="#h4"/></svg></i><i class="" style="background:#16161A;color:#fff"><svg viewBox="0 0 200 200"><use href="#h4"/></svg></i><i class="t" style="background:#16161A;color:#fff"><svg viewBox="0 0 200 200"><use href="#h4"/></svg></i></div>
+  <dl><div><dt>创意</dt><dd>Heirl<b>oo</b>m 中间的两个 o 变成两枚扣在一起的戒指，传家宝里最常见的就是戒指。两环互相穿过，也是「一代传一代」。字标里的两个 o 用同样的绿和金。</dd></div><div><dt>参考</dt><dd>AI 品牌常见的双色交织、圆环一笔连贯（比如 Meta 的环形标志、Copilot 的双色叠合）；把单词里的一个字母做成图形，是很多科技公司字标的手法。</dd></div><div><dt>不同之处</dt><dd>这里是两个独立的圆环真的扣在一起，有上下穿插，不是一条线绕成的环。</dd></div></dl>
+</article></div>
+</section>
+<section>
+  <div class="sec-head"><p class="eyebrow">Zenith House · 缩写 ZHS</p><h2>Zenith House</h2><p class="lede">关键词：天顶、最高处、房子（世家）、升级。缩写正好是 ZHS，前面 ZHS 页的十个标志也都能直接配这个名字用。</p></div>
+  <div class="logos"><article class="logo">
+  <div class="stage" style="background:#FFFFFF;color:#16161A"><div class="lk"><svg viewBox="0 0 200 200" role="img" aria-label="屋 · Apex House"><use href="#z1"/></svg><span class="wm" style="font-family:Inter,sans-serif;font-weight:700;font-size:2.4rem;letter-spacing:-.03em">Zenith House</span></div></div>
+  <h3><span>Z1</span>屋 · Apex House</h3>
+  <div class="minis"><i class="" style="background:#FFFFFF;color:#16161A"><svg viewBox="0 0 200 200"><use href="#z1"/></svg></i><i class="" style="background:#16161A;color:#FFFFFF"><svg viewBox="0 0 200 200"><use href="#z1"/></svg></i><i class="t" style="background:#16161A;color:#FFFFFF"><svg viewBox="0 0 200 200"><use href="#z1"/></svg></i></div>
+  <dl><div><dt>创意</dt><dd>一座房子（House），屋顶尖上挖出一个太阳。Zenith 是天顶，太阳升到正当头的那个位置。</dd></div><div><dt>参考</dt><dd>同样是 Apple 式的「实心剪影 + 一处减法」，圆角也做得很柔和，像 iOS 图标里的系统符号。</dd></div><div><dt>不同之处</dt><dd>房子加太阳是自己的组合；如果你们同时用 H2，Z1 和 H2 的手法会显得有点重复，二选一更好。</dd></div></dl>
+</article><article class="logo">
+  <div class="stage" style="background:#0B0B10;color:#FFFFFF"><div class="lk"><svg viewBox="0 0 200 200" role="img" aria-label="阶 · Rank Up"><use href="#z2"/></svg><span class="wm" style="font-family:Unbounded,sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:.06em;line-height:1.05">ZENITH<br>HOUSE</span></div></div>
+  <h3><span>Z2</span>阶 · Rank Up</h3>
+  <div class="minis"><i class="" style="background:#0B0B10;color:#fff"><svg viewBox="0 0 200 200"><use href="#z2"/></svg></i><i class="" style="background:#FFFFFF;color:#16161A"><svg viewBox="0 0 200 200"><use href="#z2"/></svg></i><i class="t" style="background:#0B0B10;color:#fff"><svg viewBox="0 0 200 200"><use href="#z2"/></svg></i></div>
+  <dl><div><dt>创意</dt><dd>三道向上的折角，是游戏里的段位军衔，往上一级一级升，最顶上一颗点就是天顶。三道折角也是三个人。</dd></div><div><dt>参考</dt><dd>NVIDIA 的组合方式：左边一个有能量感的图形，右边粗壮的全大写字标，整套靠一个强烈的颜色撑起来。颜色用 AI 品牌常见的冷色渐变（蓝紫到青）。</dd></div><div><dt>不同之处</dt><dd>图形是段位徽章，不是眼睛或螺旋；没有用 NVIDIA 的绿色。</dd></div></dl>
+</article><article class="logo">
+  <div class="stage" style="background:#F4EFE6;color:#16161A"><div class="lk"><svg viewBox="0 0 200 200" role="img" aria-label="日 · Zenith Sun"><use href="#z3"/></svg><span class="wm" style="font-family:Cinzel,serif;font-weight:700;font-size:1.9rem;letter-spacing:.16em">ZENITH HOUSE</span></div></div>
+  <h3><span>Z3</span>日 · Zenith Sun</h3>
+  <div class="minis"><i class="" style="background:#F4EFE6;color:#16161A"><svg viewBox="0 0 200 200"><use href="#z3"/></svg></i><i class="" style="background:#16161A;color:#F4EFE6"><svg viewBox="0 0 200 200"><use href="#z3"/></svg></i><i class="t" style="background:#16161A;color:#F4EFE6"><svg viewBox="0 0 200 200"><use href="#z3"/></svg></i></div>
+  <dl><div><dt>创意</dt><dd>圆形画面里，太阳高悬，下面的地平线一折就成了 Z。像电影片头里一轮升到最高处的太阳。</dd></div><div><dt>参考</dt><dd>A24 这类独立电影公司的极简，只用一两个元素；加上老电影公司常见的圆形徽章构图。</dd></div><div><dt>不同之处</dt><dd>没有用任何现有片头的山、地球或光芒；Z 藏在地平线里。</dd></div></dl>
+</article><article class="logo">
+  <div class="stage" style="background:#0B0B10;color:#FFFFFF"><div class="lk"><svg viewBox="0 0 200 200" role="img" aria-label="折 · Folded Z"><use href="#z4"/></svg><span class="wm" style="font-family:'Bebas Neue',sans-serif;font-size:3.6rem;letter-spacing:.06em;color:#F0441C">ZENITH HOUSE</span></div></div>
+  <h3><span>Z4</span>折 · Folded Z</h3>
+  <div class="minis"><i class="" style="background:#0B0B10;color:#fff"><svg viewBox="0 0 200 200"><use href="#z4"/></svg></i><i class="" style="background:#FFFFFF;color:#16161A"><svg viewBox="0 0 200 200"><use href="#z4"/></svg></i><i class="t" style="background:#0B0B10;color:#fff"><svg viewBox="0 0 200 200"><use href="#z4"/></svg></i></div>
+  <dl><div><dt>创意</dt><dd>一条红色带子折了两次，折成一个 Z。斜着的那段被压在后面，两头有折痕阴影。</dd></div><div><dt>参考</dt><dd>游戏公司常用的立体字母（比如 PlayStation 的 P 和 S 用透视叠出层次），配上 Netflix 式的高饱和红、窄长粗体字标。</dd></div><div><dt>不同之处</dt><dd>八个里最接近 Netflix 的一个，所以颜色特意用了偏橙的朱红，不用它的正红；字母是 Z 不是 N，折法也不一样。</dd></div></dl>
+</article></div>
+</section>
+<div class="verdict">
+  <p class="eyebrow">建议</p>
+  <h2>Heirloom 选 H1，Zenith House 选 Z2</h2>
+  <p>H1 织：只有 Heirloom 这个名字能做（loom 是织布机），想法独一份，酒红配金也有传家的味道。Z2 阶：「升到顶」最贴 Zenith 的意思，又是游戏里的段位符号，放在游戏开场和头像上都很醒目。如果更看重简洁，H2 锁和 Z1 屋是最「Apple」的两个，缩成 16 像素也能认。名字最后选 Zenith House 的话，也可以继续用 ZHS 页的 A 回旋，那样标志里同时藏着三位组员的首字母。</p>
+</div>
+</div>
