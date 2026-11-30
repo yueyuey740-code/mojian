@@ -1,0 +1,197 @@
+<title>Nobby 小诺</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<style>
+/* Layout: character sheet in Noble's world — cream paper, walnut brown, one green. Hero (live idle) + facts, origin, expressions, pixel version, usage. */
+:root{--bg:#F4EFE6;--panel:#FBF8F2;--ink:#3B2A1E;--muted:#7A6A5C;--line:#E2D8C8;--stage:#EFE7DA;--green:#1F8A70;
+  --f-display:"Fraunces","Noto Serif SC",Georgia,serif;--f-head:"Noto Serif SC","Fraunces",Georgia,serif;--f-body:"Noto Sans SC",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1511;--panel:#221C17;--ink:#F1E8DA;--muted:#B3A391;--line:#3A3027;--stage:#2A221C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1511;--panel:#221C17;--ink:#F1E8DA;--muted:#B3A391;--line:#3A3027;--stage:#2A221C;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.75;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 4rem}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:3.5rem}
+h1,h2,h3{font-family:var(--f-head);margin:0;line-height:1.2;text-wrap:balance;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--f-display);font-style:italic;font-size:.95rem;color:var(--green)}
+.lede{color:var(--muted);max-width:40em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:center}
+.hero-stage{background:var(--stage);border:1px solid var(--line);border-radius:20px;aspect-ratio:1;display:grid;place-items:center;max-width:100%}
+.hero-stage svg{width:72%;height:auto;overflow:visible}
+.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(3rem,9vw,5.5rem);letter-spacing:-.02em;line-height:1}
+.hero h1 small{font-family:var(--f-head);font-size:.36em;color:var(--muted);margin-left:.4em;letter-spacing:0}
+.facts{display:grid;gap:.5rem;margin-top:.6rem}
+.facts div{display:grid;grid-template-columns:5em 1fr;gap:.8rem;border-top:1px solid var(--line);padding-top:.5rem}
+.facts dt{font-family:var(--f-head);font-size:.82rem;color:var(--muted);padding-top:.15rem}
+.facts dd{margin:0;min-width:0}
+dl{margin:0}
+.moods{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
+.moods button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.35rem .85rem;cursor:pointer}
+.moods button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.moods button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+section{display:grid;gap:1.2rem}
+.sec-head{display:grid;gap:.4rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.origin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.9rem;display:grid;gap:.5rem;align-content:start;min-width:0}
+.card svg{width:100%;height:auto;aspect-ratio:1;background:var(--stage);border-radius:10px}
+.card h3{font-size:1rem}
+.card p{font-size:.86rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem}
+.pixel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
+.pixel .card svg{shape-rendering:crispEdges}
+.palette{display:flex;gap:.8rem;flex-wrap:wrap}
+.sw{display:grid;gap:.3rem;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sw i{display:block;width:72px;height:72px;border-radius:12px;border:1px solid var(--line)}
+.use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.row{display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:var(--muted)}
+.row svg{width:64px;height:64px;flex:none;overflow:visible}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:.55rem .8rem;color:var(--ink)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.origin{grid-template-columns:repeat(2,minmax(0,1fr))}.use{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){
+  .live .sway{animation:sway 3.2s ease-in-out infinite;transform-box:view-box;transform-origin:100px 214px}
+  .live .leaf{animation:leaf 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}
+  .live .eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+  .bowing .sway{animation:bow 2.4s ease-in-out infinite;transform-box:view-box;transform-origin:100px 214px}
+  .zz text{animation:zz 2.8s ease-in-out infinite}.zz text:nth-child(2){animation-delay:.7s}.zz text:nth-child(3){animation-delay:1.4s}
+}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes leaf{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes bow{0%,15%,85%,100%{transform:rotate(-20deg)}40%,60%{transform:rotate(0)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,6px)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-22px)}}
+</style>
+
+<div class="wrap">
+<section class="hero">
+  <div class="hero-stage"><svg id="heroSvg" viewBox="-12 -20 224 264" role="img" aria-label="小诺的形象"></svg></div>
+  <div style="display:grid;gap:.6rem;min-width:0">
+    <p class="eyebrow">the Noble mascot</p>
+    <h1>Nobby<small>小诺</small></h1>
+    <p class="lede">一颗戴着帽子的小橡果。橡树能活几百年，一棵大橡树就是从一颗橡果开始的，正好对应 Noble 年轮里「世代传承」的意思。外形和 logo 无关，只沿用 Noble 的胡桃棕、米白和一抹绿，以及那种安静、有教养的气质。</p>
+    <dl class="facts">
+      <div><dt>身份</dt><dd>Noble 的吉祥物，名门望族里年纪最小、最有礼貌的那一位。</dd></div>
+      <div><dt>性格</dt><dd>慢条斯理，见人先行礼；领结永远系得端端正正，帽子上那片小叶子藏不住情绪。</dd></div>
+      <div><dt>口头禅</dt><dd>「幸会。」</dd></div>
+      <div><dt>小秘密</dt><dd>心情好时头顶的叶子会翘起来，难过时会耷拉下去。</dd></div>
+    </dl>
+    <div class="moods" role="group" aria-label="切换表情">
+      <button aria-pressed="true" data-m="idle">待机</button><button aria-pressed="false" data-m="bow">行礼</button><button aria-pressed="false" data-m="happy">开心</button><button aria-pressed="false" data-m="proud">得意</button><button aria-pressed="false" data-m="think">思考</button><button aria-pressed="false" data-m="sleep">睡觉</button><button aria-pressed="false" data-m="sad">难过</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">from seed to gentleman</p><h2>小诺是怎么来的</h2></div>
+  <div class="origin" id="origin"></div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">palette</p><h2>配色</h2><p class="lede">全部来自 Noble 的 logo：胡桃棕、米白、那一点绿；再补一个浅木色当身体、一个淡粉当腮红。</p></div>
+  <div class="palette" id="palette"></div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">expressions</p><h2>七种状态</h2><p class="lede">靠眼睛、嘴、手和帽子上的叶子表达情绪。「行礼」是小诺的招牌动作。</p></div>
+  <div class="grid" id="moods"></div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">pixel</p><h2>16 × 16 像素小诺</h2><p class="lede">给游戏里和很小的头像用，四种颜色。</p></div>
+  <div class="pixel" id="pixel"></div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">in use</p><h2>使用示例</h2></div>
+  <div class="use">
+    <div class="card"><h3>欢迎页</h3><div class="row"><svg viewBox="-12 -20 224 264" class="bowing" id="u1" aria-hidden="true"></svg><span class="bubble">幸会，欢迎来到 Noble。</span></div></div>
+    <div class="card"><h3>成就解锁</h3><div class="row"><svg viewBox="-12 -20 224 264" class="live" id="u2" aria-hidden="true"></svg><span>小诺很得意：你通关了。</span></div></div>
+    <div class="card"><h3>夜间 / 空状态</h3><div class="row"><svg viewBox="-12 -20 224 264" class="live" id="u3" aria-hidden="true"></svg><span>小诺把帽子拉下来，睡着了。</span></div></div>
+  </div>
+</section>
+</div>
+
+<script>
+const C={brown:"#5A3E2B",dark:"#3B2A1E",hatch:"#7A5A44",wood:"#C99B6D",woodLight:"#DDB88F",cream:"#F4EFE6",green:"#1F8A70",greenLight:"#4FB394",cheek:"#E9A48C"};
+function nobby(m="idle"){
+  const tilt={idle:0,bow:20,happy:0,proud:-6,think:4,sleep:0,sad:5}[m];
+  const capDrop=m==="sleep"?14:0;
+  const leafRot={idle:0,bow:0,happy:-22,proud:-10,think:0,sleep:20,sad:70}[m];
+  const eyes={
+    idle:`<ellipse cx="86" cy="140" rx="5.5" ry="7"/><ellipse cx="114" cy="140" rx="5.5" ry="7"/><circle cx="88" cy="137" r="1.8" fill="#fff"/><circle cx="116" cy="137" r="1.8" fill="#fff"/>`,
+    bow:`<path d="M80 141 q6 5 12 0 M108 141 q6 5 12 0" fill="none" stroke="${C.dark}" stroke-width="3.5" stroke-linecap="round"/>`,
+    happy:`<path d="M80 143 q6 -9 12 0 M108 143 q6 -9 12 0" fill="none" stroke="${C.dark}" stroke-width="4" stroke-linecap="round"/>`,
+    proud:`<path d="M80 140 h12 M108 140 h12" stroke="${C.dark}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="86" cy="143" rx="5" ry="3.5"/><ellipse cx="114" cy="143" rx="5" ry="3.5"/><circle cx="114" cy="142" r="11" fill="none" stroke="#C9A44C" stroke-width="2.5"/><path d="M125 144 q8 14 2 30" fill="none" stroke="#C9A44C" stroke-width="1.6"/>`,
+    think:`<ellipse cx="89" cy="136" rx="5" ry="6.5"/><ellipse cx="117" cy="136" rx="5" ry="6.5"/>`,
+    sleep:`<path d="M80 142 q6 5 12 0 M108 142 q6 5 12 0" fill="none" stroke="${C.dark}" stroke-width="3.5" stroke-linecap="round"/>`,
+    sad:`<ellipse cx="86" cy="142" rx="5" ry="6"/><ellipse cx="114" cy="142" rx="5" ry="6"/><path d="M78 132 l12 4 M122 132 l-12 4" stroke="${C.dark}" stroke-width="3" stroke-linecap="round"/><path d="M120 152 q3 7 0 10 q-3 -3 0 -10z" fill="#7FB6E0"/>`
+  }[m];
+  const mouth={
+    idle:`<path d="M94 156 q6 5 12 0" fill="none" stroke="${C.dark}" stroke-width="3.5" stroke-linecap="round"/>`,
+    bow:`<path d="M94 156 q6 5 12 0" fill="none" stroke="${C.dark}" stroke-width="3.5" stroke-linecap="round"/>`,
+    happy:`<path d="M91 153 q9 14 18 0z" fill="${C.dark}"/>`,
+    proud:`<path d="M93 157 q8 3 15 -3" fill="none" stroke="${C.dark}" stroke-width="3.5" stroke-linecap="round"/>`,
+    think:`<circle cx="104" cy="157" r="3" fill="${C.dark}"/>`,
+    sleep:`<ellipse cx="100" cy="157" rx="3" ry="2.5" fill="${C.dark}"/>`,
+    sad:`<path d="M94 160 q6 -5 12 0" fill="none" stroke="${C.dark}" stroke-width="3.5" stroke-linecap="round"/>`
+  }[m];
+  const arms={
+    idle:`<path d="M56 150 q-12 8 -12 20 M144 150 q12 8 12 20"/>`,
+    bow:`<path d="M56 150 q-12 8 -12 20 M144 152 q-10 16 -36 22"/>`,
+    happy:`<path d="M56 146 q-16 -6 -20 -26 M144 146 q16 -6 20 -26"/>`,
+    proud:`<path d="M56 150 q-14 4 -4 18 M144 150 q14 4 4 18"/>`,
+    think:`<path d="M56 150 q-12 8 -12 20 M144 152 q2 -14 -26 2"/>`,
+    sleep:`<path d="M56 152 q-10 10 -8 20 M144 152 q10 10 8 20"/>`,
+    sad:`<path d="M56 154 q-8 12 -6 22 M144 154 q8 12 6 22"/>`
+  }[m];
+  const extra={
+    think:`<g fill="${C.brown}" opacity=".5"><circle cx="150" cy="96" r="4"/><circle cx="162" cy="82" r="5.5"/><circle cx="178" cy="64" r="7"/></g>`,
+    sleep:`<g class="zz" font-family="Fraunces" font-weight="700" fill="${C.brown}" opacity=".7"><text x="146" y="78" font-size="22">z</text><text x="160" y="60" font-size="17">z</text><text x="171" y="46" font-size="13">z</text></g>`,
+    happy:`<g fill="${C.green}" opacity=".7"><path d="M40 70 l4 -10 4 10 -4 4z"/><path d="M160 60 l3 -8 3 8 -3 3z"/></g>`
+  }[m]||"";
+  const hatch=[...Array(9)].map((_,k)=>`<path d="M${46+k*14} 62 l18 52"/><path d="M${154-k*14} 62 l-18 52"/>`).join("");
+  return `${extra}<g class="sway"><g transform="rotate(${tilt} 100 214)">
+   <ellipse cx="86" cy="214" rx="11" ry="5" fill="${C.dark}"/><ellipse cx="114" cy="214" rx="11" ry="5" fill="${C.dark}"/>
+   <g fill="none" stroke="${C.brown}" stroke-width="8" stroke-linecap="round">${arms}</g>
+   <path d="M100 212 C70 204 54 174 54 140 C54 116 72 102 100 102 C128 102 146 116 146 140 C146 174 130 204 100 212Z" fill="${C.wood}"/>
+   <path d="M66 128 C68 114 80 106 92 106" fill="none" stroke="${C.woodLight}" stroke-width="6" stroke-linecap="round"/>
+   <circle cx="78" cy="152" r="7" fill="${C.cheek}" opacity=".7"/><circle cx="122" cy="152" r="7" fill="${C.cheek}" opacity=".7"/>
+   <g class="eyes" fill="${C.dark}">${eyes}</g>${mouth}
+   <g transform="translate(100 182)"><path d="M0 0 L-16 -8 L-16 8Z M0 0 L16 -8 L16 8Z" fill="${C.green}"/><circle r="4.5" fill="${C.greenLight}"/></g>
+   <g transform="translate(0 ${capDrop})">
+    <defs><clipPath id="cap-${m}"><path d="M42 112 Q42 62 100 60 Q158 62 158 112 Q100 124 42 112Z"/></clipPath></defs>
+    <path d="M42 112 Q42 62 100 60 Q158 62 158 112 Q100 124 42 112Z" fill="${C.brown}"/>
+    <g clip-path="url(#cap-${m})" stroke="${C.hatch}" stroke-width="2.4" opacity=".75">${hatch}</g>
+    <path d="M42 112 Q100 124 158 112" fill="none" stroke="${C.dark}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M100 61 q2 -12 8 -18" fill="none" stroke="${C.dark}" stroke-width="6" stroke-linecap="round"/>
+    <g transform="rotate(${leafRot} 107 44)"><path class="leaf" d="M107 44 q6 -24 30 -26 q-4 24 -30 26z" fill="${C.green}"/><path d="M108 43 q10 -10 22 -20" stroke="${C.greenLight}" stroke-width="2" fill="none"/></g>
+   </g>
+  </g></g>`;
+}
+const LABEL={idle:["待机","安静地站着，轻轻左右摇晃，偶尔眨眼。"],bow:["行礼","招牌动作：一手放在胸前，深深鞠一躬。"],happy:["开心","眯眼大笑、举起双手，叶子翘起来。"],proud:["得意","戴上单片眼镜，下巴微抬，嘴角上扬。"],think:["思考","眼睛往上看，手托着下巴。"],sleep:["睡觉","帽子滑下来盖住半张脸，冒 z。"],sad:["难过","眉毛下垂，叶子耷拉，掉一滴眼泪。"]};
+const hero=document.getElementById("heroSvg");
+function setMood(m){hero.innerHTML=nobby(m);hero.setAttribute("class",m==="bow"?"bowing":"live");document.querySelectorAll(".moods button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m))}
+document.querySelectorAll(".moods button").forEach(b=>b.addEventListener("click",()=>setMood(b.dataset.m)));
+setMood("idle");
+const acornBody=`<path d="M100 212 C70 204 54 174 54 140 C54 116 72 102 100 102 C128 102 146 116 146 140 C146 174 130 204 100 212Z" fill="${C.wood}"/>`;
+const capOnly=`<path d="M42 112 Q42 62 100 60 Q158 62 158 112 Q100 124 42 112Z" fill="${C.brown}"/><path d="M100 61 q2 -12 8 -18" fill="none" stroke="${C.dark}" stroke-width="6" stroke-linecap="round"/>`;
+const ORIGIN=[
+ [acornBody+capOnly,"1 · 一颗橡果","圆润的果身，带纹理的帽子。大橡树都从这里开始。"],
+ [acornBody+capOnly+`<path d="M107 44 q6 -24 30 -26 q-4 24 -30 26z" fill="${C.green}"/>`,"2 · 长出一片叶子","帽顶冒出一片绿叶，用的是 Noble 种子的那抹绿。"],
+ [acornBody+capOnly+`<path d="M107 44 q6 -24 30 -26 q-4 24 -30 26z" fill="${C.green}"/><g fill="${C.dark}"><ellipse cx="86" cy="140" rx="5.5" ry="7"/><ellipse cx="114" cy="140" rx="5.5" ry="7"/></g><path d="M94 156 q6 5 12 0" fill="none" stroke="${C.dark}" stroke-width="3.5" stroke-linecap="round"/>`,"3 · 五官","两颗圆眼、一道浅笑，表情克制。"],
+ [nobby("idle"),"4 · 领结和手脚","系上绿色领结，名门的小绅士就完成了。"]
+];
+document.getElementById("origin").innerHTML=ORIGIN.map(([svg,h,p])=>`<div class="card"><svg viewBox="-12 -20 224 264" aria-hidden="true">${svg}</svg><h3>${h}</h3><p>${p}</p></div>`).join("");
+document.getElementById("palette").innerHTML=[["胡桃棕",C.brown],["深棕",C.dark],["浅木色",C.wood],["米白",C.cream],["种子绿",C.green],["腮红",C.cheek]].map(([n,c])=>`<div class="sw"><i style="background:${c}"></i>${n}<br>${c}</div>`).join("");
+document.getElementById("moods").innerHTML=Object.keys(LABEL).map(m=>`<div class="card"><svg viewBox="-12 -20 224 264" role="img" aria-label="小诺·${LABEL[m][0]}">${nobby(m)}</svg><h3>${LABEL[m][0]}</h3><p>${LABEL[m][1]}</p></div>`).join("");
+const PX={
+ idle:["........GG......","......K.GGG.....","....BBBKBB......","...BHBBBBHBB....","..BBBBHBBBBBB...","..KKKKKKKKKKK...","...WWWWWWWWW....","..WWDWWWWWDWW...","..WRWWWWWWWRW...","..WWWWDDWWWWW...","...WWWGWGWWW....","....WWWGWWW.....",".....WWWWW......","......WWW.......",".....D...D......","....DD...DD....."],
+ bow:["................","...........GG...","........BBKGG...","......BBBBBB....","....BBBBBHBBB...","...KKKKKKKKKKK..","....WWWWWWWWW...","...WDDWWWWDDWW..","...WRWWWWWWWRW..","...WWWWDDWWWWW..","....WWWGWGDDD...",".....WWWGWW.....","......WWWWW.....",".......WWW......","......D...D.....",".....DD...DD...."],
+ happy:["......GG.GG.....","......K.G.......","....BBBKBB......","...BHBBBBHBB....","..BBBBHBBBBBB...","D.KKKKKKKKKKK.D.",".D.WWWWWWWWW.D..","..WDWDWWWDWDW...","..WRWWWWWWWRW...","..WWWWDDDWWWW...","...WWWGWGWWW....","....WWWGWWW.....",".....WWWWW......","......WWW.......",".....D...D......","....DD...DD....."],
+ sleep:["............D...","..........D.....","....BBBKBB..D...","...BHBBBBHBB....","..BBBBHBBBBBB...","..BBBBBBBBBBB...","..KKKKKKKKKKK...","..WDDWWWWWDDW...","..WRWWWWWWWRW...","..WWWWWDWWWWW...","...WWWGWGWWW....","....WWWGWWW.....",".....WWWWW......","......WWW.......",".....D...D......","....DD...DD....."]
+};
+const PC={B:C.brown,H:C.hatch,K:C.dark,W:C.wood,D:C.dark,G:C.green,R:C.cheek};
+const pxSvg=g=>g.map((row,y)=>[...row].map((c,x)=>PC[c]?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PC[c]}"/>`:"").join("")).join("");
+const PXL={idle:"待机",bow:"行礼",happy:"开心",sleep:"睡觉"};
+document.getElementById("pixel").innerHTML=Object.keys(PX).map(k=>`<div class="card"><svg viewBox="-1 -1 18 18" role="img" aria-label="像素小诺·${PXL[k]}">${pxSvg(PX[k])}</svg><h3>${PXL[k]}</h3><p>16 × 16。</p></div>`).join("");
+document.getElementById("u1").innerHTML=nobby("bow");document.getElementById("u2").innerHTML=nobby("proud");document.getElementById("u3").innerHTML=nobby("sleep");
+</script>
