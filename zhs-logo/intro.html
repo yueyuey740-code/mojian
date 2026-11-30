@@ -42,12 +42,13 @@ section{display:grid;gap:.9rem}
   <p class="eyebrow">Zenix · 太阳跳上天顶</p>
   <h2>zenix</h2>
   <div class="stage"><svg id="svgZ" viewBox="0 0 1600 900" role="img" aria-label="zenix 开场动画"></svg></div>
-  <div class="bar"><button id="playZ">重播</button><input id="scrubZ" type="range" min="0" max="5.6" step="0.01" value="0" aria-label="zenix 动画进度"><output id="timeZ">0.00s</output></div>
+  <div class="bar"><button id="playZ">重播</button><input id="scrubZ" type="range" min="0" max="6.2" step="0.01" value="0" aria-label="zenix 动画进度"><output id="timeZ">0.00s</output></div>
   <div class="beats">
     <div><b>0.0s</b><span>zenix 五个字母依次弹出来，带一点回弹；i 上面没有点。</span><i>Google 字标动画里有弹性、像玩具的字母</i></div>
-    <div><b>0.9s</b><span>橙色太阳从左上方落下，在 z、e、n 头顶各跳一下，然后跳过 i、落到 x 上，被踩到的字母会被压扁再弹回。</span><i>Pixar 片头的挤压与拉伸；不同的是太阳不替换字母</i></div>
-    <div><b>2.5s</b><span>从 x 上蓄力起跳，一个大弧线飞回 i 的正上方；i 跟着往上伸一下，像在接它。</span><i>游戏开机动画的「蓄力、起跳」节奏</i></div>
-    <div><b>3.4s</b><span>太阳停在 i 上方很高的地方，就是「天顶」，压扁回弹，光圈扩散，一圈细光束向外一闪。</span><i>Netflix 片头落定时的光束爆开，只闪一下、很克制</i></div>
+    <div><b>0.9s</b><span>橙色太阳从画面上方落下，在 z、e、n 头顶各跳一下，跳过 i，落到 x 上；被踩到的字母压扁再弹回。</span><i>Pixar 片头的挤压与拉伸；太阳不替换字母</i></div>
+    <div><b>2.6s</b><span>从 x 上蓄力起跳，飞回 i 的正上方，停在很高的「天顶」；i 往上伸一下接住它。</span><i>游戏开机动画的「蓄力、起跳」节奏</i></div>
+    <div><b>3.7s</b><span>带着太阳的 i 从单词里跃出来，一边变大一边飞到最前面，成为图标；单词往右让位，原来的 i 上补了一个小橙点。</span><i>这一拍讲清楚「图标就是名字里的那个 i」</i></div>
+    <div><b>4.6s</b><span>图标落定，压扁回弹，一圈细光束向外一闪，光圈留下。</span><i>Netflix 片头落定时的光束爆开，只闪一下</i></div>
   </div>
 </section>
 
@@ -55,7 +56,7 @@ section{display:grid;gap:.9rem}
   <p class="eyebrow">Heirloom · 种子落水，年轮荡开</p>
   <h2>heirloom</h2>
   <div class="stage"><svg id="svgH" viewBox="0 0 1600 900" role="img" aria-label="heirloom 开场动画"></svg></div>
-  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="5.6" step="0.01" value="0" aria-label="heirloom 动画进度"><output id="timeH">0.00s</output></div>
+  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="6.2" step="0.01" value="0" aria-label="heirloom 动画进度"><output id="timeH">0.00s</output></div>
   <div class="beats">
     <div><b>0.0s</b><span>画面四周飘来几十粒微光，汇聚到中心，凝成绿色的种子。</span><i>PlayStation 开机动画里粒子汇聚成形</i></div>
     <div><b>1.1s</b><span>种子像落进水里，三圈年轮像水波一样荡开，先冲过头再收回到原位；还有一圈很淡的波纹一直散到消失。</span><i>水波和年轮的双关是自己的想法；冲过头再收回借了 iOS 动效里的弹簧手感</i></div>
@@ -79,71 +80,93 @@ const lerp=(a,b,x)=>a+(b-a)*x;
 const bump=(t,a,d)=>Math.sin(Math.PI*seg(t,a,a+d));
 function measure(font,chars){const c=document.createElement("canvas").getContext("2d");c.font=font;return chars.map(ch=>c.measureText(ch).width)}
 function rng(seed){return()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
-const DUR=5.6;
+const DUR=6.2;
 
 /* ---------- Zenix ---------- */
 function buildZ(svg){
   svg.innerHTML="";
-  const bg=el("rect",{width:1600,height:900,fill:"#FFFFFF",id:"zBg"},svg);
+  el("rect",{width:1600,height:900,fill:"#FFFFFF",id:"zBg"},svg);
   const ORANGE="#FF6A1F", INK="#16161A";
-  const FS=230, BASE=650, chars=[..."zenıx"], I=3;
+  const FS=180, chars=[..."zenıx"], I=3;
   const w=measure(`900 ${FS}px Rubik`,chars), total=w.reduce((a,b)=>a+b,0);
-  let x=800-total/2; const xs=[]; chars.forEach((c,i)=>{xs.push(x);x+=w[i]});
-  const xh=FS*.53, top=BASE-xh;
-  const SUN_R=40, IX=xs[I]+w[I]/2, SUN_Y=top-175;
+  const xs=[]; {let x=0; chars.forEach((c,i)=>{xs.push(x);x+=w[i]})}
+  const xh=FS*.53, SUN_R=30, GAP=110, K=1.3, iconH=xh+GAP+2*SUN_R, BASE=Math.round(450+K*iconH/2), top=BASE-xh;
+  const ix=xs[I]+w[I]/2, SUN_Y=top-GAP-SUN_R;
+  // final lockup: icon (the i, scaled K) in front of the word
+  const iconW=2*SUN_R*K, sp=100, lockW=iconW+sp+total;
+  const wordX0=800-total/2, wordX1=800-lockW/2+iconW+sp;
+  const iconCX=800-lockW/2+iconW/2, iconBaseY=BASE;   // icon sits on the word's baseline
   const defs=el("defs",{},svg);
   const glow=el("radialGradient",{id:"zGlow"},defs);
   el("stop",{offset:"0","stop-color":ORANGE,"stop-opacity":".32"},glow);el("stop",{offset:"1","stop-color":ORANGE,"stop-opacity":"0"},glow);
-  const halo=el("circle",{cx:IX,cy:SUN_Y,r:0,fill:"url(#zGlow)"},svg);
-  const rays=el("g",{stroke:ORANGE,"stroke-linecap":"round"},svg);
-  const rayEls=[...Array(12)].map(()=>el("line",{"stroke-width":5},rays));
-  const letters=chars.map((c,i)=>{const g=el("g",{},svg);const t=el("text",{x:xs[i],y:BASE,"font-family":"Rubik","font-weight":900,"font-size":FS,fill:INK},g);t.textContent=c;return g});
-  const pulse=el("circle",{cx:IX,cy:SUN_Y,fill:"none",stroke:ORANGE,"stroke-width":4},svg);
-  const ring=el("circle",{cx:IX,cy:SUN_Y,r:SUN_R+18,fill:"none",stroke:ORANGE,"stroke-width":6},svg);
-  const sun=el("ellipse",{fill:ORANGE},svg);
-  // hops on z, e, n, x (skips the i), then leaps back to the zenith above the i
+  const word=el("g",{},svg);
+  const letters=chars.map((c,i)=>{const g=el("g",{},word);const t=el("text",{x:xs[i],y:BASE,"font-family":"Rubik","font-weight":900,"font-size":FS,fill:INK},g);t.textContent=c;return g});
+  const smallDot=el("circle",{cx:ix,cy:top-FS*.13,r:FS*.075,fill:ORANGE},word);
+  // the travelling i (+ sun) — local coords match the word's i
+  const icon=el("g",{},svg);
+  const halo=el("circle",{cx:ix,cy:SUN_Y,r:0,fill:"url(#zGlow)"},icon);
+  const rays=el("g",{stroke:ORANGE,"stroke-linecap":"round"},icon);
+  const rayEls=[...Array(12)].map(()=>el("line",{"stroke-width":4},rays));
+  const iStem=el("g",{},icon);
+  const iTxt=el("text",{x:xs[I],y:BASE,"font-family":"Rubik","font-weight":900,"font-size":FS,fill:INK},iStem);iTxt.textContent="ı";
+  const pulse=el("circle",{cx:ix,cy:SUN_Y,fill:"none",stroke:ORANGE,"stroke-width":3},icon);
+  const ring=el("circle",{cx:ix,cy:SUN_Y,r:SUN_R+14,fill:"none",stroke:ORANGE,"stroke-width":4.5},icon);
+  const sun=el("ellipse",{fill:ORANGE},icon);
   const T0=.9, HOP=.34, order=[0,1,2,4];
   const hits=order.map((i,k)=>({i,t:T0+.25+k*HOP+(i===4?.12:0),x:xs[i]+w[i]/2,y:top-SUN_R}));
-  const start={t:T0,x:xs[0]-140,y:60};
+  const start={t:T0,x:xs[0]-140,y:-120};
   const last=hits[hits.length-1], leap={t:last.t+.16,dur:.72}, land={t:leap.t+leap.dur};
+  const SEP={a:land.t+.45,b:land.t+1.35}, ICON_LAND=SEP.b;
   function sunPos(t){
     if(t<start.t)return null;
     let a=start,b=hits[0];
     for(let k=0;k<hits.length;k++){if(t>=hits[k].t){a=hits[k];b=hits[k+1]||null}}
     if(b){const u=seg(t,a.t,b.t);
       if(a===start)return{x:lerp(a.x,b.x,u),y:lerp(a.y,b.y,eIn(u))};
-      const peak=Math.min(a.y,b.y)-(b.i===4?190:120);
+      const peak=Math.min(a.y,b.y)-(b.i===4?170:110);
       return{x:lerp(a.x,b.x,u),y:(1-u)*(1-u)*a.y+2*(1-u)*u*peak+u*u*b.y}}
     if(t<leap.t)return{x:last.x,y:last.y};
-    const u=eInOut(seg(t,leap.t,land.t)), c={x:last.x+60,y:SUN_Y-240};
-    return{x:(1-u)**2*last.x+2*(1-u)*u*c.x+u*u*IX,y:(1-u)**2*last.y+2*(1-u)*u*c.y+u*u*SUN_Y};
+    const u=eInOut(seg(t,leap.t,land.t)), c={x:last.x+50,y:SUN_Y-210};
+    return{x:(1-u)**2*last.x+2*(1-u)*u*c.x+u*u*ix,y:(1-u)**2*last.y+2*(1-u)*u*c.y+u*u*SUN_Y};
   }
   return function(t){
+    const m=eInOut(seg(t,SEP.a,SEP.b));
+    const wx=lerp(wordX0,wordX1,m);
+    word.setAttribute("transform",`translate(${wx} 0)`);
     letters.forEach((g,i)=>{const s=seg(t,.05+i*.09,.62+i*.09),k=t<.05+i*.09?0:eBack(s);
-      const cx=xs[i]+w[i]/2;
-      let sx=k,sy=k;
+      const cx=xs[i]+w[i]/2; let sx=k,sy=k;
       hits.forEach(h=>{if(h.i===i){const q=bump(t,h.t,.2)+(i===4?bump(t,leap.t-.14,.2)*.7:0);sx*=1+.08*q;sy*=1-.16*q}});
       if(i===I){const st=bump(t,land.t-.2,.2), sq=bump(t,land.t,.24);sy*=1+.12*st-.1*sq;sx*=1-.04*st+.05*sq}
       g.setAttribute("transform",`translate(${cx} ${BASE}) scale(${sx} ${sy}) translate(${-cx} ${-BASE})`);
       g.setAttribute("opacity",clamp(s*3))});
+    // small orange dot appears on the word's i once the icon has left
+    const ds=seg(t,SEP.a+.55,SEP.a+.95);
+    smallDot.setAttribute("transform",`translate(${ix} ${top-FS*.13}) scale(${t<SEP.a+.55?0:eBack(ds)}) translate(${-ix} ${-(top-FS*.13)})`);
+    // icon group: identity on the word's i, then lifts out to the front and grows
+    const ox=wordX0+ix, oy=BASE;                             // where the word's i sits before separation
+    const tx=lerp(ox,iconCX,m), ty=lerp(oy,iconBaseY,m) - Math.sin(Math.PI*m)*90, sc=lerp(1,K,m);
+    icon.setAttribute("transform",`translate(${tx} ${ty}) scale(${sc}) translate(${-ix} ${-BASE})`);
+    iStem.setAttribute("opacity",t<SEP.a?0:1);
+    const sq=bump(t,ICON_LAND,.26);
+    iStem.setAttribute("transform",`translate(${ix} ${BASE}) scale(${1+.08*sq} ${1-.12*sq}) translate(${-ix} ${-BASE})`);
     const p=sunPos(t);
     if(!p){sun.setAttribute("opacity",0)}else{
       sun.setAttribute("opacity",1);
       let rx=SUN_R,ry=SUN_R;
       hits.forEach(h=>{const b=bump(t,h.t-.04,.14);rx*=1+.22*b;ry*=1-.25*b});
-      const lb=bump(t,land.t-.03,.24);rx*=1+.25*lb;ry*=1-.28*lb;
+      const lb=bump(t,land.t-.03,.24)+bump(t,ICON_LAND,.26)*.8;rx*=1+.25*lb;ry*=1-.28*lb;
       const air=t>leap.t&&t<land.t?Math.sin(Math.PI*seg(t,leap.t,land.t)):0;ry*=1+.12*air;rx*=1-.08*air;
       sun.setAttribute("cx",p.x);sun.setAttribute("cy",p.y+(SUN_R-ry));sun.setAttribute("rx",rx);sun.setAttribute("ry",ry);
     }
-    const pu=seg(t,land.t,land.t+1);
-    pulse.setAttribute("r",SUN_R+130*eOut(pu));pulse.setAttribute("opacity",t<land.t?0:.55*(1-pu));
-    ring.setAttribute("opacity",.3*eOut(seg(t,land.t+.25,land.t+.8)));
-    halo.setAttribute("r",180*eOut(seg(t,land.t,land.t+.9)));
-    const rs=seg(t,land.t,land.t+.55);
-    rayEls.forEach((L,k)=>{const a=k/12*Math.PI*2+.13, r0=SUN_R+22+95*eOut(rs), r1=r0+lerp(64,10,rs);
-      L.setAttribute("x1",IX+Math.cos(a)*r0);L.setAttribute("y1",SUN_Y+Math.sin(a)*r0);
-      L.setAttribute("x2",IX+Math.cos(a)*r1);L.setAttribute("y2",SUN_Y+Math.sin(a)*r1);
-      L.setAttribute("opacity",t<land.t?0:(1-rs)*.8)});
+    const pu=seg(t,land.t,land.t+.8);
+    pulse.setAttribute("r",SUN_R+70*eOut(pu));pulse.setAttribute("opacity",t<land.t?0:.5*(1-pu));
+    ring.setAttribute("opacity",.32*eOut(seg(t,ICON_LAND+.2,ICON_LAND+.7)));
+    halo.setAttribute("r",120*eOut(seg(t,ICON_LAND,ICON_LAND+.9)));
+    const rs=seg(t,ICON_LAND,ICON_LAND+.55);
+    rayEls.forEach((L,k)=>{const a=k/12*Math.PI*2+.13, r0=SUN_R+16+60*eOut(rs), r1=r0+lerp(44,8,rs);
+      L.setAttribute("x1",ix+Math.cos(a)*r0);L.setAttribute("y1",SUN_Y+Math.sin(a)*r0);
+      L.setAttribute("x2",ix+Math.cos(a)*r1);L.setAttribute("y2",SUN_Y+Math.sin(a)*r1);
+      L.setAttribute("opacity",t<ICON_LAND?0:(1-rs)*.8)});
   };
 }
 

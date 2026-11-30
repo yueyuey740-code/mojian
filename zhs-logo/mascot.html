@@ -1,0 +1,186 @@
+<title>Nix 小尼</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<style>
+/* Layout: character sheet. Hero (live idle animation + intro), then origin, expression grid, pixel version, usage. Character colors are fixed brand colors; page chrome follows the viewer theme. */
+:root{--bg:#F6F4F0;--panel:#FFFFFF;--ink:#16161A;--muted:#6B6B72;--line:#E3E0DA;--sun:#FF6A1F;--cheek:#FFB48C;--stage:#FFF7F0;
+  --f-display:"Rubik","Space Grotesk",system-ui,sans-serif;--f-head:"Space Grotesk","Noto Sans SC",system-ui,sans-serif;--f-body:"Noto Sans SC",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111114;--panel:#1A1A1F;--ink:#EDEDF0;--muted:#9A9AA3;--line:#2B2B32;--stage:#1F1A17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111114;--panel:#1A1A1F;--ink:#EDEDF0;--muted:#9A9AA3;--line:#2B2B32;--stage:#1F1A17;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.7;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 4rem}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:3.5rem}
+h1,h2,h3{font-family:var(--f-head);margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+.eyebrow{font-family:var(--f-head);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:40em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:center}
+.hero-stage{background:var(--stage);border:1px solid var(--line);border-radius:20px;aspect-ratio:1;display:grid;place-items:center;max-width:100%}
+.hero-stage svg{width:70%;height:auto}
+.hero h1{font-family:var(--f-display);font-weight:900;font-size:clamp(3rem,9vw,5.5rem);letter-spacing:-.02em;line-height:1}
+.hero h1 small{font-family:var(--f-body);font-weight:700;font-size:.38em;color:var(--muted);margin-left:.4em;letter-spacing:0}
+.facts{display:grid;gap:.5rem;margin-top:.6rem}
+.facts div{display:grid;grid-template-columns:5em 1fr;gap:.8rem;border-top:1px solid var(--line);padding-top:.5rem}
+.facts dt{font-family:var(--f-head);font-weight:700;font-size:.8rem;color:var(--muted);padding-top:.15rem}
+.facts dd{margin:0;min-width:0}
+dl{margin:0}
+.moods{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
+.moods button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.35rem .85rem;cursor:pointer}
+.moods button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.moods button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+section{display:grid;gap:1.2rem}
+.sec-head{display:grid;gap:.5rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.origin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.9rem;display:grid;gap:.5rem;align-content:start;min-width:0}
+.card svg{width:100%;height:auto;aspect-ratio:1;background:var(--stage);border-radius:10px}
+.card h3{font-size:1rem}
+.card p{font-size:.86rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem}
+.pixel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
+.pixel .card svg{image-rendering:pixelated;shape-rendering:crispEdges}
+.use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.chip{display:flex;align-items:center;gap:.8rem}
+.chip svg{width:56px;height:56px;border-radius:50%;background:var(--stage);flex:none}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:.55rem .8rem;font-size:.9rem}
+.loader{display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:var(--muted)}
+.loader svg{width:64px;height:64px;background:none}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.origin{grid-template-columns:repeat(2,minmax(0,1fr))}.use{grid-template-columns:1fr}}
+/* live motion */
+@media (prefers-reduced-motion:no-preference){
+  .live .head{animation:float 2.4s ease-in-out infinite}
+  .live .eyes{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}
+  .live .body{animation:breathe 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  .hop .head{animation:hopHead .9s cubic-bezier(.3,0,.3,1) infinite}
+  .hop .body{animation:hopBody .9s cubic-bezier(.3,0,.3,1) infinite;transform-box:fill-box;transform-origin:50% 100%}
+  .zz text{animation:zz 2.6s ease-in-out infinite}
+  .zz text:nth-child(2){animation-delay:.6s}.zz text:nth-child(3){animation-delay:1.2s}
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.97)}}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes hopHead{0%,100%{transform:translateY(0)}45%{transform:translateY(-34px)}}
+@keyframes hopBody{0%,100%{transform:scale(1.08,.86)}20%{transform:scale(1,1)}45%{transform:translateY(-14px)}70%{transform:scale(1,1)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,6px)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-22px)}}
+</style>
+
+<div class="wrap">
+<section class="hero">
+  <div class="hero-stage"><svg id="heroSvg" viewBox="-12 -36 224 280" role="img" aria-label="小尼的形象"></svg></div>
+  <div style="display:grid;gap:.6rem;min-width:0">
+    <p class="eyebrow">Zenix 小组的虚拟形象</p>
+    <h1>Nix<small>小尼</small></h1>
+    <p class="lede">名字取自 ze<b>nix</b>。小尼就是 logo 里那个 i 活了过来：黑色的竖笔是身体，橙色的太阳是脑袋。脑袋永远飘在身体上方一点点，和 logo 里「点高高悬在 i 上」是同一个设计。</p>
+    <dl class="facts">
+      <div><dt>身份</dt><dd>Zenix 的吉祥物、游戏里的引导员、群聊里的表情包。</dd></div>
+      <div><dt>性格</dt><dd>精力旺盛，爱蹦，遇到难题会把脑袋飘得更高去「看远一点」。</dd></div>
+      <div><dt>口头禅</dt><dd>「冲到天顶！」</dd></div>
+      <div><dt>小秘密</dt><dd>睡着的时候脑袋会掉下来落在身体上，变回一个普通的 i。</dd></div>
+    </dl>
+    <div class="moods" role="group" aria-label="切换表情">
+      <button aria-pressed="true" data-m="idle">待机</button><button aria-pressed="false" data-m="happy">开心</button><button aria-pressed="false" data-m="hop">蹦跳</button><button aria-pressed="false" data-m="think">思考</button><button aria-pressed="false" data-m="sleep">睡觉</button><button aria-pressed="false" data-m="fired">燃起来</button><button aria-pressed="false" data-m="sad">出 bug 了</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">从 logo 到角色</p><h2>小尼是怎么来的</h2></div>
+  <div class="origin" id="origin"></div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">表情</p><h2>七种状态</h2><p class="lede">只动三样东西：眼睛、嘴、脑袋离身体的距离。距离越远越兴奋，越近越累，睡着时干脆落在身体上。</p></div>
+  <div class="grid" id="moods"></div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">像素版</p><h2>16 × 16 像素小尼</h2><p class="lede">给游戏里、终端里和很小的头像用。线条全部对齐像素格，缩小也不会糊。</p></div>
+  <div class="pixel" id="pixel"></div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">用在哪里</p><h2>使用示例</h2></div>
+  <div class="use">
+    <div class="card"><h3>群聊头像和消息</h3><div class="chip"><svg viewBox="20 -6 160 170" id="chipSvg" aria-hidden="true"></svg><div class="bubble">今晚 9 点合版本，冲到天顶！</div></div></div>
+    <div class="card"><h3>加载动画</h3><div class="loader"><svg viewBox="-12 -36 224 280" class="hop" id="loaderSvg" aria-hidden="true"></svg><span>小尼在蹦，游戏在加载…</span></div></div>
+    <div class="card"><h3>空状态 / 夜间</h3><div class="loader"><svg viewBox="-12 -36 224 280" id="sleepSvg" aria-hidden="true"></svg><span>没有新消息，小尼睡着了。</span></div></div>
+  </div>
+</section>
+</div>
+
+<script>
+const SUN="#FF6A1F", INK="#16161A", CHEEK="#FFB48C";
+/* one function draws every pose */
+function nix(m="idle",o={}){
+  const P={idle:{gap:22,arms:"down"},happy:{gap:34,arms:"up"},hop:{gap:24,arms:"down"},think:{gap:40,arms:"chin"},sleep:{gap:-2,arms:"down"},fired:{gap:28,arms:"pump"},sad:{gap:6,arms:"down"}}[m];
+  const hy=82-P.gap;           // head centre y; body top at 120
+  const eyes={
+    idle:`<rect x="84" y="${hy-10}" width="8" height="16" rx="4"/><rect x="108" y="${hy-10}" width="8" height="16" rx="4"/>`,
+    happy:`<path d="M82 ${hy} q6 -9 12 0 M106 ${hy} q6 -9 12 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`,
+    hop:`<rect x="84" y="${hy-10}" width="8" height="16" rx="4"/><rect x="108" y="${hy-10}" width="8" height="16" rx="4"/>`,
+    think:`<rect x="88" y="${hy-14}" width="8" height="14" rx="4"/><rect x="112" y="${hy-14}" width="8" height="14" rx="4"/>`,
+    sleep:`<path d="M82 ${hy-2} q6 6 12 0 M106 ${hy-2} q6 6 12 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`,
+    fired:`<path d="M80 ${hy-14} L94 ${hy-9} M120 ${hy-14} L106 ${hy-9}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><rect x="84" y="${hy-7}" width="8" height="13" rx="4"/><rect x="108" y="${hy-7}" width="8" height="13" rx="4"/>`,
+    sad:`<rect x="84" y="${hy-6}" width="8" height="12" rx="4"/><rect x="108" y="${hy-6}" width="8" height="12" rx="4"/><path d="M120 ${hy+6} q3 7 0 10 q-3 -3 0 -10z" fill="#6FB6FF"/>`
+  }[m];
+  const mouth={
+    idle:`<path d="M93 ${hy+14} q7 6 14 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
+    happy:`<path d="M90 ${hy+10} q10 16 20 0z" fill="${INK}"/>`,
+    hop:`<ellipse cx="100" cy="${hy+16}" rx="5" ry="6" fill="${INK}"/>`,
+    think:`<path d="M95 ${hy+16} h12" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
+    sleep:`<ellipse cx="100" cy="${hy+14}" rx="3.5" ry="3" fill="${INK}"/>`,
+    fired:`<path d="M90 ${hy+12} h20 l-4 8 h-12z" fill="${INK}"/>`,
+    sad:`<path d="M93 ${hy+18} q7 -6 14 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`
+  }[m];
+  const arms={
+    down:`<path d="M80 150 q-10 12 -12 24 M120 150 q10 12 12 24" />`,
+    up:`<path d="M80 146 q-14 -10 -18 -28 M120 146 q14 -10 18 -28" />`,
+    chin:`<path d="M80 150 q-10 12 -12 24 M120 148 q16 -6 6 -22" />`,
+    pump:`<path d="M80 150 q-10 12 -12 24 M120 146 q18 -4 20 -26" /><circle cx="141" cy="118" r="7" fill="${INK}" stroke="none"/>`
+  }[P.arms];
+  const extra={
+    happy:`<g stroke="${SUN}" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M52 ${hy-30} l-8 -8 M148 ${hy-30} l8 -8 M100 ${hy-50} v-10"/></g>`,
+    think:`<g fill="${INK}" opacity=".55"><circle cx="146" cy="${hy-26}" r="4"/><circle cx="158" cy="${hy-38}" r="5.5"/><circle cx="173" cy="${hy-54}" r="7"/></g>`,
+    sleep:`<g class="zz" font-family="Rubik" font-weight="900" fill="${INK}" opacity=".7"><text x="138" y="66" font-size="22">z</text><text x="152" y="48" font-size="17">z</text><text x="163" y="34" font-size="13">z</text></g>`,
+    fired:`<g stroke="${SUN}" stroke-width="5" stroke-linecap="round">${[...Array(10)].map((_,k)=>{const a=k/10*Math.PI*2;return `<path d="M${100+Math.cos(a)*50} ${hy+Math.sin(a)*50} L${100+Math.cos(a)*62} ${hy+Math.sin(a)*62}"/>`}).join("")}</g>`,
+    sad:`<g stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity=".45"><path d="M62 ${hy-38} l6 6 m0 -6 l-6 6"/><path d="M136 ${hy-44} l6 6 m0 -6 l-6 6"/></g>`
+  }[m]||"";
+  const headFill=m==="sad"?"#F2884F":SUN;
+  const ring=o.ring!==false&&m!=="sleep"&&m!=="sad"?`<circle cx="100" cy="${hy}" r="46" fill="none" stroke="${SUN}" stroke-width="3" opacity=".28"/>`:"";
+  const squash=m==="sleep"?'transform="translate(0 4) scale(1 .96)" ':"";
+  return `${extra}<g class="body" ${squash}><rect x="80" y="120" width="40" height="84" rx="16" fill="${INK}"/><g fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round">${arms}</g><ellipse cx="90" cy="206" rx="9" ry="5" fill="${INK}"/><ellipse cx="110" cy="206" rx="9" ry="5" fill="${INK}"/></g>
+  <g class="head">${ring}<circle cx="100" cy="${hy}" r="38" fill="${headFill}"/><circle cx="78" cy="${hy+10}" r="6" fill="${CHEEK}" opacity=".85"/><circle cx="122" cy="${hy+10}" r="6" fill="${CHEEK}" opacity=".85"/><g class="eyes" fill="${INK}">${eyes}</g>${mouth}</g>`;
+}
+const LABEL={idle:["待机","平常的样子，脑袋悠悠地浮着，偶尔眨眼。"],happy:["开心","眯眼大笑、举起双手，脑袋飘得更高。"],hop:["蹦跳","压扁、弹起，脑袋跟着跳。用作加载动画。"],think:["思考","眼睛往上看，一只手托着下巴，脑袋飘到最高。"],sleep:["睡觉","脑袋落到身体上，变回一个普通的 i，冒 z。"],fired:["燃起来","皱眉、握拳，太阳冒出光芒。赶工、冲刺时用。"],sad:["出 bug 了","脑袋耷拉下来，颜色变淡，掉一滴眼泪。"]};
+// hero + mood buttons
+const hero=document.getElementById("heroSvg");
+function setMood(m){hero.innerHTML=nix(m);hero.setAttribute("class",m==="hop"?"hop":"live");document.querySelectorAll(".moods button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m))}
+document.querySelectorAll(".moods button").forEach(b=>b.addEventListener("click",()=>setMood(b.dataset.m)));
+setMood("idle");
+// origin strip
+const ORIGIN=[
+ [`<g transform="translate(0 20)"><rect x="80" y="110" width="40" height="84" rx="10" fill="${INK}"/><circle cx="100" cy="40" r="22" fill="${SUN}"/><circle cx="100" cy="40" r="32" fill="none" stroke="${SUN}" stroke-width="3" opacity=".35"/></g>`,"1 · logo 里的 i","竖笔加上高高悬着的太阳。"],
+ [`<rect x="80" y="120" width="40" height="84" rx="16" fill="${INK}"/><circle cx="100" cy="60" r="38" fill="${SUN}"/>`,"2 · 放大脑袋","太阳放大当脑袋，竖笔变圆润当身体，中间保留一道空隙。"],
+ [`<rect x="80" y="120" width="40" height="84" rx="16" fill="${INK}"/><circle cx="100" cy="60" r="38" fill="${SUN}"/><g fill="${INK}"><rect x="84" y="50" width="8" height="16" rx="4"/><rect x="108" y="50" width="8" height="16" rx="4"/></g><path d="M93 74 q7 6 14 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,"3 · 加上五官","两只竖条眼睛，形状就是小号的 i 竖笔。"],
+ [nix("idle"),"4 · 手脚和光环","细线手臂、两只小脚，头顶留一圈淡淡的光环，呼应 logo。"]
+];
+document.getElementById("origin").innerHTML=ORIGIN.map(([svg,h,p])=>`<div class="card"><svg viewBox="-12 -36 224 280" aria-hidden="true">${svg}</svg><h3>${h}</h3><p>${p}</p></div>`).join("");
+// mood grid (static)
+document.getElementById("moods").innerHTML=Object.keys(LABEL).map(m=>`<div class="card"><svg viewBox="-12 -36 224 280" class="${m==="sleep"?"live":""}" role="img" aria-label="小尼·${LABEL[m][0]}">${nix(m)}</svg><h3>${LABEL[m][0]}</h3><p>${LABEL[m][1]}</p></div>`).join("");
+// pixel versions (16x16)
+const PX={
+ idle:["....OOOOOO......","...OOOOOOOO.....","..OOOKOOKOOO....","..OOOKOOKOOO....","..OCOOOOOOCO....","..OOOOKKOOOO....","...OOOOOOOO.....","....OOOOOO......","................","....KKKKK.......","...KKKKKKK......","..K.KKKKK.K.....","....KKKKK.......","....KKKKK.......","....KK.KK.......","...KKK.KKK......"],
+ happy:["....OOOOOO......","...OOOOOOOO.....","..OOKOOOOKOO....","..OKOKOOKOKO....","..OCOOOOOOCO....","..OOOKKKKOOO....","...OOOKKOOO.....","....OOOOOO......","..K.......K.....","...K.....K......","....KKKKK.......","....KKKKK.......","....KKKKK.......","....KKKKK.......","....KK.KK.......","...KKK.KKK......"],
+ sleep:["..............K.","............K...","................","....OOOOOO..K...","...OOOOOOOO.....","..OOOOOOOOOO....","..OKKOOOKKOO....","..OCOOOOOOCO....","..OOOOOKOOOO....","...OOOOOOOO.....","....OOOOOO......","....KKKKK.......","...KKKKKKK......","..K.KKKKK.K.....","....KK.KK.......","...KKK.KKK......"],
+ fired:[".O..OOOOOO..O...","...OOOOOOOO.....","..OKOOOOOOKO....","..OOKKOOKKOO....","..OOOKOOKOOO....","..OCOKKKKOCO....","...OOOOOOOO.....","O...OOOOOO...O..","................","....KKKKK..K....","...KKKKKKKK.....","..K.KKKKK.......","....KKKKK.......","....KKKKK.......","....KK.KK.......","...KKK.KKK......"]
+};
+const PC={O:SUN,K:INK,C:CHEEK};
+const pxSvg=g=>g.map((row,y)=>[...row].map((c,x)=>PC[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${PC[c]}"/>`:"").join("")).join("");
+const PXL={idle:"待机",happy:"开心",sleep:"睡觉",fired:"燃起来"};
+document.getElementById("pixel").innerHTML=Object.keys(PX).map(k=>`<div class="card"><svg viewBox="-1 -1 18 18" role="img" aria-label="像素小尼·${PXL[k]}">${pxSvg(PX[k])}</svg><h3>${PXL[k]}</h3><p>16 × 16，三种颜色。</p></div>`).join("");
+// usage
+document.getElementById("chipSvg").innerHTML=nix("happy",{ring:false});
+const ls=document.getElementById("loaderSvg");ls.innerHTML=nix("hop",{ring:false});
+const ss=document.getElementById("sleepSvg");ss.innerHTML=nix("sleep");ss.setAttribute("class","live");
+window.nix=nix;
+</script>
