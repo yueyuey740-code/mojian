@@ -53,18 +53,18 @@ section{display:grid;gap:.9rem}
 </section>
 
 <section>
-  <p class="eyebrow">Noble · 小诺追叶子</p>
+  <p class="eyebrow">Noble · 小诺种下一颗种子</p>
   <h2>noble</h2>
   <div class="stage"><svg id="svgH" viewBox="0 0 1600 900" role="img" aria-label="noble 开场动画"></svg></div>
-  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="13.2" step="0.01" value="0" aria-label="noble 动画进度"><output id="timeH">0.00s</output></div>
+  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="12.8" step="0.01" value="0" aria-label="noble 动画进度"><output id="timeH">0.00s</output></div>
   <div class="beats">
-    <div><b>0.0s</b><span>小诺站在草地上发呆。一阵风吹过，帽子上的叶子被吹飞了。</span><i>开场先让角色做自己的事，logo 还没出现</i></div>
-    <div><b>1.3s</b><span>小诺追着叶子往右跑，脚下的地面越来越斜，他就一路往上爬。</span><i>参考你给的电影公司片头：角色在一块越来越倾斜的地面上追东西</i></div>
-    <div><b>3.3s</b><span>地面陡到快立起来，小诺纵身一跳，追着叶子飞出画面。</span><i>角色先离场，给 logo 让位</i></div>
-    <div><b>3.75s</b><span>地面整块立成一堵墙，从右往左扫过画面；墙扫过的地方露出 logo 的场景。</span><i>同一部片头的转场：倾斜的地面转成竖直，直接当擦除转场用</i></div>
-    <div><b>3.9s</b><span>绿色微光汇聚成种子，年轮荡开，标志移到左边，noble 被擦亮显现，扫过一道暖光。</span><i>PlayStation 式粒子汇聚、电影公司的扫光</i></div>
-    <div><b>8.8s</b><span>小诺从画面上方掉下来，落在 n 上，然后 o、b、l、e 一个字母一个字母往右蹦，被踩到的字母会压一下。</span><i>Pixar 片头的「角色和字母互动」，这里是蹦过去</i></div>
-    <div><b>11.4s</b><span>蹦到 e 之后再往上一跳，「噗」地散成一圈像素碎片，消失。</span><i>像素角色的退场方式</i></div>
+    <div><b>0.0s</b><span>小诺双手举着一颗绿色的种子，从左边一路走进来。</span><i>开场先让角色做自己的事，logo 还没出现</i></div>
+    <div><b>1.6s</b><span>停下、蹲身，把种子放进土里，溅起几粒土。然后开心地蹦两下，对着种子行个礼，再往上一跳、跳出画面。</span><i>角色的小故事，一句台词都不用</i></div>
+    <div><b>3.4s</b><span>种子开始发出淡淡的绿光。</span><i>给转场一个预告</i></div>
+    <div><b>3.8s</b><span>镜头一路推近这颗种子，草地慢慢淡出；推到最后，种子刚好落在 logo 中心那个绿点的位置。</span><i>电影里的「匹配剪辑」：前后两个画面靠同一个东西接起来，不用任何擦除</i></div>
+    <div><b>4.75s</b><span>年轮从这颗种子一圈圈长出来，标志移到左边，noble 被擦亮显现。</span><i>电影公司片头的扫光</i></div>
+    <div><b>8.1s</b><span>小诺从画面上方掉下来，落在 n 上，再 o、b、l、e 一个字母一个字母往右蹦，被踩到的字母压一下。</span><i>角色和字母互动</i></div>
+    <div><b>11.1s</b><span>蹦到 e 之后再往上一跳，「噗」地散成一圈像素碎片，消失。</span><i>像素角色的退场</i></div>
   </div>
 </section>
 </div>
@@ -83,7 +83,7 @@ const lerp=(a,b,x)=>a+(b-a)*x;
 const bump=(t,a,d)=>Math.sin(Math.PI*seg(t,a,a+d));
 function measure(font,chars){const c=document.createElement("canvas").getContext("2d");c.font=font;return chars.map(ch=>c.measureText(ch).width)}
 function rng(seed){return()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
-const DURS={Z:6.2,H:13.2};
+const DURS={Z:6.2,H:12.8};
 
 /* ---------- Zenix ---------- */
 function buildZ(svg){
@@ -224,9 +224,9 @@ S.wave.frames.forEach(f=>{if(f[0].arms==="none")f[0].extra.push([3,9,"W"])});
 return {sprite,S,COL,GW,GH};
 })();
 /* ---------- Noble (tree rings) ----------
-   Act 1: Nobby is busy with his own thing (his leaf blows away, he chases it uphill while the ground tilts).
-   Act 2: the ground swings upright into a wall and sweeps across the screen, revealing the logo.
-   Act 3: rings, then the word; Nobby drops onto the n, hops letter by letter to the e, then pops into pixels. */
+   Act 1: Nobby carries a seed in, plants it, celebrates, bows to it.
+   Act 2: the seed glows; the camera pushes in on it until it becomes the green seed at the centre of the logo (match cut).
+   Act 3: rings grow from that seed, the word appears; Nobby drops onto the n, hops to the e, and pops into pixels. */
 function buildH(svg){
   svg.innerHTML="";
   el("rect",{width:1600,height:900,fill:"#F4EFE6"},svg);
@@ -234,7 +234,7 @@ function buildH(svg){
   const chars=[..."noble"], w=measure(`700 ${FS}px Fraunces`,chars), total=w.reduce((a,b)=>a+b,0);
   const MARK_S=1.6, gap=70, markW=160*MARK_S, groupW=markW+gap+total, gx=800-groupW/2;
   const finalC={x:gx+markW/2,y:450}, startC={x:800,y:450}, S0=2.3;
-  const L0=3.9;                         // logo act starts here
+  const L0=3.6;                                   // logo timeline offset
   const defs=el("defs",{},svg);
   const wipe=el("linearGradient",{id:"hWipe",gradientUnits:"userSpaceOnUse",x1:0,x2:1600,y1:0,y2:0},defs);
   const w0=el("stop",{offset:0,"stop-color":"#fff"},wipe), w1=el("stop",{offset:0,"stop-color":"#000"},wipe);
@@ -242,36 +242,32 @@ function buildH(svg){
   el("rect",{width:1600,height:900,fill:"url(#hWipe)"},mask);
   const shine=el("linearGradient",{id:"hShine",gradientUnits:"userSpaceOnUse",x1:0,x2:240,y1:0,y2:-60},defs);
   el("stop",{offset:0,"stop-color":"#FFE7B8","stop-opacity":0},shine);el("stop",{offset:.5,"stop-color":"#FFE7B8","stop-opacity":.85},shine);el("stop",{offset:1,"stop-color":"#FFE7B8","stop-opacity":0},shine);
+  const glowG=el("radialGradient",{id:"hGlow"},defs);
+  el("stop",{offset:0,"stop-color":"#7FD1B4","stop-opacity":.55},glowG);el("stop",{offset:1,"stop-color":"#7FD1B4","stop-opacity":0},glowG);
   const clip=el("clipPath",{id:"hText"},defs);
-  const revealClip=el("clipPath",{id:"hReveal"},defs), revealRect=el("rect",{y:0,height:900,width:4000},revealClip);
-  const PX=8, PXA=12;
+  const PX=8, PXA=12, FOOT_X=10.5, FOOT_Y=19;
   const frameAt=(key,t)=>{const fr=NOBBY.S[key].frames;let tot=fr.reduce((a,f)=>a+f[1],0),m=(t*1000)%tot;for(const f of fr){if(m<f[1])return f[0];m-=f[1]}return fr[0][0]};
   const drawNob=(g,o)=>{let h="";NOBBY.sprite(o).forEach((row,y)=>row.forEach((c,x)=>{if(c)h+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${NOBBY.COL[c]}"/>`}));g.innerHTML=h};
-  const FOOT_X=10.5, FOOT_Y=19;          // sprite grid point between the feet
 
-  /* ---- Act 1 & 2: the tilting ground ---- */
-  const scene=el("g",{},svg);
-  const wind=el("g",{stroke:COL,"stroke-width":3,"stroke-linecap":"round",fill:"none",opacity:0},scene);
-  [[300,330,180],[420,410,240],[250,470,150]].forEach(([x,y,l])=>el("path",{d:`M${x} ${y} q${l/2} -18 ${l} 0`},wind));
-  const ground=el("g",{},scene);
-  const DEPTH=1750;
-  el("rect",{x:-3000,y:0,width:6000,height:DEPTH,fill:COL},ground);
-  el("rect",{x:-3000,y:0,width:6000,height:12,fill:GREEN},ground);
-  const tuftG=el("g",{fill:GREEN},ground);
-  for(let k=-14;k<14;k++)el("path",{d:`M${k*110} 0 l8 -16 l8 16z`},tuftG);
-  const nobA=el("g",{"shape-rendering":"crispEdges"},scene);
-  const leaf=el("g",{"shape-rendering":"crispEdges"},scene);
-  [[0,0],[1,0],[-1,1],[0,1]].forEach(([x,y])=>el("rect",{x,y,width:1.02,height:1.02,fill:GREEN},leaf));
-  const PIV={x:1250,y:660};
-  const theta=t=>t<1.6?0:t<2.9?-18*eInOut(seg(t,1.6,2.9)):t<3.35?lerp(-18,-36,eInOut(seg(t,2.9,3.35))):lerp(-36,-90,eInOut(seg(t,3.35,3.75)));
-  const pivX=t=>lerp(1250,-1950,eInOut(seg(t,3.75,4.75)));
-  const sPos=t=>t<1.35?-760:lerp(-760,-140,eOut(seg(t,1.35,3.25)));
-  const onGround=(s,th,px)=>{const a=th*Math.PI/180;return{x:px+s*Math.cos(a),y:PIV.y+s*Math.sin(a)}};
+  /* ---- Act 1–2: the world the camera pushes into ---- */
+  const GROUND=640, SEED_R=10, SEED={x:800,y:GROUND-SEED_R+2};
+  const seedTarget={x:startC.x+6*S0,y:startC.y-2*S0}, ZOOM=12*S0/SEED_R;
+  const world=el("g",{},svg);
+  const groundG=el("g",{},world);
+  el("rect",{x:-200,y:GROUND,width:2000,height:5,fill:COL},groundG);
+  const tufts=el("g",{"shape-rendering":"crispEdges",fill:GREEN},groundG);
+  [[180,0],[330,1],[520,0],[610,1],[960,0],[1090,1],[1260,0],[1420,1]].forEach(([x,v])=>{
+    el("rect",{x,y:GROUND-PX,width:PX,height:PX},tufts);el("rect",{x:x+PX*(v?1:-1),y:GROUND-2*PX,width:PX,height:PX},tufts)});
+  const mound=el("path",{d:`M${SEED.x-34} ${GROUND} q34 -16 68 0z`,fill:COL,opacity:0},world);
+  const dirt=[...Array(8)].map(()=>el("rect",{width:PX*.8,height:PX*.8,fill:COL,opacity:0},world));
+  const halo=el("circle",{cx:SEED.x,cy:SEED.y,r:0,fill:"url(#hGlow)"},world);
+  const nobA=el("g",{"shape-rendering":"crispEdges"},world);
+  const seedW=el("circle",{r:SEED_R,fill:GREEN},world);
+  const STOP_X=690;
+  const nobX=t=>t<1.6?lerp(-140,STOP_X,eOut(seg(t,0,1.6))):STOP_X;
 
   /* ---- Act 3: logo ---- */
-  const logo=el("g",{"clip-path":"url(#hReveal)"},svg);
-  const R=rng(7), parts=[...Array(36)].map(()=>{const a=R()*Math.PI*2,d=380+R()*420;return{x:800+Math.cos(a)*d*1.4,y:450+Math.sin(a)*d*.8,r:2+R()*4,delay:R()*.35}});
-  const pEls=parts.map(p=>el("circle",{r:p.r,fill:GREEN},logo));
+  const logo=el("g",{},svg);
   const ghost=el("ellipse",{fill:"none",stroke:COL,"stroke-width":3},logo);
   const mark=el("g",{},logo);
   const rings=[{rx:34,ry:32,cx:102,cy:100},{rx:55,ry:51,cx:99,cy:102},{rx:76,ry:72,cx:96,cy:104}].map(r=>
@@ -287,7 +283,6 @@ function buildH(svg){
   const poof=el("g",{"shape-rendering":"crispEdges"},logo);
   const poofBits=[...Array(14)].map((_,k)=>({a:k/14*Math.PI*2+.2,sp:120+(k%4)*45,c:["#5A3E2B","#C99B6D","#1F8A70","#3B2A1E"][k%4],e:el("rect",{width:PX*1.4,height:PX*1.4},poof)}));
   poofBits.forEach(b=>b.e.setAttribute("fill",b.c));
-  // hop schedule over the letters (times in logo-act seconds)
   const tops=chars.map(c=>"bl".includes(c)?BASE-FS*.74:BASE-FS*.5);
   const HOP0=5.35, HOP=.42;
   const stops=chars.map((c,i)=>({t:HOP0+i*HOP,x:xs[i]+w[i]/2,y:tops[i]}));
@@ -298,51 +293,52 @@ function buildH(svg){
     if(L<stops[0].t){const u=eIn(seg(L,drop.t,stops[0].t));return{x:drop.x,y:lerp(drop.y,stops[0].y,u),air:true}}
     for(let k=0;k<stops.length-1;k++){const a=stops[k],b=stops[k+1];
       if(L>=a.t&&L<b.t){const land=.1, u=seg(L,a.t+land,b.t);if(L<a.t+land)return{x:a.x,y:a.y,squat:true};
-        const peak=Math.min(a.y,b.y)-110;return{x:lerp(a.x,b.x,u),y:(1-u)*(1-u)*a.y+2*(1-u)*u*peak+u*u*b.y,air:true}}}
+        const peak=Math.min(a.y,b.y)-110;return{x:lerp(a.x,b.x,u),y:(1-u)*(1-u)*a.y+2*(1-u)*u*peak+u*u*b.y}}}
     const e=stops[4];
     if(L<e.t+.12)return{x:e.x,y:e.y,squat:true};
-    if(L<POP){const u=eOut(seg(L,e.t+.12,POP));return{x:e.x+40*u,y:lerp(e.y,POP_Y,u),air:true}}
+    if(L<POP){const u=eOut(seg(L,e.t+.12,POP));return{x:e.x+40*u,y:lerp(e.y,POP_Y,u)}}
     return null;
   }
+  const Z0=3.8, Z1=4.75;                          // camera push-in
   return function(t){
-    /* Act 1–2 */
-    const th=theta(t), px=pivX(t);
-    ground.setAttribute("transform",`translate(${px} ${PIV.y}) rotate(${th})`);
-    scene.setAttribute("opacity",t<4.8?1:0);
-    wind.setAttribute("opacity",t>0.75&&t<1.6?.5*Math.sin(Math.PI*seg(t,.75,1.6)):0);
-    wind.setAttribute("transform",`translate(${lerp(-80,260,seg(t,.75,1.6))} 0)`);
-    // Nobby in act 1
-    const LEAP=3.3;
-    if(t<LEAP){
-      const p=onGround(sPos(t),th,px);
-      let o=t<.95?frameAt("idle",t):t<1.35?{eyes:"up",leaf:"none",arms:"up"}:{...frameAt("walk",(t-1.35)*1.7),leaf:"none"};
-      drawNob(nobA,o);
-      nobA.setAttribute("transform",`translate(${p.x} ${p.y}) rotate(${th}) scale(${PXA}) translate(${-FOOT_X} ${-FOOT_Y})`);
-      nobA.setAttribute("opacity",1);
-    }else{
-      const p0=onGround(sPos(LEAP),theta(LEAP),pivX(LEAP)), u=seg(t,LEAP,3.8);
-      drawNob(nobA,{eyes:"happy",arms:"up",legs:"tuck",leaf:"none"});
-      nobA.setAttribute("transform",`translate(${lerp(p0.x,p0.x+260,u)} ${p0.y-620*eOut(u)}) scale(${PXA}) translate(${-FOOT_X} ${-FOOT_Y})`);
-      nobA.setAttribute("opacity",u<1?1:0);
-    }
-    // the leaf: sits on the cap, then the gust carries it up and away (Nobby leaps after it)
-    if(t<.95){leaf.setAttribute("opacity",0)}else{
-      const st=onGround(sPos(.95),0,1250), u=seg(t,.95,3.8);
-      const lx=st.x+2*PXA+lerp(0,640,u)+40*Math.sin(t*5), ly=st.y-17*PXA-lerp(0,780,eIn(u))+18*Math.sin(t*7);
-      leaf.setAttribute("transform",`translate(${lx} ${ly}) rotate(${25*Math.sin(t*6)}) scale(${PXA})`);leaf.setAttribute("opacity",u<1?1:0);
-    }
+    /* camera */
+    const z=eInOut(seg(t,Z0,Z1)), k=lerp(1,ZOOM,z), tx=lerp(SEED.x,seedTarget.x,z), ty=lerp(SEED.y,seedTarget.y,z);
+    world.setAttribute("transform",`translate(${tx} ${ty}) scale(${k}) translate(${-SEED.x} ${-SEED.y})`);
+    world.setAttribute("opacity",t<Z1?1:0);
+    groundG.setAttribute("opacity",1-seg(t,Z0+.2,Z1-.1));
+    mound.setAttribute("opacity",t<1.75?0:1-seg(t,Z0+.2,Z1-.1));
+    /* Nobby carries the seed in, kneels, plants it, hops, bows */
+    const nx=nobX(t);
+    let o, jumpY=0;
+    if(t<1.6)o={...frameAt("walk",t),arms:"up"};
+    else if(t<2.05)o={dy:1,legs:"tuck",arms:"down",eyes:"open"};
+    else if(t<2.6)o=frameAt("hop",t-2.05);
+    else if(t<2.75)o={lean:1,capDy:1,eyes:"closed",arms:"chest"};
+    else if(t<3.25)o={lean:2,capDy:1,eyes:"closed",arms:"chest"};
+    else if(t<3.4)o={};
+    else if(t<3.5)o={dy:1,legs:"tuck"};
+    else{o={eyes:"happy",arms:"up",leaf:"up",legs:"tuck"};jumpY=-900*eIn(seg(t,3.5,3.85))}
+    drawNob(nobA,o);
+    const bobY=(t<1.6?(Math.floor(t*6.6)%2):0);
+    nobA.setAttribute("transform",`translate(${nx} ${GROUND+jumpY}) scale(${PXA}) translate(${-FOOT_X} ${-FOOT_Y})`);
+    nobA.setAttribute("opacity",t<3.85?1:0);
+    // the seed: held overhead, then set into the ground
+    if(t<1.6){seedW.setAttribute("cx",nx);seedW.setAttribute("cy",GROUND-15*PXA-bobY*PXA)}
+    else{const u=eInOut(seg(t,1.6,2.0)), sx=lerp(STOP_X,SEED.x,u), sy=lerp(GROUND-15*PXA,SEED.y,u)-Math.sin(Math.PI*u)*60;
+      seedW.setAttribute("cx",sx);seedW.setAttribute("cy",sy)}
+    // a little dirt flies up when the seed goes in
+    const ds=seg(t,1.98,2.5);
+    dirt.forEach((d,i)=>{const a=-Math.PI*(.15+.7*i/7), r=70*eOut(ds);d.setAttribute("x",SEED.x+Math.cos(a)*r);d.setAttribute("y",GROUND-6+Math.sin(a)*r+90*ds*ds);d.setAttribute("opacity",t<1.98?0:1-ds)});
+    // glow before the push-in
+    const gp=seg(t,3.4,Z1);
+    halo.setAttribute("r",SEED_R*(1.5+4*eOut(gp))+SEED_R*.6*Math.sin(t*9)*gp);halo.setAttribute("opacity",t<3.4?0:1);
     /* Act 3 */
-    revealRect.setAttribute("x",t<3.75?4000:px+DEPTH);
-    logo.setAttribute("opacity",t<3.75?0:1);
+    logo.setAttribute("opacity",t<Z1?0:1);
     const L=t-L0;
-    parts.forEach((p,k)=>{const s=seg(L,p.delay,p.delay+.8),u=eIn(s);
-      pEls[k].setAttribute("cx",lerp(p.x,startC.x,u));pEls[k].setAttribute("cy",lerp(p.y,startC.y,u));
-      pEls[k].setAttribute("opacity",L<p.delay?0:(s<1?clamp(s*4)*.8:0))});
     const m=eInOut(seg(L,2.8,3.5));
     mark.setAttribute("transform",`translate(${lerp(startC.x,finalC.x,m)} ${lerp(startC.y,finalC.y,m)}) scale(${lerp(S0,MARK_S,m)}) translate(-100 -100)`);
-    seed.setAttribute("transform",`translate(106 98) scale(${L<1.0?0:eBack(seg(L,1.0,1.35))}) translate(-106 -98)`);
-    rings.forEach((Rg,i)=>{const st=1.1+i*.22, s=seg(L,st,st+1.1), k=L<st?0:eElastic(s);
-      Rg.e.setAttribute("transform",`translate(${Rg.r.cx} ${Rg.r.cy}) scale(${Math.max(.001,k)}) translate(${-Rg.r.cx} ${-Rg.r.cy})`);
+    rings.forEach((Rg,i)=>{const st=1.15+i*.22, s=seg(L,st,st+1.1), kk=L<st?0:eElastic(s);
+      Rg.e.setAttribute("transform",`translate(${Rg.r.cx} ${Rg.r.cy}) scale(${Math.max(.001,kk)}) translate(${-Rg.r.cx} ${-Rg.r.cy})`);
       Rg.e.setAttribute("opacity",L<st?0:clamp(s*5))});
     const gr=seg(L,1.25,2.9);
     ghost.setAttribute("cx",startC.x-4*S0);ghost.setAttribute("cy",startC.y+4*S0);
@@ -352,10 +348,8 @@ function buildH(svg){
     w0.setAttribute("offset",clamp((edge-30)/1600));w1.setAttribute("offset",clamp((edge+30)/1600));
     const sh=seg(L,4.25,5.0);
     sweep.setAttribute("x",lerp(textX0-260,textX1+20,eInOut(sh)));sweep.setAttribute("opacity",L<4.25||L>5.0?0:1);
-    // letters squash when Nobby lands on them
     letterG.forEach((g,i)=>{const q=bump(L,stops[i].t-.02,.22), cx=xs[i]+w[i]/2;
       g.setAttribute("transform",`translate(${cx} ${BASE}) scale(${1+.06*q} ${1-.1*q}) translate(${-cx} ${-BASE})`)});
-    // Nobby hops along the word, then pops
     const n=nobPath(L);
     if(!n){nobB.setAttribute("opacity",0)}else{
       nobB.setAttribute("opacity",1);
