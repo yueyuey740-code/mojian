@@ -59,7 +59,7 @@ svg{display:block}
 .apps{display:flex;gap:1rem;align-items:end;flex-wrap:wrap}
 .app{display:grid;gap:.35rem;justify-items:center;font-size:.72rem;color:var(--muted)}
 .app i{display:grid;place-items:center;border-radius:22%;width:72px;height:72px}
-.app i svg{width:70%;height:70%}
+.app i svg{width:70%;height:70%}.app i[style*="transparent"] svg{width:100%;height:100%}
 .app.s i{width:40px;height:40px}.app.xs i{width:24px;height:24px;border-radius:6px}
 .notes{display:grid;gap:.7rem;font-size:.92rem}
 .notes div{display:grid;grid-template-columns:5.5em 1fr;gap:.8rem}
@@ -87,12 +87,19 @@ dl{margin:0}
     <symbol id="tokA" viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="url(#ga)" mask="url(#mTok)"/></symbol>
     <symbol id="markB" viewBox="0 0 200 200"><g fill="currentColor"><rect x="41.5" y="17.5" width="21" height="21" rx="4" class="coin"/><rect x="137.5" y="17.5" width="21" height="21" rx="4"/><rect x="137.5" y="41.5" width="21" height="21" rx="4"/><rect x="137.5" y="65.5" width="21" height="21" rx="4"/><rect x="41.5" y="89.5" width="21" height="21" rx="4"/><rect x="65.5" y="89.5" width="21" height="21" rx="4"/><rect x="89.5" y="89.5" width="21" height="21" rx="4"/><rect x="113.5" y="89.5" width="21" height="21" rx="4"/><rect x="137.5" y="89.5" width="21" height="21" rx="4"/><rect x="41.5" y="113.5" width="21" height="21" rx="4"/><rect x="41.5" y="137.5" width="21" height="21" rx="4"/><rect x="41.5" y="161.5" width="21" height="21" rx="4"/><rect x="137.5" y="161.5" width="21" height="21" rx="4" class="coin"/></g></symbol>
     <symbol id="markC" viewBox="0 0 200 200"><g transform="skewX(-12) translate(21 0)"><rect x="44" y="40" width="112" height="120" rx="22" fill="currentColor" mask="url(#mCut)"/></g></symbol>
+    <mask id="mPad" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"/><path d="M114 14 V78 L86 122 V186" fill="none" stroke="#000" stroke-width="16" stroke-linejoin="round"/></mask>
+    <linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB03A"/><stop offset="1" stop-color="#FF5A7A"/></linearGradient>
+    <symbol id="markD" viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="14" fill="#B3261E"/><path d="M128 72 H100 V44 H156 V100 H44 V156 H100 V128 H72" fill="none" stroke="#FFF6EE" stroke-width="14" stroke-linecap="square"/></symbol>
+    <symbol id="lineD" viewBox="0 0 200 200"><path d="M128 72 H100 V44 H156 V100 H44 V156 H100 V128 H72" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="square"/></symbol>
+    <symbol id="padShape" viewBox="0 0 200 200"><path d="M70 32 Q70 22 80 22 H120 Q130 22 130 32 V70 H168 Q178 70 178 80 V120 Q178 130 168 130 H130 V168 Q130 178 120 178 H80 Q70 178 70 168 V130 H32 Q22 130 22 120 V80 Q22 70 32 70 H70Z"/></symbol>
+    <symbol id="markE" viewBox="0 0 200 200"><g fill="currentColor" mask="url(#mPad)"><path d="M70 32 Q70 22 80 22 H120 Q130 22 130 32 V70 H168 Q178 70 178 80 V120 Q178 130 168 130 H130 V168 Q130 178 120 178 H80 Q70 178 70 168 V130 H32 Q22 130 22 120 V80 Q22 70 32 70 H70Z"/></g><circle cx="152" cy="100" r="9" fill="#FF5A36"/><circle cx="48" cy="100" r="9" fill="#FF5A36"/></symbol>
+    <symbol id="markF" viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="52" fill="url(#gf)"/><g stroke="#16161A" stroke-linecap="round" fill="none"><path d="M74 66 V102 M126 66 V102" stroke-width="20"/><path d="M76 134 Q88 120 100 134 T124 134" stroke-width="10"/></g></symbol>
   </defs>
 </svg>
 
 <div class="wrap">
 <header>
-  <p class="eyebrow">游戏小组 · 标志提案 · 三个方向</p>
+  <p class="eyebrow">游戏小组 · 标志提案 · 六个方向</p>
   <h1>Z、H、S 共用的那一笔</h1>
   <p class="lede">做法沿用视频里的思路：先找几个字母之间相似的笔画，把它们合并成一笔，再把这一笔变形成和主题有关的形状。风格上参考了主流 AI 产品图标的语言（圆端线条、渐变、单色几何、负形），但每个图形都是从 zhs 的笔画里推出来的，没有借用任何现成图标的轮廓。字母藏在结构里，第一眼看到的是一个图形。</p>
   <div class="method"><span><b>1</b>找相似笔画</span><span><b>2</b>合并成一笔</span><span><b>3</b>变形成主题造型</span><span><b>4</b>定稿与应用</span></div>
@@ -219,9 +226,64 @@ dl{margin:0}
   </div>
 </section>
 
+
+<!-- ===== D ===== -->
+<section>
+  <div class="sec-head"><p class="eyebrow">方案 D · 国风</p><h2><span class="tag">D</span>回纹</h2><p class="lede">H 里那条方角 S，正好是中国传统回纹（云雷纹）的基本单元。把它两头向内卷成方螺旋，放进一枚朱红方印里。</p></div>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-width="16" stroke-linecap="square" stroke-linejoin="miter"><path class="ghost" d="M62 42 V158 M138 42 V158"/><path class="hiS" d="M138 42 V100 H62 V158"/></g></svg><p>还是 H 里那条方角 S 路径。</p></div>
+    <div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-width="16" stroke-linecap="square"><path class="ghost" d="M156 44 H100 V72 H128 M44 156 H100 V128 H72"/><path class="hiS" d="M156 44 V100 H44 V156"/></g></svg><p>两头继续拐弯，向内卷。</p></div>
+    <div class="step"><svg viewBox="0 0 200 200"><g style="color:var(--ink)"><use href="#lineD"/></g></svg><p>得到一个中心对称的双回纹。</p></div>
+    <div class="step"><svg viewBox="0 0 200 200"><use href="#markD"/></svg><p>刻进方印，白文朱底。</p></div>
+  </div>
+  <div class="show">
+    <div class="tile dark"><div class="lockup"><svg viewBox="0 0 200 200" role="img" aria-label="方案 D 标志" style=""><use href="#markD"/></svg><div class="word"><b>ZHS</b><small>GAME CREW</small></div></div></div>
+    <div class="side">
+      <div class="tile light" style="min-height:0"><div class="apps"><span class="app"><i style="background:#B3261E;color:#fff;padding:0"><svg viewBox="0 0 200 200"><use href="#lineD"/></svg></i>应用图标</span><span class="app"><i style="background:#FFF6EE;color:#B3261E;border:1px solid #E2E2DE"><svg viewBox="0 0 200 200"><use href="#lineD"/></svg></i>浅色版</span><span class="app s"><i style="background:#B3261E;color:#fff"><svg viewBox="0 0 200 200"><use href="#markD"/></svg></i>40px</span><span class="app xs"><i style="background:#B3261E;color:#fff"><svg viewBox="0 0 200 200"><use href="#markD"/></svg></i>24px</span></div></div>
+      <dl class="notes"><div><dt>藏了什么</dt><dd>中间的长横是 H 的横杠和 Z 的上下横，整条线的走向是 S。</dd></div><div><dt>风格参考</dt><dd>不走 AI 风，走国风：方印、回纹、朱红。和 AI 图标的共同点只有「一个方块里一个符号」的格式。</dd></div><div><dt>适合</dt><dd>如果小组做的是国风、武侠、解谜类游戏，这个最有辨识度。</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===== E ===== -->
+<section>
+  <div class="sec-head"><p class="eyebrow">方案 E</p><h2><span class="tag">E</span>十字键</h2><p class="lede">游戏手柄的十字键被一道 Z 形折线劈成两半，左右各留一个红色按钮点。一眼看是手柄，细看才有字母。</p></div>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 200 200"><g class="fillInk" opacity=".18"><use href="#padShape"/></g></svg><p>先画十字键，横臂就是 H 的横杠。</p></div>
+    <div class="step"><svg viewBox="0 0 200 200"><g class="fillInk" opacity=".18"><use href="#padShape"/></g><path class="hiS" d="M114 14 V78 L86 122 V186" fill="none" stroke-width="12" stroke-linejoin="round"/></svg><p>用 Z 的斜线做一刀，上下拉直。</p></div>
+    <div class="step"><svg viewBox="0 0 200 200"><g style="color:var(--ink)"><g fill="currentColor" mask="url(#mPad)"><use href="#padShape"/></g></g></svg><p>切开后两块转 180° 完全一样。</p></div>
+    <div class="step"><svg viewBox="0 0 200 200"><g style="color:var(--ink)"><use href="#markE"/></g></svg><p>补两个按钮点，对应 H 的两竖。</p></div>
+  </div>
+  <div class="show">
+    <div class="tile dark"><div class="lockup"><svg viewBox="0 0 200 200" role="img" aria-label="方案 E 标志" style="color:var(--on-dark)"><use href="#markE"/></svg><div class="word"><b>ZHS</b><small>GAME CREW</small></div></div></div>
+    <div class="side">
+      <div class="tile light" style="min-height:0"><div class="apps"><span class="app"><i style="background:#16161A;color:#fff"><svg viewBox="0 0 200 200"><use href="#markE"/></svg></i>应用图标</span><span class="app"><i style="background:#FFFFFF;color:#16161A;border:1px solid #E2E2DE"><svg viewBox="0 0 200 200"><use href="#markE"/></svg></i>浅色版</span><span class="app s"><i style="background:#16161A;color:#fff"><svg viewBox="0 0 200 200"><use href="#markE"/></svg></i>40px</span><span class="app xs"><i style="background:#16161A;color:#fff"><svg viewBox="0 0 200 200"><use href="#markE"/></svg></i>24px</span></div></div>
+      <dl class="notes"><div><dt>藏了什么</dt><dd>切口从上到下是 S 的走向，中段那一斜是 Z；十字横臂加两个点是 H。</dd></div><div><dt>风格参考</dt><dd>参考 AI 图标的「单色实心 + 一道切口」：只用一个形，靠留白讲故事。</dd></div><div><dt>优点</dt><dd>「游戏小组」这件事一眼就能看出来，做头像、周边都直观。</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===== F ===== -->
+<section>
+  <div class="sec-head"><p class="eyebrow">方案 F · 吉祥物</p><h2><span class="tag">F</span>表情</h2><p class="lede">把 H 变成一张脸：两竖缩短成眼睛，横杠掉下来变成一条 S 形的波浪嘴。很多 AI 产品用一个有表情的小角色当图标，这个方向走的是亲和路线。</p></div>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-width="20" stroke-linecap="round"><path class="ghost" d="M74 40 V160 M126 40 V160 M74 100 H126"/></g></svg><p>从 H 出发。</p></div>
+    <div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-linecap="round"><path class="ghost" d="M74 110 V160 M126 110 V160" stroke-width="20" stroke-dasharray="1 30"/><path class="ink" d="M74 66 V102 M126 66 V102" stroke-width="20"/><path class="hiS" d="M78 134 H122" stroke-width="10"/></g></svg><p>两竖剪短成眼睛，横杠往下移。</p></div>
+    <div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-linecap="round"><path class="ink" d="M74 66 V102 M126 66 V102" stroke-width="20"/><path class="hiS" d="M76 134 Q88 120 100 134 T124 134" stroke-width="10"/></g></svg><p>横杠扭成 S 形波浪。</p></div>
+    <div class="step"><svg viewBox="0 0 200 200"><use href="#markF"/></svg><p>加一个圆润的头，暖色渐变。</p></div>
+  </div>
+  <div class="show">
+    <div class="tile dark"><div class="lockup"><svg viewBox="0 0 200 200" role="img" aria-label="方案 F 标志" style=""><use href="#markF"/></svg><div class="word"><b>ZHS</b><small>GAME CREW</small></div></div></div>
+    <div class="side">
+      <div class="tile light" style="min-height:0"><div class="apps"><span class="app"><i style="background:transparent;color:#fff;width:84px;height:84px"><svg viewBox="0 0 200 200"><use href="#markF"/></svg></i>应用图标</span><span class="app s"><i style="background:transparent;color:#fff;width:48px;height:48px"><svg viewBox="0 0 200 200"><use href="#markF"/></svg></i>40px</span><span class="app xs"><i style="background:transparent;color:#fff;width:28px;height:28px"><svg viewBox="0 0 200 200"><use href="#markF"/></svg></i>24px</span></div></div>
+      <dl class="notes"><div><dt>藏了什么</dt><dd>两只眼睛是 H 的两竖，嘴是 S；把嘴的弧度改成折线就是 Z，可以做成不同表情。</dd></div><div><dt>风格参考</dt><dd>参考 AI 产品的角色化图标：圆角头像、暖色渐变、极简五官。五官由字母笔画构成，不是现成角色。</dd></div><div><dt>优点</dt><dd>能扩展出一整套表情（开心、生气、晕），适合游戏内贴纸和社交媒体头像。</dd></div></dl>
+    </div>
+  </div>
+</section>
+
 <div class="verdict">
   <p class="eyebrow">建议</p>
-  <h2>先定 A，B 作为像素风的辅助图形</h2>
-  <p>A 的推导最完整：一条线同时读出 S 和 Z，两个点补出 H，字母一点都不直白，又有 AI 图标那种柔和的科技感。B 和 A 是同一条路径，可以当作游戏内像素版本或贴纸，品牌就能保持一致。如果小组的游戏偏动作、竞技，就换成 C。</p>
+  <h2>按游戏类型选</h2>
+  <p>想要 AI 那种科技感，选 A（B 是它的像素版，可以配套用）。做动作、竞技类游戏选 C 或 E，E 一眼就能看出是游戏小组。做国风游戏选 D。想要可爱、能做表情包的选 F。如果只看「字母藏得好、又不直白」，A 和 D 推导最完整。</p>
 </div>
 </div>
