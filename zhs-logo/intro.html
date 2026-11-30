@@ -58,11 +58,11 @@ section{display:grid;gap:.9rem}
   <div class="stage"><svg id="svgH" viewBox="0 0 1600 900" role="img" aria-label="noble 开场动画"></svg></div>
   <audio id="audioH" src="sound/noble-intro.mp3" preload="auto"></audio><div class="bar"><button id="playH">▶ 带声音播放</button><input id="scrubH" type="range" min="0" max="15.0" step="0.01" value="0" aria-label="noble 动画进度"><output id="timeH">0.00s</output></div>
   <div class="beats">
-    <div><b>0.0s</b><span>米色的画面，太阳、云、山丘和远处的大橡树都用和 logo 一样的棕色线条画成。小诺举着一颗种子走进来。</span><i>场景和 logo 同一套画法：米色底、胡桃棕线条、只有一种绿；但不出现任何像 logo 的形状</i></div>
+    <div><b>0.0s</b><span>傍晚金色光线下的山谷：几层像剪纸一样叠起来的山丘、远处的树影、低垂的太阳、飘着的花粉和小鸟。小诺举着一颗种子走进来，镜头跟着轻轻平移。</span><i>剪纸分层加视差，用的是 Alto 一类独立游戏的画法；颜色取自 Noble 的大地色，不出现任何像 logo 的形状</i></div>
     <div><b>1.6s</b><span>蹲下把种子埋进土里，溅起几粒土。</span><i>动作要一眼能看懂：挖坑、放种子</i></div>
     <div><b>2.2s</b><span>拿出洒水壶浇水，水滴落进土里。</span><i>谁都认得的「种东西」</i></div>
     <div><b>3.25s</b><span>冒出一棵小芽，两片叶子弹开。小诺高兴得蹦起来，然后往上一跳、跳出画面。</span><i>有因有果：浇了水就发芽</i></div>
-    <div><b>4.8s</b><span>延时摄影：太阳飞快地划过天空，云跑得飞快，小芽长成一棵小树。</span><i>告诉观众「过了很久」</i></div>
+    <div><b>4.8s</b><span>延时摄影：太阳转一整圈落下又升起，天色变成黄昏再变回来，云飞快地掠过，小芽长成一棵小树。</span><i>告诉观众「过了很久」</i></div>
     <div><b>5.5s</b><span>镜头一头扎进树干，树皮填满整个画面；中间打开一个圆洞，里面是这棵树的年轮。</span><i>电影转场：推进加圆形开孔。树干里面就是年轮，也就是 logo</i></div>
     <div><b>6.6s</b><span>种子在中心出现，年轮一圈圈长出来，标志移到左边，noble 被擦亮显现。</span><i>电影公司片头的扫光</i></div>
     <div><b>10.3s</b><span>小诺从画面上方掉下来，从 n 一路蹦到 e，再「噗」地散成像素碎片，消失。</span><i>角色和字母互动，然后退场</i></div>
@@ -258,50 +258,65 @@ function buildH(svg){
   const frameAt=(key,t)=>{const fr=NOBBY.S[key].frames;let tot=fr.reduce((a,f)=>a+f[1],0),m=(t*1000)%tot;for(const f of fr){if(m<f[1])return f[0];m-=f[1]}return fr[0][0]};
   const drawNob=(g,o)=>{let h="";NOBBY.sprite(o).forEach((row,y)=>row.forEach((c,x)=>{if(c)h+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${NOBBY.COL[c]}"/>`}));g.innerHTML=h};
 
-  /* ---- the world, drawn in the logo's language: cream ground, walnut line art, one green ---- */
+  /* ---- the world: a layered, paper-cut landscape at golden hour (earthy palette, no logo shapes) ---- */
   const GROUND=690, SPOT={x:880,y:GROUND}, LW=6;
   const line=(d,o={})=>el("path",{d,fill:o.fill||"none",stroke:o.stroke||COL,"stroke-width":o.w||LW,"stroke-linecap":"round","stroke-linejoin":"round",opacity:o.op??1},o.p||world);
+  const hillD=(y0,amp,f1,f2,ph,bottom=1400)=>{let d=`M-500 ${bottom} L-500 ${y0}`;for(let x=-500;x<=2100;x+=30){const y=y0+amp*Math.sin(x*f1+ph)+amp*.45*Math.sin(x*f2+ph*1.7);d+=` L${x} ${y.toFixed(1)}`}return d+` L2100 ${bottom}Z`};
   const world=el("g",{},svg);
-  el("rect",{x:-400,y:-400,width:2400,height:1700,fill:"#F4EFE6"},world);
+  const skyG=el("linearGradient",{id:"hSky2",x1:0,y1:0,x2:0,y2:1},defs);
+  const skyTop=el("stop",{offset:0,"stop-color":"#E8D2B4"},skyG), skyBot=el("stop",{offset:1,"stop-color":"#F8EBD5"},skyG);
+  el("rect",{x:-600,y:-600,width:2800,height:2000,fill:"url(#hSky2)"},world);
+  const sunGlowG=el("radialGradient",{id:"hSunGlow"},defs);
+  el("stop",{offset:0,"stop-color":"#FBE3B4","stop-opacity":.9},sunGlowG);el("stop",{offset:1,"stop-color":"#FBE3B4","stop-opacity":0},sunGlowG);
   const sunGrp=el("g",{},world);
-  el("circle",{r:40,fill:"#F4EFE6",stroke:COL,"stroke-width":LW},sunGrp);
-  for(let k=0;k<8;k++){const a=k/8*Math.PI*2;line(`M${Math.cos(a)*56} ${Math.sin(a)*56} L${Math.cos(a)*72} ${Math.sin(a)*72}`,{p:sunGrp,w:5})}
-  const clouds=[[250,170,1],[760,120,.8],[1260,200,1.1]].map(([x,y,s])=>{const g=el("g",{},world);
-    line(`M${-70*s} 0 q${4*s} ${-26*s} ${30*s} ${-22*s} q${12*s} ${-30*s} ${44*s} ${-18*s} q${30*s} ${-6*s} ${36*s} ${22*s} q${30*s} ${2*s} ${30*s} ${18*s}Z`,{p:g,w:4.5,fill:"#F4EFE6"});return{g,x,y}});
-  line("M-200 560 C150 470 380 500 620 545 C880 590 1100 470 1400 500 C1600 520 1700 560 1800 560",{op:.28,w:5});
-  line("M-200 620 C120 560 300 575 520 610 C760 650 980 560 1220 585 C1450 610 1600 640 1800 630",{op:.5,w:5});
-  // the old oak on the far hill, as a line drawing (its canopy has rings, like the logo)
-  const oak=el("g",{},world);
-  line("M292 606 C298 570 296 530 292 500 M314 606 C310 570 312 530 318 500",{p:oak,w:5});
-  el("path",{d:"M0.0 -50.0 Q26.1 -63.1 35.4 -35.4 Q63.1 -26.1 50.0 0.0 Q63.1 26.1 35.4 35.4 Q26.1 63.1 0.0 50.0 Q-26.1 63.1 -35.4 35.4 Q-63.1 26.1 -50.0 0.0 Q-63.1 -26.1 -35.4 -35.4 Q-26.1 -63.1 -0.0 -50.0Z",transform:"translate(304 452)",fill:"#F4EFE6",stroke:COL,"stroke-width":5,"stroke-linejoin":"round"},oak);
-  line(`M-200 ${GROUND} C200 ${GROUND-20} 600 ${GROUND-8} 900 ${GROUND} C1200 ${GROUND+8} 1500 ${GROUND-14} 1800 ${GROUND-6}`,{w:LW});
-  const grass=el("g",{},world);
-  [120,260,470,560,1040,1160,1300,1460].forEach((x,i)=>line(`M${x} ${GROUND+22+(i%3)*14} l7 -12 l7 12`,{p:grass,w:4,op:.6}));
-  const flowers=el("g",{},world);
-  [[180,GROUND-4],[640,GROUND-2],[1230,GROUND],[1420,GROUND-8]].forEach(([x,y])=>{line(`M${x} ${y} v-22`,{p:flowers,w:4});el("circle",{cx:x,cy:y-28,r:7,fill:GREEN},flowers)});
-  const mound=el("path",{d:`M${SPOT.x-40} ${GROUND+2} q40 -22 80 0z`,fill:COL,opacity:0},world);
-  const dirt=[...Array(8)].map(()=>el("rect",{width:7,height:7,fill:COL,opacity:0},world));
-  // the sprout twinkles before it grows (short green sparkle ticks)
+  el("circle",{r:260,fill:"url(#hSunGlow)"},sunGrp);el("circle",{r:74,fill:"#F9DCA4"},sunGrp);
+  const clouds=[[210,180,1.2],[720,120,.9],[1280,220,1.4]].map(([x,y,sc])=>{const g=el("g",{fill:"#FBF2E3",opacity:.9},world);
+    el("ellipse",{cx:0,cy:0,rx:90*sc,ry:18*sc},g);el("ellipse",{cx:-20*sc,cy:-14*sc,rx:46*sc,ry:22*sc},g);el("ellipse",{cx:28*sc,cy:-20*sc,rx:40*sc,ry:26*sc},g);return{g,x,y}});
+  const birds=el("g",{fill:"none",stroke:"#8C6E55","stroke-width":3,"stroke-linecap":"round"},world);
+  [[0,0],[34,12],[-26,16]].forEach(([dx,dy])=>el("path",{d:`M${dx-9} ${dy} q9 -7 9 0 q0 -7 9 0`},birds));
+  // layers, back to front; each gets a parallax factor
+  const layers=[];
+  const layer=(fill,d,par,shade)=>{const g=el("g",{},world);if(shade)el("path",{d,fill:shade,transform:"translate(0 -8)"},g);el("path",{d,fill},g);layers.push({g,par});return g};
+  layer("#DCC6A6",hillD(520,26,.0021,.0057,.3),.12);
+  const mid=layer("#C7AA86",hillD(590,22,.0026,.0071,2.1),.25,"#D3B996");
+  // a few distant trees on the middle hills (silhouettes)
+  [[260,560,26],[300,566,20],[1090,566,24],[1130,574,18],[1460,560,22]].forEach(([x,y,r],i)=>{el("rect",{x:x-3,y,width:6,height:28,fill:"#A88B67"},mid);el("ellipse",{cx:x,cy:y-r*.5,rx:r,ry:r*1.15,fill:i%2?"#A88B67":"#9F8160"},mid)});
+  layer("#A9B488",hillD(640,18,.0031,.0083,4.0),.45,"#B8C196");
+  const groundL=layer("#88A06F",hillD(GROUND,0,0,0,0),.0,"#9DB383");
+  // foreground details on the ground
+  const flowers=el("g",{},groundL);
+  [[150,GROUND+40,"#F4D9A8"],[420,GROUND+70,"#EBB09A"],[640,GROUND+30,"#F4D9A8"],[1180,GROUND+56,"#EBB09A"],[1380,GROUND+34,"#F4D9A8"],[1520,GROUND+80,"#EBB09A"]].forEach(([x,y,c])=>{
+    el("rect",{x:x-1.5,y:y-16,width:3,height:16,fill:"#6E8A5E"},flowers);el("circle",{cx:x,cy:y-18,r:6,fill:c},flowers)});
+  const blades=el("g",{fill:"#6E8A5E"},groundL);
+  for(let i=0;i<46;i++){const x=-60+i*37+(i*53%17),h=10+(i*7%9);el("path",{d:`M${x} ${GROUND+2} q3 ${-h} 7 ${-h-4} q-1 ${h*.6} 3 ${h+4}z`},blades)}
+  const pollen=[...Array(26)].map((_,i)=>({x:(i*137)%1600,y:300+(i*97)%420,r:2+(i%3),sp:.4+(i%5)*.15,e:el("circle",{fill:"#FFF6E4",opacity:.8},world)}));
+  const mound=el("path",{d:`M${SPOT.x-40} ${GROUND+2} q40 -22 80 0z`,fill:"#6B4A33",opacity:0},world);
+  const dirt=[...Array(8)].map(()=>el("rect",{width:7,height:7,fill:"#6B4A33",opacity:0},world));
+  // the sprout twinkles before it grows
   const halo=el("g",{},world);
   const sparks=[[-46,-70],[42,-86],[-20,-118],[58,-40],[-64,-30]].map(([dx,dy])=>{const g=el("g",{transform:`translate(${SPOT.x+dx} ${GROUND+dy})`},halo);
-    line("M0 -13 V13 M-13 0 H13",{p:g,w:4.5,stroke:GREEN});return g});
-  // sprout -> sapling
+    line("M0 -13 V13 M-13 0 H13",{p:g,w:4.5,stroke:"#FFF4DD"});return g});
+  // sprout -> young tree (organic canopy, two greens)
   const tree=el("g",{},world);
   const trunk=el("rect",{fill:COL,rx:4},tree);
   const canopy=el("g",{},tree);
-  el("path",{d:"M0.0 -58.0 Q30.3 -73.2 41.0 -41.0 Q73.2 -30.3 58.0 0.0 Q73.2 30.3 41.0 41.0 Q30.3 73.2 0.0 58.0 Q-30.3 73.2 -41.0 41.0 Q-73.2 30.3 -58.0 0.0 Q-73.2 -30.3 -41.0 -41.0 Q-30.3 -73.2 -0.0 -58.0Z",fill:"#F4EFE6",stroke:COL,"stroke-width":5,"stroke-linejoin":"round"},canopy);
+  el("path",{d:"M48.2 -15.1 Q54.3 0.0 50.5 16.8 Q46.7 33.7 28.3 41.1 Q9.9 48.4 -10.6 47.4 Q-31.1 46.4 -45.0 32.4 Q-58.9 18.4 -53.2 1.8 Q-47.6 -14.9 -36.2 -25.9 Q-24.7 -36.9 -6.5 -46.9 Q11.7 -57.0 26.8 -43.6 Q42.0 -30.3 48.2 -15.1 Z",fill:"#4F7F5E"},canopy);
+  el("path",{d:"M26.4 -9.3 Q35.7 0.0 29.5 12.5 Q23.2 25.1 7.4 28.5 Q-8.5 31.9 -22.3 23.4 Q-36.1 14.9 -34.8 0.5 Q-33.6 -13.9 -21.2 -23.6 Q-8.8 -33.3 4.2 -25.9 Q17.2 -18.6 26.4 -9.3 Z",fill:"#6A9873",transform:"translate(-12 -16)"},canopy);
   const sprout=el("g",{},world);
-  const stem=el("path",{fill:"none",stroke:GREEN,"stroke-width":5,"stroke-linecap":"round"},sprout);
-  const leafL=el("path",{d:"M0 0 q-20 -4 -26 -20 q20 -2 26 20z",fill:GREEN},sprout);
-  const leafR=el("path",{d:"M0 0 q20 -4 26 -20 q-20 -2 -26 20z",fill:GREEN},sprout);
+  const stem=el("path",{fill:"none",stroke:"#3E7A5A","stroke-width":5,"stroke-linecap":"round"},sprout);
+  const leafL=el("path",{d:"M0 0 q-20 -4 -26 -20 q20 -2 26 20z",fill:"#4F9A6E"},sprout);
+  const leafR=el("path",{d:"M0 0 q20 -4 26 -20 q-20 -2 -26 20z",fill:"#4F9A6E"},sprout);
   const nobA=el("g",{"shape-rendering":"crispEdges"},world);
   const seedW=el("circle",{r:9,fill:GREEN},world);
   const can=el("g",{"shape-rendering":"crispEdges"},world);
   ["..KK.....","GGGGG....","GGGGGGGGG","GGGGG.KK.","GGGGG....",".GGG....."].forEach((r,y)=>[...r].forEach((c,x)=>{if(c!==".")el("rect",{x,y,width:1.02,height:1.02,fill:c==="G"?GREEN:"#3B2A1E"},can)}));
-  const drops=[...Array(6)].map(()=>el("rect",{width:6,height:12,rx:3,fill:GREEN,opacity:0},world));
+  const drops=[...Array(6)].map(()=>el("rect",{width:6,height:12,rx:3,fill:"#7FB6C9",opacity:0},world));
   const STOP_X=SPOT.x-120;
   const nobX=t=>t<1.6?lerp(-140,STOP_X,eOut(seg(t,0,1.6))):STOP_X;
 
+  const vigG=el("radialGradient",{id:"hVig",cx:.5,cy:.45,r:.75},defs);
+  el("stop",{offset:.55,"stop-color":"#3B2A1E","stop-opacity":0},vigG);el("stop",{offset:1,"stop-color":"#3B2A1E","stop-opacity":.28},vigG);
+  const vignette=el("rect",{width:1600,height:900,fill:"url(#hVig)","pointer-events":"none"},svg);
   /* ---- logo act ---- */
   const logo=el("g",{},svg);
   const ghost=el("ellipse",{fill:"none",stroke:COL,"stroke-width":3},logo);
@@ -349,11 +364,20 @@ function buildH(svg){
     const z=eInOut(seg(t,Z0,Z1)), k=Math.exp(Math.log(ZMAX)*z), tx=lerp(P.x,800,z), ty=lerp(P.y,450,z);
     world.setAttribute("transform",`translate(${tx} ${ty}) scale(${k}) translate(${-P.x} ${-P.y})`);
     world.setAttribute("opacity",t<Z1?1:0);
+    vignette.setAttribute("opacity",t<Z0?1:1-seg(t,Z0,Z0+.4));
     // sky & sun: the sun races across during the time-lapse
     const tl=eInOut(seg(t,GROW0,GROW1));
-    const sa=lerp(-.35,-2.8,tl), sx=800+Math.cos(sa)*700, sy=620+Math.sin(sa)*520;
-    sunGrp.setAttribute("transform",`translate(${sx} ${sy})`);
-    clouds.forEach((c,i)=>c.g.setAttribute("transform",`translate(${c.x+t*14*(1+i*.3)+tl*900*(1+i*.2)} ${c.y})`));
+    // time-lapse: the sun sets behind the hills and the sky goes to dusk and back
+    const sa=lerp(-.55,-.55-2*Math.PI,tl), sx=1150+Math.cos(sa)*230-tl*0, sy=470+Math.sin(sa)*330+ (tl>0&&tl<1?0:0);
+    sunGrp.setAttribute("transform",`translate(${tl===0?1150+Math.cos(-.55)*230:sx} ${sy})`);
+    const dusk=Math.sin(Math.PI*tl);
+    const mixc=(a,b,u)=>"#"+[0,2,4].map(i=>Math.round(lerp(parseInt(a.slice(1+i,3+i),16),parseInt(b.slice(1+i,3+i),16),u)).toString(16).padStart(2,"0")).join("");
+    skyTop.setAttribute("stop-color",mixc("#E8D2B4","#B98C7A",dusk));skyBot.setAttribute("stop-color",mixc("#F8EBD5","#F0B98E",dusk));
+    clouds.forEach((c,i)=>c.g.setAttribute("transform",`translate(${(c.x+t*12*(1+i*.3)+tl*1400*(1+i*.2))%2000-150} ${c.y})`));
+    birds.setAttribute("transform",`translate(${200+t*60} ${250-10*Math.sin(t*2)})`);birds.setAttribute("opacity",t<4.6?.7:0);
+    const pan=-60*eOut(seg(t,0,1.7));
+    layers.forEach(L=>L.g.setAttribute("transform",`translate(${pan*L.par} 0)`));
+    pollen.forEach((p,i)=>{p.e.setAttribute("cx",(p.x+t*22*p.sp+tl*300)%1600);p.e.setAttribute("cy",p.y-t*10*p.sp+6*Math.sin(t*1.5+i));p.e.setAttribute("r",p.r)});
     // Nobby
     const nx=nobX(t);
     let o, jumpY=0;
@@ -389,7 +413,7 @@ function buildH(svg){
     sprout.setAttribute("opacity",t<3.25?0:1-seg(t,GROW0+.2,GROW0+.45));
     const g=eOut(seg(t,GROW0,GROW1)), th=lerp(30,300,g), tw=lerp(6,30,g);
     trunk.setAttribute("x",SPOT.x-tw/2);trunk.setAttribute("y",GROUND-th);trunk.setAttribute("width",tw);trunk.setAttribute("height",th+4);
-    canopy.setAttribute("transform",`translate(${SPOT.x} ${GROUND-th-40*g}) scale(${lerp(.15,1.5,g)})`);
+    canopy.setAttribute("transform",`translate(${SPOT.x} ${GROUND-th-30*g}) scale(${lerp(.15,1.7,g)})`);
     tree.setAttribute("opacity",t<GROW0?0:clamp(seg(t,GROW0,GROW0+.15)*1));
     sparks.forEach((g,i)=>{const ph=seg(t,4.4+i*.08,4.75+i*.08), sc=Math.sin(Math.PI*ph);
       g.firstChild.setAttribute("transform",`scale(${sc})`);g.setAttribute("opacity",t<4.4||t>GROW0+.6?0:1)});
