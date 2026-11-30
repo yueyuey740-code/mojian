@@ -58,7 +58,7 @@ section{display:grid;gap:.9rem}
   <div class="stage"><svg id="svgH" viewBox="0 0 1600 900" role="img" aria-label="noble 开场动画"></svg></div>
   <audio id="audioH" src="sound/noble-intro.mp3" preload="auto"></audio><div class="bar"><button id="playH">▶ 带声音播放</button><input id="scrubH" type="range" min="0" max="15.0" step="0.01" value="0" aria-label="noble 动画进度"><output id="timeH">0.00s</output></div>
   <div class="beats">
-    <div><b>0.0s</b><span>米色的画面，太阳、云、山丘和远处的大橡树都用和 logo 一样的棕色线条画成。小诺举着一颗种子走进来。</span><i>场景和 logo 同一套画法：米色底、胡桃棕线条、只有一种绿</i></div>
+    <div><b>0.0s</b><span>米色的画面，太阳、云、山丘和远处的大橡树都用和 logo 一样的棕色线条画成。小诺举着一颗种子走进来。</span><i>场景和 logo 同一套画法：米色底、胡桃棕线条、只有一种绿；但不出现任何像 logo 的形状</i></div>
     <div><b>1.6s</b><span>蹲下把种子埋进土里，溅起几粒土。</span><i>动作要一眼能看懂：挖坑、放种子</i></div>
     <div><b>2.2s</b><span>拿出洒水壶浇水，水滴落进土里。</span><i>谁都认得的「种东西」</i></div>
     <div><b>3.25s</b><span>冒出一棵小芽，两片叶子弹开。小诺高兴得蹦起来，然后往上一跳、跳出画面。</span><i>有因有果：浇了水就发芽</i></div>
@@ -273,9 +273,7 @@ function buildH(svg){
   // the old oak on the far hill, as a line drawing (its canopy has rings, like the logo)
   const oak=el("g",{},world);
   line("M292 606 C298 570 296 530 292 500 M314 606 C310 570 312 530 318 500",{p:oak,w:5});
-  el("circle",{cx:304,cy:452,r:56,fill:"#F4EFE6",stroke:COL,"stroke-width":5},oak);
-  el("circle",{cx:306,cy:450,r:34,fill:"none",stroke:COL,"stroke-width":4,opacity:.55},oak);
-  el("circle",{cx:308,cy:448,r:7,fill:GREEN},oak);
+  el("path",{d:"M0.0 -50.0 Q26.1 -63.1 35.4 -35.4 Q63.1 -26.1 50.0 0.0 Q63.1 26.1 35.4 35.4 Q26.1 63.1 0.0 50.0 Q-26.1 63.1 -35.4 35.4 Q-63.1 26.1 -50.0 0.0 Q-63.1 -26.1 -35.4 -35.4 Q-26.1 -63.1 -0.0 -50.0Z",transform:"translate(304 452)",fill:"#F4EFE6",stroke:COL,"stroke-width":5,"stroke-linejoin":"round"},oak);
   line(`M-200 ${GROUND} C200 ${GROUND-20} 600 ${GROUND-8} 900 ${GROUND} C1200 ${GROUND+8} 1500 ${GROUND-14} 1800 ${GROUND-6}`,{w:LW});
   const grass=el("g",{},world);
   [120,260,470,560,1040,1160,1300,1460].forEach((x,i)=>line(`M${x} ${GROUND+22+(i%3)*14} l7 -12 l7 12`,{p:grass,w:4,op:.6}));
@@ -283,16 +281,15 @@ function buildH(svg){
   [[180,GROUND-4],[640,GROUND-2],[1230,GROUND],[1420,GROUND-8]].forEach(([x,y])=>{line(`M${x} ${y} v-22`,{p:flowers,w:4});el("circle",{cx:x,cy:y-28,r:7,fill:GREEN},flowers)});
   const mound=el("path",{d:`M${SPOT.x-40} ${GROUND+2} q40 -22 80 0z`,fill:COL,opacity:0},world);
   const dirt=[...Array(8)].map(()=>el("rect",{width:7,height:7,fill:COL,opacity:0},world));
-  // seed "glow": thin green ripples spreading out — a preview of the rings
+  // the sprout twinkles before it grows (short green sparkle ticks)
   const halo=el("g",{},world);
-  const haloRings=[0,1,2].map(()=>el("circle",{cx:SPOT.x,cy:GROUND-30,r:0,fill:"none",stroke:GREEN,"stroke-width":4},halo));
+  const sparks=[[-46,-70],[42,-86],[-20,-118],[58,-40],[-64,-30]].map(([dx,dy])=>{const g=el("g",{transform:`translate(${SPOT.x+dx} ${GROUND+dy})`},halo);
+    line("M0 -13 V13 M-13 0 H13",{p:g,w:4.5,stroke:GREEN});return g});
   // sprout -> sapling
   const tree=el("g",{},world);
   const trunk=el("rect",{fill:COL,rx:4},tree);
   const canopy=el("g",{},tree);
-  el("circle",{cx:0,cy:0,r:62,fill:"#F4EFE6",stroke:COL,"stroke-width":5},canopy);
-  el("circle",{cx:0,cy:0,r:38,fill:"none",stroke:COL,"stroke-width":4,opacity:.55},canopy);
-  el("circle",{cx:0,cy:0,r:8,fill:GREEN},canopy);
+  el("path",{d:"M0.0 -58.0 Q30.3 -73.2 41.0 -41.0 Q73.2 -30.3 58.0 0.0 Q73.2 30.3 41.0 41.0 Q30.3 73.2 0.0 58.0 Q-30.3 73.2 -41.0 41.0 Q-73.2 30.3 -58.0 0.0 Q-73.2 -30.3 -41.0 -41.0 Q-30.3 -73.2 -0.0 -58.0Z",fill:"#F4EFE6",stroke:COL,"stroke-width":5,"stroke-linejoin":"round"},canopy);
   const sprout=el("g",{},world);
   const stem=el("path",{fill:"none",stroke:GREEN,"stroke-width":5,"stroke-linecap":"round"},sprout);
   const leafL=el("path",{d:"M0 0 q-20 -4 -26 -20 q20 -2 26 20z",fill:GREEN},sprout);
@@ -394,8 +391,8 @@ function buildH(svg){
     trunk.setAttribute("x",SPOT.x-tw/2);trunk.setAttribute("y",GROUND-th);trunk.setAttribute("width",tw);trunk.setAttribute("height",th+4);
     canopy.setAttribute("transform",`translate(${SPOT.x} ${GROUND-th-40*g}) scale(${lerp(.15,1.5,g)})`);
     tree.setAttribute("opacity",t<GROW0?0:clamp(seg(t,GROW0,GROW0+.15)*1));
-    haloRings.forEach((c,i)=>{const ph=((t-4.45)*.9+i/3)%1, on=t>4.45&&t<GROW0+.5;
-      c.setAttribute("r",lerp(14,120,ph));c.setAttribute("opacity",on?(1-ph)*.8*(1-seg(t,GROW0+.2,GROW0+.5)):0)});
+    sparks.forEach((g,i)=>{const ph=seg(t,4.4+i*.08,4.75+i*.08), sc=Math.sin(Math.PI*ph);
+      g.firstChild.setAttribute("transform",`scale(${sc})`);g.setAttribute("opacity",t<4.4||t>GROW0+.6?0:1)});
     /* ---- iris from bark into the rings ---- */
     const ir=seg(t,IRIS0,IRIS1);
     irisHole.setAttribute("r",t<IRIS0?0:lerp(0,1000,eIn(ir)));
