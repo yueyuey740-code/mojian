@@ -1,0 +1,162 @@
+<title>开场动画 · Zenith House / Heirloom</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Fraunces:opsz,wght@9..144,700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<style>
+/* Layout: two 16:9 stages stacked, each with a transport bar (replay + scrubber). Stage colors are the brands' own; page chrome follows the viewer theme. */
+:root{--bg:#F2F2EF;--panel:#FFFFFF;--ink:#16161A;--muted:#6B6B72;--line:#DEDED8;--accent:#FF6A1F;
+  --f-head:"Space Grotesk","Noto Sans SC",system-ui,sans-serif;--f-body:"Noto Sans SC",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0F12;--panel:#18181D;--ink:#EDEDF0;--muted:#9A9AA3;--line:#2A2A31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F0F12;--panel:#18181D;--ink:#EDEDF0;--muted:#9A9AA3;--line:#2A2A31;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.7;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem 4rem}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:3rem}
+h1,h2{font-family:var(--f-head);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,3rem)}
+h2{font-size:1.4rem}
+p{margin:0}
+.lede{color:var(--muted);max-width:40em}
+.eyebrow{font-family:var(--f-head);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+section{display:grid;gap:.9rem}
+.stage{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.stage svg{display:block;width:100%;height:100%}
+.bar{display:flex;gap:.8rem;align-items:center}
+.bar button{font:inherit;font-family:var(--f-head);font-weight:700;font-size:.85rem;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:.45rem 1rem;cursor:pointer;flex:none}
+.bar button:focus-visible,.bar input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.bar input{flex:1;min-width:0;accent-color:var(--accent)}
+.bar output{font-family:var(--f-head);font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted);width:4.2em;text-align:right;flex:none}
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;font-size:.88rem;color:var(--muted)}
+.beats div{border-top:1px solid var(--line);padding-top:.5rem}
+.beats b{font-family:var(--f-head);color:var(--ink);font-variant-numeric:tabular-nums;margin-right:.4rem}
+</style>
+
+<div class="wrap">
+<header style="display:grid;gap:.8rem">
+  <p class="eyebrow">开场动画 · 纯代码绘制</p>
+  <h1>Zenith House 与 Heirloom 的开场</h1>
+  <p class="lede">两段动画都用 SVG 加 JavaScript 逐帧计算，没有用视频素材。每段约 5 秒，可以重播，也可以拖动进度条一帧一帧地看。</p>
+</header>
+
+<section>
+  <p class="eyebrow">Z7 · 日出天顶</p>
+  <h2>zenith house</h2>
+  <div class="stage"><svg id="svgZ" viewBox="0 0 1600 900" role="img" aria-label="zenith house 开场动画"></svg></div>
+  <div class="bar"><button id="playZ">重播</button><input id="scrubZ" type="range" min="0" max="5" step="0.01" value="0" aria-label="zenith house 动画进度"><output id="timeZ">0.00s</output></div>
+  <div class="beats">
+    <div><b>0.0s</b>一条地平线从中间向两边展开。</div>
+    <div><b>0.5s</b>字母一个接一个从地平线下升起来，i 没有点。</div>
+    <div><b>1.6s</b>橙色太阳从左边地平线升起，沿弧线升到 i 的正上方。</div>
+    <div><b>2.9s</b>太阳到达天顶，回弹一下，光圈向外扩散。</div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">H6 · 年轮生长</p>
+  <h2>heirloom</h2>
+  <div class="stage"><svg id="svgH" viewBox="0 0 1600 900" role="img" aria-label="heirloom 开场动画"></svg></div>
+  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="5" step="0.01" value="0" aria-label="heirloom 动画进度"><output id="timeH">0.00s</output></div>
+  <div class="beats">
+    <div><b>0.2s</b>绿色的种子弹出来。</div>
+    <div><b>0.6s</b>三圈年轮从种子一圈一圈长出来，一边长一边画线。</div>
+    <div><b>2.6s</b>标志移到左边、缩小。</div>
+    <div><b>3.3s</b>heirloom 一个字母一个字母浮现。</div>
+  </div>
+</section>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const el=(tag,attrs,parent)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);parent&&parent.appendChild(n);return n};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3);
+const eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+function measure(font,chars){const c=document.createElement("canvas").getContext("2d");c.font=font;return chars.map(ch=>c.measureText(ch).width)}
+
+/* ---------- Zenith House ---------- */
+function buildZ(svg){
+  svg.innerHTML="";
+  el("rect",{width:1600,height:900,fill:"#FFFFFF"},svg);
+  const FS=190, BASE=600, chars=[..."zenıth house"];
+  const w=measure(`900 ${FS}px Rubik`,chars), total=w.reduce((a,b)=>a+b,0);
+  let x=800-total/2; const xs=[]; chars.forEach((c,i)=>{xs.push(x);x+=w[i]});
+  const defs=el("defs",{},svg);
+  const cp=el("clipPath",{id:"zClip"},defs); el("rect",{x:0,y:0,width:1600,height:BASE+6},cp);
+  const glow=el("radialGradient",{id:"zGlow"},defs);
+  el("stop",{offset:"0","stop-color":"#FF6A1F","stop-opacity":".35"},glow);el("stop",{offset:"1","stop-color":"#FF6A1F","stop-opacity":"0"},glow);
+  const horizon=el("line",{x1:800,x2:800,y1:BASE+2,y2:BASE+2,stroke:"#16161A","stroke-width":4,"stroke-linecap":"round"},svg);
+  const g=el("g",{"clip-path":"url(#zClip)"},svg);
+  const letters=chars.map((c,i)=>{const t=el("text",{x:xs[i],y:BASE,"font-family":"Rubik","font-weight":900,"font-size":FS,fill:"#16161A"},g);t.textContent=c;return t});
+  const iIdx=3, ix=xs[iIdx]+w[iIdx]/2, xh=FS*.52, sunY=BASE-xh-150;
+  const halo=el("circle",{cx:ix,cy:sunY,r:0,fill:"url(#zGlow)"},svg);
+  const trail=[0,1,2,3,4].map(k=>el("circle",{r:0,fill:"#FF6A1F",opacity:0},svg));
+  const pulse=el("circle",{cx:ix,cy:sunY,r:0,fill:"none",stroke:"#FF6A1F","stroke-width":4,opacity:0},svg);
+  const ring=el("circle",{cx:ix,cy:sunY,r:44,fill:"none",stroke:"#FF6A1F","stroke-width":5,opacity:0},svg);
+  const sun=el("circle",{cx:0,cy:0,r:30,fill:"#FF6A1F",opacity:0},svg);
+  const P0={x:xs[0]-40,y:BASE}, P1={x:xs[0]+60,y:sunY-170}, P2={x:ix,y:sunY};
+  const bez=u=>({x:(1-u)**2*P0.x+2*(1-u)*u*P1.x+u*u*P2.x,y:(1-u)**2*P0.y+2*(1-u)*u*P1.y+u*u*P2.y});
+  const halfW=total/2+60;
+  return function(t){
+    const h=eOut(seg(t,0,.7)); horizon.setAttribute("x1",800-halfW*h); horizon.setAttribute("x2",800+halfW*h);
+    horizon.setAttribute("opacity",1-seg(t,1.9,2.5));
+    letters.forEach((L,i)=>{const s=seg(t,.45+i*.07,1.05+i*.07);L.setAttribute("transform",`translate(0 ${(1-eOut(s))*(FS*1.05)})`)});
+    const s=seg(t,1.6,2.9), u=eInOut(s), p=bez(u);
+    sun.setAttribute("opacity",t<1.6?0:1);
+    sun.setAttribute("cx",p.x);sun.setAttribute("cy",p.y);
+    sun.setAttribute("r",30*(t<2.9?lerp(.55,1,u):1+.35*Math.sin(Math.PI*seg(t,2.9,3.3))));
+    trail.forEach((c,k)=>{const uu=eInOut(clamp(s-(k+1)*.045));const q=bez(uu);c.setAttribute("cx",q.x);c.setAttribute("cy",q.y);c.setAttribute("r",30*(1-(k+1)*.15));c.setAttribute("opacity",(t>1.6&&t<3.1)?(.22-k*.04)*(1-seg(t,2.8,3.1)):0)});
+    const pu=seg(t,2.9,3.9); pulse.setAttribute("r",30+110*eOut(pu)); pulse.setAttribute("opacity",t<2.9?0:.6*(1-pu));
+    ring.setAttribute("opacity",.4*eOut(seg(t,3.2,3.8)));
+    halo.setAttribute("r",160*eOut(seg(t,2.9,3.8)));
+  };
+}
+
+/* ---------- Heirloom ---------- */
+function buildH(svg){
+  svg.innerHTML="";
+  el("rect",{width:1600,height:900,fill:"#F4EFE6"},svg);
+  const COL="#5A3E2B", FS=180, BASE=520;
+  const chars=[..."heirloom"], w=measure(`700 ${FS}px Fraunces`,chars), total=w.reduce((a,b)=>a+b,0);
+  const MARK_S=1.6, gap=70, markW=160*MARK_S, groupW=markW+gap+total, gx=800-groupW/2;
+  const finalC={x:gx+markW/2,y:450}, startC={x:800,y:450};
+  const mark=el("g",{},svg);
+  const rings=[{rx:34,ry:32,cx:102,cy:100},{rx:55,ry:51,cx:99,cy:102},{rx:76,ry:72,cx:96,cy:104}].map(r=>{
+    const e=el("ellipse",{cx:r.cx,cy:r.cy,rx:r.rx,ry:r.ry,fill:"none",stroke:COL,"stroke-width":7,"stroke-linecap":"round"},mark);
+    const L=e.getTotalLength?e.getTotalLength():2*Math.PI*Math.sqrt((r.rx*r.rx+r.ry*r.ry)/2);
+    e.setAttribute("stroke-dasharray",L);return {e,L,r};
+  });
+  const seed=el("circle",{cx:106,cy:98,r:12,fill:"#1F8A70"},mark);
+  let x=gx+markW+gap; const letters=chars.map((c,i)=>{const t=el("text",{x:x,y:BASE,"font-family":"Fraunces","font-weight":700,"font-size":FS,fill:COL},svg);t.textContent=c;x+=w[i];return t});
+  return function(t){
+    const m=eInOut(seg(t,2.6,3.4));
+    const cx=lerp(startC.x,finalC.x,m), cy=lerp(startC.y,finalC.y,m), sc=lerp(2.3,MARK_S,m);
+    mark.setAttribute("transform",`translate(${cx} ${cy}) scale(${sc}) translate(-100 -100)`);
+    const sp=seg(t,.2,.65); seed.setAttribute("transform",`translate(106 98) scale(${t<.2?0:eBack(sp)}) translate(-106 -98)`);
+    rings.forEach((R,i)=>{const s=seg(t,.6+i*.45,1.6+i*.45), k=eOut(s);
+      R.e.setAttribute("stroke-dashoffset",R.L*(1-k));
+      R.e.setAttribute("transform",`translate(${R.r.cx} ${R.r.cy}) scale(${lerp(.35,1,k)}) translate(${-R.r.cx} ${-R.r.cy})`);
+      R.e.setAttribute("opacity",t<.6+i*.45?0:1)});
+    const bump=seg(t,3.9,4.5); seed.setAttribute("r",12+3*Math.sin(Math.PI*bump));
+    letters.forEach((L,i)=>{const s=eOut(seg(t,3.3+i*.07,3.95+i*.07));L.setAttribute("opacity",s);L.setAttribute("transform",`translate(0 ${(1-s)*36})`)});
+  };
+}
+
+/* ---------- playback ---------- */
+const DUR=5, capture=location.search.includes("capture"), reduce=capture||matchMedia("(prefers-reduced-motion: reduce)").matches;
+function player(id,build){
+  const svg=document.getElementById("svg"+id), scrub=document.getElementById("scrub"+id), out=document.getElementById("time"+id), btn=document.getElementById("play"+id);
+  const render=build(svg); let start=null, raf=0;
+  const show=t=>{render(t);scrub.value=t;out.textContent=t.toFixed(2)+"s"};
+  const tick=now=>{if(start===null)start=now;const t=Math.min(DUR,(now-start)/1000);show(t);if(t<DUR)raf=requestAnimationFrame(tick)};
+  const play=()=>{cancelAnimationFrame(raf);start=null;raf=requestAnimationFrame(tick)};
+  btn.addEventListener("click",play);
+  scrub.addEventListener("input",()=>{cancelAnimationFrame(raf);show(+scrub.value)});
+  window["render"+id]=render;
+  if(reduce)show(DUR);else{show(0);
+    const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();io.disconnect()}},{threshold:.5});io.observe(svg)}
+}
+(document.fonts?Promise.all([document.fonts.load("900 190px Rubik"),document.fonts.load("700 180px Fraunces")]).catch(()=>{}):Promise.resolve()).then(()=>{
+  player("Z",buildZ);player("H",buildH);window.introReady=true;
+});
+</script>
