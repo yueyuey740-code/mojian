@@ -58,7 +58,7 @@ section{display:grid;gap:.9rem}
   <div class="stage"><svg id="svgH" viewBox="0 0 1600 900" role="img" aria-label="noble 开场动画"></svg></div>
   <audio id="audioH" src="sound/noble-intro.mp3" preload="auto"></audio><div class="bar"><button id="playH">▶ 带声音播放</button><input id="scrubH" type="range" min="0" max="15.0" step="0.01" value="0" aria-label="noble 动画进度"><output id="timeH">0.00s</output></div>
   <div class="beats">
-    <div><b>0.0s</b><span>暖色的天空、飘动的云、远处山上一棵大橡树。小诺举着一颗种子走进草地。</span><i>先交代场景和角色在做什么</i></div>
+    <div><b>0.0s</b><span>米色的画面，太阳、云、山丘和远处的大橡树都用和 logo 一样的棕色线条画成。小诺举着一颗种子走进来。</span><i>场景和 logo 同一套画法：米色底、胡桃棕线条、只有一种绿</i></div>
     <div><b>1.6s</b><span>蹲下把种子埋进土里，溅起几粒土。</span><i>动作要一眼能看懂：挖坑、放种子</i></div>
     <div><b>2.2s</b><span>拿出洒水壶浇水，水滴落进土里。</span><i>谁都认得的「种东西」</i></div>
     <div><b>3.25s</b><span>冒出一棵小芽，两片叶子弹开。小诺高兴得蹦起来，然后往上一跳、跳出画面。</span><i>有因有果：浇了水就发芽</i></div>
@@ -258,42 +258,50 @@ function buildH(svg){
   const frameAt=(key,t)=>{const fr=NOBBY.S[key].frames;let tot=fr.reduce((a,f)=>a+f[1],0),m=(t*1000)%tot;for(const f of fr){if(m<f[1])return f[0];m-=f[1]}return fr[0][0]};
   const drawNob=(g,o)=>{let h="";NOBBY.sprite(o).forEach((row,y)=>row.forEach((c,x)=>{if(c)h+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${NOBBY.COL[c]}"/>`}));g.innerHTML=h};
 
-  /* ---- the illustrated world ---- */
-  const GROUND=690, SPOT={x:880,y:GROUND};
+  /* ---- the world, drawn in the logo's language: cream ground, walnut line art, one green ---- */
+  const GROUND=690, SPOT={x:880,y:GROUND}, LW=6;
+  const line=(d,o={})=>el("path",{d,fill:o.fill||"none",stroke:o.stroke||COL,"stroke-width":o.w||LW,"stroke-linecap":"round","stroke-linejoin":"round",opacity:o.op??1},o.p||world);
   const world=el("g",{},svg);
-  el("rect",{x:-400,y:-400,width:2400,height:1700,fill:"url(#hSky)"},world);
+  el("rect",{x:-400,y:-400,width:2400,height:1700,fill:"#F4EFE6"},world);
   const sunGrp=el("g",{},world);
-  el("circle",{r:150,fill:"url(#hSun)"},sunGrp);el("circle",{r:46,fill:"#F6C27A"},sunGrp);
-  const clouds=[[260,170,1],[760,120,.8],[1250,210,1.1]].map(([x,y,s])=>{const g=el("g",{fill:"#FFFFFF",opacity:.85},world);
-    el("ellipse",{cx:0,cy:0,rx:70*s,ry:22*s},g);el("ellipse",{cx:-30*s,cy:-14*s,rx:34*s,ry:24*s},g);el("ellipse",{cx:22*s,cy:-20*s,rx:40*s,ry:30*s},g);return{g,x,y}});
-  el("path",{d:"M-200 560 C150 470 380 500 620 545 C880 590 1100 470 1400 500 C1600 520 1700 560 1800 560 V1300 H-200Z",fill:"#E2D6BE"},world);
-  el("path",{d:"M-200 620 C120 560 300 575 520 610 C760 650 980 560 1220 585 C1450 610 1600 640 1800 630 V1300 H-200Z",fill:"#C9C29A"},world);
-  // the old oak on the far hill — the family tree
+  el("circle",{r:40,fill:"#F4EFE6",stroke:COL,"stroke-width":LW},sunGrp);
+  for(let k=0;k<8;k++){const a=k/8*Math.PI*2;line(`M${Math.cos(a)*56} ${Math.sin(a)*56} L${Math.cos(a)*72} ${Math.sin(a)*72}`,{p:sunGrp,w:5})}
+  const clouds=[[250,170,1],[760,120,.8],[1260,200,1.1]].map(([x,y,s])=>{const g=el("g",{},world);
+    line(`M${-70*s} 0 q${4*s} ${-26*s} ${30*s} ${-22*s} q${12*s} ${-30*s} ${44*s} ${-18*s} q${30*s} ${-6*s} ${36*s} ${22*s} q${30*s} ${2*s} ${30*s} ${18*s}Z`,{p:g,w:4.5,fill:"#F4EFE6"});return{g,x,y}});
+  line("M-200 560 C150 470 380 500 620 545 C880 590 1100 470 1400 500 C1600 520 1700 560 1800 560",{op:.28,w:5});
+  line("M-200 620 C120 560 300 575 520 610 C760 650 980 560 1220 585 C1450 610 1600 640 1800 630",{op:.5,w:5});
+  // the old oak on the far hill, as a line drawing (its canopy has rings, like the logo)
   const oak=el("g",{},world);
-  el("path",{d:"M300 600 C306 560 300 520 296 488 L318 488 C314 520 312 560 322 600Z",fill:"#6B4A33"},oak);
-  [[300,452,64,"#5E8F6C"],[262,474,44,"#4F8462"],[342,470,48,"#4F8462"],[300,420,46,"#6E9E79"]].forEach(([x,y,r,c])=>el("circle",{cx:x,cy:y,r,fill:c},oak));
-  el("path",{d:`M-200 ${GROUND} C200 ${GROUND-20} 600 ${GROUND-8} 900 ${GROUND} C1200 ${GROUND+8} 1500 ${GROUND-14} 1800 ${GROUND-6} V1300 H-200Z`,fill:"#93B184"},world);
-  el("path",{d:`M-200 ${GROUND} C200 ${GROUND-20} 600 ${GROUND-8} 900 ${GROUND} C1200 ${GROUND+8} 1500 ${GROUND-14} 1800 ${GROUND-6}`,fill:"none",stroke:"#759C6C","stroke-width":6},world);
+  line("M292 606 C298 570 296 530 292 500 M314 606 C310 570 312 530 318 500",{p:oak,w:5});
+  el("circle",{cx:304,cy:452,r:56,fill:"#F4EFE6",stroke:COL,"stroke-width":5},oak);
+  el("circle",{cx:306,cy:450,r:34,fill:"none",stroke:COL,"stroke-width":4,opacity:.55},oak);
+  el("circle",{cx:308,cy:448,r:7,fill:GREEN},oak);
+  line(`M-200 ${GROUND} C200 ${GROUND-20} 600 ${GROUND-8} 900 ${GROUND} C1200 ${GROUND+8} 1500 ${GROUND-14} 1800 ${GROUND-6}`,{w:LW});
+  const grass=el("g",{},world);
+  [120,260,470,560,1040,1160,1300,1460].forEach((x,i)=>line(`M${x} ${GROUND+22+(i%3)*14} l7 -12 l7 12`,{p:grass,w:4,op:.6}));
   const flowers=el("g",{},world);
-  [[140,712,"#F2B5A0"],[420,730,"#F6E3A0"],[610,716,"#F2B5A0"],[1180,724,"#F6E3A0"],[1380,710,"#F2B5A0"],[1500,738,"#FFFFFF"]].forEach(([x,y,c])=>{
-    el("path",{d:`M${x} ${y} v14`,stroke:"#759C6C","stroke-width":3},flowers);el("circle",{cx:x,cy:y,r:6,fill:c},flowers)});
-  const mound=el("path",{d:`M${SPOT.x-40} ${GROUND+2} q40 -20 80 0z`,fill:"#7A5A44",opacity:0},world);
-  const dirt=[...Array(8)].map(()=>el("rect",{width:7,height:7,fill:"#7A5A44",opacity:0},world));
-  const halo=el("circle",{cx:SPOT.x,cy:GROUND-30,r:0,fill:"url(#hGlow)"},world);
+  [[180,GROUND-4],[640,GROUND-2],[1230,GROUND],[1420,GROUND-8]].forEach(([x,y])=>{line(`M${x} ${y} v-22`,{p:flowers,w:4});el("circle",{cx:x,cy:y-28,r:7,fill:GREEN},flowers)});
+  const mound=el("path",{d:`M${SPOT.x-40} ${GROUND+2} q40 -22 80 0z`,fill:COL,opacity:0},world);
+  const dirt=[...Array(8)].map(()=>el("rect",{width:7,height:7,fill:COL,opacity:0},world));
+  // seed "glow": thin green ripples spreading out — a preview of the rings
+  const halo=el("g",{},world);
+  const haloRings=[0,1,2].map(()=>el("circle",{cx:SPOT.x,cy:GROUND-30,r:0,fill:"none",stroke:GREEN,"stroke-width":4},halo));
   // sprout -> sapling
   const tree=el("g",{},world);
   const trunk=el("rect",{fill:COL,rx:4},tree);
   const canopy=el("g",{},tree);
-  const canopyParts=[[0,-10,58,"#3E7A5A"],[-40,8,40,"#4F8C6A"],[40,6,44,"#4F8C6A"],[0,-46,40,"#5E9B76"]].map(([x,y,r,c])=>el("circle",{cx:x,cy:y,r,fill:c},canopy));
+  el("circle",{cx:0,cy:0,r:62,fill:"#F4EFE6",stroke:COL,"stroke-width":5},canopy);
+  el("circle",{cx:0,cy:0,r:38,fill:"none",stroke:COL,"stroke-width":4,opacity:.55},canopy);
+  el("circle",{cx:0,cy:0,r:8,fill:GREEN},canopy);
   const sprout=el("g",{},world);
-  const stem=el("path",{fill:"none",stroke:"#3E8A5F","stroke-width":5,"stroke-linecap":"round"},sprout);
-  const leafL=el("path",{d:"M0 0 q-20 -4 -26 -20 q20 -2 26 20z",fill:"#4FB383"},sprout);
-  const leafR=el("path",{d:"M0 0 q20 -4 26 -20 q-20 -2 -26 20z",fill:"#4FB383"},sprout);
+  const stem=el("path",{fill:"none",stroke:GREEN,"stroke-width":5,"stroke-linecap":"round"},sprout);
+  const leafL=el("path",{d:"M0 0 q-20 -4 -26 -20 q20 -2 26 20z",fill:GREEN},sprout);
+  const leafR=el("path",{d:"M0 0 q20 -4 26 -20 q-20 -2 -26 20z",fill:GREEN},sprout);
   const nobA=el("g",{"shape-rendering":"crispEdges"},world);
   const seedW=el("circle",{r:9,fill:GREEN},world);
   const can=el("g",{"shape-rendering":"crispEdges"},world);
   ["..KK.....","GGGGG....","GGGGGGGGG","GGGGG.KK.","GGGGG....",".GGG....."].forEach((r,y)=>[...r].forEach((c,x)=>{if(c!==".")el("rect",{x,y,width:1.02,height:1.02,fill:c==="G"?GREEN:"#3B2A1E"},can)}));
-  const drops=[...Array(6)].map(()=>el("rect",{width:6,height:12,rx:3,fill:"#6FA8D6",opacity:0},world));
+  const drops=[...Array(6)].map(()=>el("rect",{width:6,height:12,rx:3,fill:GREEN,opacity:0},world));
   const STOP_X=SPOT.x-120;
   const nobX=t=>t<1.6?lerp(-140,STOP_X,eOut(seg(t,0,1.6))):STOP_X;
 
@@ -333,7 +341,7 @@ function buildH(svg){
   // bark overlay for the iris
   const bark=el("g",{mask:"url(#hIris)"},svg);
   el("rect",{width:1600,height:900,fill:COL},bark);
-  const barkLines=el("g",{stroke:"#4A3223","stroke-width":10,"stroke-linecap":"round",fill:"none"},bark);
+  const barkLines=el("g",{stroke:"#F4EFE6","stroke-width":6,"stroke-linecap":"round",fill:"none",opacity:.35},bark);
   [[180,-50,1000],[420,-80,980],[700,-40,1000],[960,-90,990],[1230,-60,1000],[1460,-70,980]].forEach(([x,y,h])=>el("path",{d:`M${x} ${y} c-30 ${h/3} 30 ${h/1.5} 0 ${h}`},barkLines));
 
   const GROW0=4.8, GROW1=5.7, Z0=5.5, Z1=6.3, IRIS0=6.3, IRIS1=6.9;
@@ -348,7 +356,6 @@ function buildH(svg){
     const tl=eInOut(seg(t,GROW0,GROW1));
     const sa=lerp(-.35,-2.8,tl), sx=800+Math.cos(sa)*700, sy=620+Math.sin(sa)*520;
     sunGrp.setAttribute("transform",`translate(${sx} ${sy})`);
-    sky0.setAttribute("stop-color",tl>0&&tl<1?`rgb(${Math.round(lerp(246,250,Math.sin(Math.PI*tl)))},${Math.round(lerp(227,210,Math.sin(Math.PI*tl)))},${Math.round(lerp(200,170,Math.sin(Math.PI*tl)))})`:"#F6E3C8");
     clouds.forEach((c,i)=>c.g.setAttribute("transform",`translate(${c.x+t*14*(1+i*.3)+tl*900*(1+i*.2)} ${c.y})`));
     // Nobby
     const nx=nobX(t);
@@ -385,10 +392,10 @@ function buildH(svg){
     sprout.setAttribute("opacity",t<3.25?0:1-seg(t,GROW0+.2,GROW0+.45));
     const g=eOut(seg(t,GROW0,GROW1)), th=lerp(30,300,g), tw=lerp(6,30,g);
     trunk.setAttribute("x",SPOT.x-tw/2);trunk.setAttribute("y",GROUND-th);trunk.setAttribute("width",tw);trunk.setAttribute("height",th+4);
-    canopy.setAttribute("transform",`translate(${SPOT.x} ${GROUND-th-30*g}) scale(${lerp(.15,1.9,g)})`);
+    canopy.setAttribute("transform",`translate(${SPOT.x} ${GROUND-th-40*g}) scale(${lerp(.15,1.5,g)})`);
     tree.setAttribute("opacity",t<GROW0?0:clamp(seg(t,GROW0,GROW0+.15)*1));
-    const hp=seg(t,4.45,GROW0+.3);
-    halo.setAttribute("r",lerp(20,160,eOut(hp))*(t<GROW0+.3?1:1-seg(t,GROW0+.3,GROW0+.6)));halo.setAttribute("opacity",t<4.45?0:1);
+    haloRings.forEach((c,i)=>{const ph=((t-4.45)*.9+i/3)%1, on=t>4.45&&t<GROW0+.5;
+      c.setAttribute("r",lerp(14,120,ph));c.setAttribute("opacity",on?(1-ph)*.8*(1-seg(t,GROW0+.2,GROW0+.5)):0)});
     /* ---- iris from bark into the rings ---- */
     const ir=seg(t,IRIS0,IRIS1);
     irisHole.setAttribute("r",t<IRIS0?0:lerp(0,1000,eIn(ir)));
