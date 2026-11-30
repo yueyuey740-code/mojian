@@ -1,4 +1,4 @@
-<title>开场动画 · Zenyth / Heirloom</title>
+<title>开场动画 · Zenix / Heirloom</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Fraunces:opsz,wght@9..144,700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
 <style>
@@ -34,20 +34,20 @@ section{display:grid;gap:.9rem}
 <div class="wrap">
 <header style="display:grid;gap:.8rem">
   <p class="eyebrow">开场动画 · 纯代码绘制</p>
-  <h1>Zenyth 与 Heirloom 的开场</h1>
+  <h1>Zenix 与 Heirloom 的开场</h1>
   <p class="lede">两段动画都参考了大公司片头和开机动画的手法，比如 Pixar 的弹跳挤压、Google 的弹性字母、Netflix 落定时的光束、PlayStation 开机时粒子汇聚、电影公司的金属扫光，但动作都是围绕自己的 logo 重新设计的。每一拍参考了谁，写在动画下面。</p>
 </header>
 
 <section>
-  <p class="eyebrow">Zenyth · 太阳跳上天顶</p>
-  <h2>zenyth</h2>
-  <div class="stage"><svg id="svgZ" viewBox="0 0 1600 900" role="img" aria-label="zenyth 开场动画"></svg></div>
-  <div class="bar"><button id="playZ">重播</button><input id="scrubZ" type="range" min="0" max="5.6" step="0.01" value="0" aria-label="zenyth 动画进度"><output id="timeZ">0.00s</output></div>
+  <p class="eyebrow">Zenix · 太阳跳上天顶</p>
+  <h2>zenix</h2>
+  <div class="stage"><svg id="svgZ" viewBox="0 0 1600 900" role="img" aria-label="zenix 开场动画"></svg></div>
+  <div class="bar"><button id="playZ">重播</button><input id="scrubZ" type="range" min="0" max="5.6" step="0.01" value="0" aria-label="zenix 动画进度"><output id="timeZ">0.00s</output></div>
   <div class="beats">
-    <div><b>0.0s</b><span>zenyth 六个字母依次弹出来，带一点回弹。</span><i>Google 字标动画里有弹性、像玩具的字母</i></div>
-    <div><b>0.9s</b><span>橙色太阳从左上方落下，在每个字母头顶跳一下，被踩到的字母会被压扁再弹回。</span><i>Pixar 片头的挤压与拉伸；不同的是太阳只是路过，不会替换字母</i></div>
-    <div><b>2.7s</b><span>从 h 上起跳，一个大弧线飞到画面中央；i 的竖笔同时从下面长出来。</span><i>游戏开机动画的「蓄力、起跳」节奏</i></div>
-    <div><b>3.45s</b><span>太阳落在 i 的顶上成为那个点，压扁回弹，光圈扩散，一圈细光束向外一闪。</span><i>Netflix 片头落定时的光束爆开，只闪一下、很克制</i></div>
+    <div><b>0.0s</b><span>zenix 五个字母依次弹出来，带一点回弹；i 上面没有点。</span><i>Google 字标动画里有弹性、像玩具的字母</i></div>
+    <div><b>0.9s</b><span>橙色太阳从左上方落下，在 z、e、n 头顶各跳一下，然后跳过 i、落到 x 上，被踩到的字母会被压扁再弹回。</span><i>Pixar 片头的挤压与拉伸；不同的是太阳不替换字母</i></div>
+    <div><b>2.5s</b><span>从 x 上蓄力起跳，一个大弧线飞回 i 的正上方；i 跟着往上伸一下，像在接它。</span><i>游戏开机动画的「蓄力、起跳」节奏</i></div>
+    <div><b>3.4s</b><span>太阳停在 i 上方很高的地方，就是「天顶」，压扁回弹，光圈扩散，一圈细光束向外一闪。</span><i>Netflix 片头落定时的光束爆开，只闪一下、很克制</i></div>
   </div>
 </section>
 
@@ -81,79 +81,66 @@ function measure(font,chars){const c=document.createElement("canvas").getContext
 function rng(seed){return()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
 const DUR=5.6;
 
-/* ---------- Zenyth ---------- */
+/* ---------- Zenix ---------- */
 function buildZ(svg){
   svg.innerHTML="";
-  el("rect",{width:1600,height:900,fill:"#FFFFFF"},svg);
+  const bg=el("rect",{width:1600,height:900,fill:"#FFFFFF",id:"zBg"},svg);
   const ORANGE="#FF6A1F", INK="#16161A";
-  const FS=150, BASE=680, chars=[..."zenyth"];
+  const FS=230, BASE=650, chars=[..."zenıx"], I=3;
   const w=measure(`900 ${FS}px Rubik`,chars), total=w.reduce((a,b)=>a+b,0);
   let x=800-total/2; const xs=[]; chars.forEach((c,i)=>{xs.push(x);x+=w[i]});
-  const xh=FS*.53, asc=FS*.73;
-  const tops=chars.map(c=>"th".includes(c)?BASE-asc:BASE-xh);
+  const xh=FS*.53, top=BASE-xh;
+  const SUN_R=40, IX=xs[I]+w[I]/2, SUN_Y=top-175;
   const defs=el("defs",{},svg);
   const glow=el("radialGradient",{id:"zGlow"},defs);
   el("stop",{offset:"0","stop-color":ORANGE,"stop-opacity":".32"},glow);el("stop",{offset:"1","stop-color":ORANGE,"stop-opacity":"0"},glow);
-  // i icon
-  const IX=800, STEM_W=52, STEM_TOP=318, STEM_BOT=468, SUN_R=34, SUN_Y=240;
   const halo=el("circle",{cx:IX,cy:SUN_Y,r:0,fill:"url(#zGlow)"},svg);
   const rays=el("g",{stroke:ORANGE,"stroke-linecap":"round"},svg);
-  const rayEls=[...Array(12)].map((_,k)=>el("line",{"stroke-width":5},rays));
-  const stem=el("rect",{x:IX-STEM_W/2,width:STEM_W,rx:13,fill:INK},svg);
+  const rayEls=[...Array(12)].map(()=>el("line",{"stroke-width":5},rays));
   const letters=chars.map((c,i)=>{const g=el("g",{},svg);const t=el("text",{x:xs[i],y:BASE,"font-family":"Rubik","font-weight":900,"font-size":FS,fill:INK},g);t.textContent=c;return g});
   const pulse=el("circle",{cx:IX,cy:SUN_Y,fill:"none",stroke:ORANGE,"stroke-width":4},svg);
-  const ring=el("circle",{cx:IX,cy:SUN_Y,r:50,fill:"none",stroke:ORANGE,"stroke-width":5},svg);
+  const ring=el("circle",{cx:IX,cy:SUN_Y,r:SUN_R+18,fill:"none",stroke:ORANGE,"stroke-width":6},svg);
   const sun=el("ellipse",{fill:ORANGE},svg);
-  // hop schedule: drop in, hop on each letter, leap to i
-  const T0=.9, HOP=.3;
-  const hits=chars.map((c,i)=>({t:T0+.25+i*HOP,x:xs[i]+w[i]/2,y:tops[i]-SUN_R}));
-  const start={t:T0,x:xs[0]-120,y:80};
-  const leap={t:hits[5].t+.12,dur:.7};
-  const land={t:leap.t+leap.dur};
+  // hops on z, e, n, x (skips the i), then leaps back to the zenith above the i
+  const T0=.9, HOP=.34, order=[0,1,2,4];
+  const hits=order.map((i,k)=>({i,t:T0+.25+k*HOP+(i===4?.12:0),x:xs[i]+w[i]/2,y:top-SUN_R}));
+  const start={t:T0,x:xs[0]-140,y:60};
+  const last=hits[hits.length-1], leap={t:last.t+.16,dur:.72}, land={t:leap.t+leap.dur};
   function sunPos(t){
     if(t<start.t)return null;
     let a=start,b=hits[0];
     for(let k=0;k<hits.length;k++){if(t>=hits[k].t){a=hits[k];b=hits[k+1]||null}}
-    if(b){const u=seg(t,a.t,b.t);const peak=Math.min(a.y,b.y)-(a===start?0:110);
-      if(a===start){return{x:lerp(a.x,b.x,u),y:lerp(a.y,b.y,eIn(u))}}
-      const y=(1-u)*(1-u)*a.y+2*(1-u)*u*peak+u*u*b.y;return{x:lerp(a.x,b.x,u),y}}
-    // after last hit: short pause then leap
-    const h=hits[5];
-    if(t<leap.t)return{x:h.x,y:h.y};
-    const u=eInOut(seg(t,leap.t,land.t)), c={x:(h.x+IX)/2+120,y:SUN_Y-260};
-    return{x:(1-u)**2*h.x+2*(1-u)*u*c.x+u*u*IX,y:(1-u)**2*h.y+2*(1-u)*u*c.y+u*u*SUN_Y};
+    if(b){const u=seg(t,a.t,b.t);
+      if(a===start)return{x:lerp(a.x,b.x,u),y:lerp(a.y,b.y,eIn(u))};
+      const peak=Math.min(a.y,b.y)-(b.i===4?190:120);
+      return{x:lerp(a.x,b.x,u),y:(1-u)*(1-u)*a.y+2*(1-u)*u*peak+u*u*b.y}}
+    if(t<leap.t)return{x:last.x,y:last.y};
+    const u=eInOut(seg(t,leap.t,land.t)), c={x:last.x+60,y:SUN_Y-240};
+    return{x:(1-u)**2*last.x+2*(1-u)*u*c.x+u*u*IX,y:(1-u)**2*last.y+2*(1-u)*u*c.y+u*u*SUN_Y};
   }
   return function(t){
-    // letters pop in with spring
-    letters.forEach((g,i)=>{const s=seg(t,.05+i*.08,.6+i*.08),k=t<.05+i*.08?0:eBack(s);
+    letters.forEach((g,i)=>{const s=seg(t,.05+i*.09,.62+i*.09),k=t<.05+i*.09?0:eBack(s);
       const cx=xs[i]+w[i]/2;
-      // squash when the sun lands on it
-      const q=bump(t,hits[i].t,.2)+ (i===5?bump(t,leap.t-.12,.2)*.6:0);
-      const sx=k*(1+.08*q), sy=k*(1-.16*q);
+      let sx=k,sy=k;
+      hits.forEach(h=>{if(h.i===i){const q=bump(t,h.t,.2)+(i===4?bump(t,leap.t-.14,.2)*.7:0);sx*=1+.08*q;sy*=1-.16*q}});
+      if(i===I){const st=bump(t,land.t-.2,.2), sq=bump(t,land.t,.24);sy*=1+.12*st-.1*sq;sx*=1-.04*st+.05*sq}
       g.setAttribute("transform",`translate(${cx} ${BASE}) scale(${sx} ${sy}) translate(${-cx} ${-BASE})`);
       g.setAttribute("opacity",clamp(s*3))});
-    // stem grows while the sun leaps
-    const gs=eOut(seg(t,leap.t+.1,land.t+.05));
-    const top=lerp(STEM_BOT,STEM_TOP,gs), sq=bump(t,land.t,.22);
-    stem.setAttribute("y",top+14*sq);stem.setAttribute("height",Math.max(0,STEM_BOT-top-14*sq));
-    stem.setAttribute("opacity",gs>0?1:0);
-    // sun
     const p=sunPos(t);
     if(!p){sun.setAttribute("opacity",0)}else{
       sun.setAttribute("opacity",1);
       let rx=SUN_R,ry=SUN_R;
       hits.forEach(h=>{const b=bump(t,h.t-.04,.14);rx*=1+.22*b;ry*=1-.25*b});
       const lb=bump(t,land.t-.03,.24);rx*=1+.25*lb;ry*=1-.28*lb;
-      const inAir=t>leap.t&&t<land.t?Math.sin(Math.PI*seg(t,leap.t,land.t)):0;ry*=1+.12*inAir;rx*=1-.08*inAir;
+      const air=t>leap.t&&t<land.t?Math.sin(Math.PI*seg(t,leap.t,land.t)):0;ry*=1+.12*air;rx*=1-.08*air;
       sun.setAttribute("cx",p.x);sun.setAttribute("cy",p.y+(SUN_R-ry));sun.setAttribute("rx",rx);sun.setAttribute("ry",ry);
     }
-    // landing effects
     const pu=seg(t,land.t,land.t+1);
-    pulse.setAttribute("r",SUN_R+120*eOut(pu));pulse.setAttribute("opacity",t<land.t?0:.55*(1-pu));
-    ring.setAttribute("opacity",.4*eOut(seg(t,land.t+.25,land.t+.8)));
-    halo.setAttribute("r",170*eOut(seg(t,land.t,land.t+.9)));
+    pulse.setAttribute("r",SUN_R+130*eOut(pu));pulse.setAttribute("opacity",t<land.t?0:.55*(1-pu));
+    ring.setAttribute("opacity",.3*eOut(seg(t,land.t+.25,land.t+.8)));
+    halo.setAttribute("r",180*eOut(seg(t,land.t,land.t+.9)));
     const rs=seg(t,land.t,land.t+.55);
-    rayEls.forEach((L,k)=>{const a=k/12*Math.PI*2+.13, r0=SUN_R+20+90*eOut(rs), r1=r0+lerp(60,10,rs);
+    rayEls.forEach((L,k)=>{const a=k/12*Math.PI*2+.13, r0=SUN_R+22+95*eOut(rs), r1=r0+lerp(64,10,rs);
       L.setAttribute("x1",IX+Math.cos(a)*r0);L.setAttribute("y1",SUN_Y+Math.sin(a)*r0);
       L.setAttribute("x2",IX+Math.cos(a)*r1);L.setAttribute("y2",SUN_Y+Math.sin(a)*r1);
       L.setAttribute("opacity",t<land.t?0:(1-rs)*.8)});
