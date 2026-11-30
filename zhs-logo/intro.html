@@ -35,14 +35,14 @@ section{display:grid;gap:.9rem}
 <header style="display:grid;gap:.8rem">
   <p class="eyebrow">开场动画 · 纯代码绘制</p>
   <h1>Zenix 与 Noble 的开场</h1>
-  <p class="lede">两段动画都参考了大公司片头和开机动画的手法，比如 Pixar 的弹跳挤压、Google 的弹性字母、Netflix 落定时的光束、PlayStation 开机时粒子汇聚、电影公司的金属扫光，但动作都是围绕自己的 logo 重新设计的。每一拍参考了谁，写在动画下面。</p>
+  <p class="lede">两段动画都参考了大公司片头和开机动画的手法，比如 Pixar 的弹跳挤压、Google 的弹性字母、Netflix 落定时的光束、PlayStation 开机时粒子汇聚、电影公司的金属扫光，但动作都是围绕自己的 logo 重新设计的。每一拍参考了谁，写在动画下面。点「带声音播放」可以连音效一起看，音效也是用代码合成的。</p>
 </header>
 
 <section>
   <p class="eyebrow">Zenix · 太阳跳上天顶</p>
   <h2>zenix</h2>
   <div class="stage"><svg id="svgZ" viewBox="0 0 1600 900" role="img" aria-label="zenix 开场动画"></svg></div>
-  <div class="bar"><button id="playZ">重播</button><input id="scrubZ" type="range" min="0" max="6.2" step="0.01" value="0" aria-label="zenix 动画进度"><output id="timeZ">0.00s</output></div>
+  <audio id="audioZ" src="sound/zenix-intro.mp3" preload="auto"></audio><div class="bar"><button id="playZ">▶ 带声音播放</button><input id="scrubZ" type="range" min="0" max="6.2" step="0.01" value="0" aria-label="zenix 动画进度"><output id="timeZ">0.00s</output></div>
   <div class="beats">
     <div><b>0.0s</b><span>zenix 五个字母依次弹出来，带一点回弹；i 上面没有点。</span><i>Google 字标动画里有弹性、像玩具的字母</i></div>
     <div><b>0.9s</b><span>橙色太阳从画面上方落下，在 z、e、n 头顶各跳一下，跳过 i，落到 x 上；被踩到的字母压扁再弹回。</span><i>Pixar 片头的挤压与拉伸；太阳不替换字母</i></div>
@@ -56,7 +56,7 @@ section{display:grid;gap:.9rem}
   <p class="eyebrow">Noble · 小诺种下一颗种子</p>
   <h2>noble</h2>
   <div class="stage"><svg id="svgH" viewBox="0 0 1600 900" role="img" aria-label="noble 开场动画"></svg></div>
-  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="15.0" step="0.01" value="0" aria-label="noble 动画进度"><output id="timeH">0.00s</output></div>
+  <audio id="audioH" src="sound/noble-intro.mp3" preload="auto"></audio><div class="bar"><button id="playH">▶ 带声音播放</button><input id="scrubH" type="range" min="0" max="15.0" step="0.01" value="0" aria-label="noble 动画进度"><output id="timeH">0.00s</output></div>
   <div class="beats">
     <div><b>0.0s</b><span>暖色的天空、飘动的云、远处山上一棵大橡树。小诺举着一颗种子走进草地。</span><i>先交代场景和角色在做什么</i></div>
     <div><b>1.6s</b><span>蹲下把种子埋进土里，溅起几粒土。</span><i>动作要一眼能看懂：挖坑、放种子</i></div>
@@ -432,12 +432,15 @@ function player(id,build){
   const render=build(svg); let start=null, raf=0;
   const show=t=>{render(t);scrub.value=t;out.textContent=t.toFixed(2)+"s"};
   const tick=now=>{if(start===null)start=now;const t=Math.min(DUR,(now-start)/1000);show(t);if(t<DUR)raf=requestAnimationFrame(tick)};
-  const play=()=>{cancelAnimationFrame(raf);start=null;raf=requestAnimationFrame(tick)};
-  btn.addEventListener("click",play);
-  scrub.addEventListener("input",()=>{cancelAnimationFrame(raf);show(+scrub.value)});
+  const audio=document.getElementById("audio"+id);
+  const play=(withSound)=>{cancelAnimationFrame(raf);start=null;
+    if(audio){audio.pause();audio.currentTime=0;if(withSound){const p=audio.play();if(p)p.catch(()=>{})}}
+    raf=requestAnimationFrame(tick)};
+  btn.addEventListener("click",()=>play(true));
+  scrub.addEventListener("input",()=>{cancelAnimationFrame(raf);if(audio)audio.pause();show(+scrub.value)});
   window["render"+id]=render;
   if(reduce)show(DUR);else{show(0);
-    const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();io.disconnect()}},{threshold:.5});io.observe(svg)}
+    const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play(false);io.disconnect()}},{threshold:.5});io.observe(svg)}
 }
 (document.fonts?Promise.all([document.fonts.load("900 150px Rubik"),document.fonts.load("700 180px Fraunces")]).catch(()=>{}):Promise.resolve()).then(()=>{
   player("Z",buildZ);player("H",buildH);window.introReady=true;
