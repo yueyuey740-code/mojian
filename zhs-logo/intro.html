@@ -42,7 +42,7 @@ section{display:grid;gap:.9rem}
   <p class="eyebrow">Zenix · 太阳跳上天顶</p>
   <h2>zenix</h2>
   <div class="stage"><svg id="svgZ" viewBox="0 0 1600 900" role="img" aria-label="zenix 开场动画"></svg></div>
-  <div class="bar"><button id="playZ">重播</button><input id="scrubZ" type="range" min="0" max="6.2" step="0.01" value="0" aria-label="zenix 动画进度"><output id="timeZ">0.00s</output></div>
+  <div class="bar"><button id="playZ">重播</button><input id="scrubZ" type="range" min="0" max="8.8" step="0.01" value="0" aria-label="zenix 动画进度"><output id="timeZ">0.00s</output></div>
   <div class="beats">
     <div><b>0.0s</b><span>zenix 五个字母依次弹出来，带一点回弹；i 上面没有点。</span><i>Google 字标动画里有弹性、像玩具的字母</i></div>
     <div><b>0.9s</b><span>橙色太阳从画面上方落下，在 z、e、n 头顶各跳一下，跳过 i，落到 x 上；被踩到的字母压扁再弹回。</span><i>Pixar 片头的挤压与拉伸；太阳不替换字母</i></div>
@@ -56,12 +56,13 @@ section{display:grid;gap:.9rem}
   <p class="eyebrow">Noble · 种子落水，年轮荡开</p>
   <h2>noble</h2>
   <div class="stage"><svg id="svgH" viewBox="0 0 1600 900" role="img" aria-label="noble 开场动画"></svg></div>
-  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="6.2" step="0.01" value="0" aria-label="noble 动画进度"><output id="timeH">0.00s</output></div>
+  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="8.8" step="0.01" value="0" aria-label="noble 动画进度"><output id="timeH">0.00s</output></div>
   <div class="beats">
     <div><b>0.0s</b><span>画面四周飘来几十粒微光，汇聚到中心，凝成绿色的种子。</span><i>PlayStation 开机动画里粒子汇聚成形</i></div>
     <div><b>1.1s</b><span>种子像落进水里，三圈年轮像水波一样荡开，先冲过头再收回到原位；还有一圈很淡的波纹一直散到消失。</span><i>水波和年轮的双关是自己的想法；冲过头再收回借了 iOS 动效里的弹簧手感</i></div>
     <div><b>2.8s</b><span>标志缩小、移到左边。</span><i>大多数品牌片头的收尾都是「图形让位给字标」</i></div>
     <div><b>3.3s</b><span>noble 从左到右被擦亮显现，最后一道暖光从字面上扫过。</span><i>电影公司片头的金属扫光，这里换成柔和的暖色</i></div>
+    <div><b>5.0s</b><span>像素小诺从右边一路走进来，停在 noble 旁边，摘帽似的深深行一个礼，然后站着眨眼。</span><i>像素小角色在终端里走动的感觉，和 AI 产品的像素吉祥物同一个路数</i></div>
   </div>
 </section>
 </div>
@@ -80,7 +81,7 @@ const lerp=(a,b,x)=>a+(b-a)*x;
 const bump=(t,a,d)=>Math.sin(Math.PI*seg(t,a,a+d));
 function measure(font,chars){const c=document.createElement("canvas").getContext("2d");c.font=font;return chars.map(ch=>c.measureText(ch).width)}
 function rng(seed){return()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
-const DUR=6.2;
+const DUR=8.8;
 
 /* ---------- Zenix ---------- */
 function buildZ(svg){
@@ -170,13 +171,63 @@ function buildZ(svg){
   };
 }
 
+/* ---------- Nobby pixel sprite (shared with noble-pixel.html) ---------- */
+const NOBBY=(()=>{
+const COL={B:"#5A3E2B",K:"#3B2A1E",W:"#C99B6D",G:"#1F8A70",T:"#7FB6E0",Z:"#3B2A1E"};
+const GW=22,GH=22,OX=2,OY=4;
+function blank(){return Array.from({length:GH},()=>Array(GW).fill(null))}
+function put(g,x,y,c){x+=OX;y+=OY;if(x>=0&&x<GW&&y>=0&&y<GH)g[y][x]=c}
+function art(g,x0,y0,rows){rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!==".")put(g,x0+i,y0+j,ch)}))}
+const CAP=["....BBBBBBBB....","...BBBBBBBBBB...","...BBBBBBBBBB..."];
+const BODY=["....WWWWWWWW....","....WWWWWWWW....","...WWWWWWWWWW...","...WWWWWWWWWW...","....WWWWWWWW....",".....WWWWWW.....","......WWWW......"];
+/* o: dy (whole), capDy, eyes, arms, legs, leaf, extra[] */
+function sprite(o={}){
+  const g=blank(), X=1, dy=o.dy||0, by=6+dy, cy=3+dy+(o.capDy||0), lx=o.lean||0;
+  // leaf + stem
+  const leaf={norm:[[8,1,"K"],[8,2,"K"],[10,1,"G"],[11,1,"G"],[9,2,"G"],[10,2,"G"]],
+              up:[[8,1,"K"],[8,2,"K"],[9,0,"G"],[10,0,"G"],[9,1,"G"],[10,1,"G"]],
+              droop:[[8,1,"K"],[8,2,"K"],[9,2,"G"],[10,2,"G"],[11,2,"G"],[12,3,"G"]]}[o.leaf||"norm"];
+  leaf.forEach(([x,y,c])=>put(g,X+x+lx,y+dy+(o.capDy||0),c));
+  art(g,X+lx,cy,CAP);
+  art(g,X,by,BODY);
+  // eyes (relative to body)
+  const E={open:[[5,0],[5,1],[10,0],[10,1]],blink:[[5,1],[10,1]],happy:[[5,0],[4,1],[6,1],[10,0],[9,1],[11,1]],
+           closed:[[4,1],[5,1],[6,1],[9,1],[10,1],[11,1]],up:[[6,0],[11,0]],sad:[[5,1],[10,1],[4,0],[11,0]],none:[]}[o.eyes||"open"];
+  E.forEach(([x,y])=>put(g,X+x+(o.eyeDx||0),by+y,"K"));
+  // bow tie
+  if(!o.noTie){put(g,X+7,by+4,"G");put(g,X+8,by+4,"G")}
+  // arms
+  const A={down:[[2,3],[13,3]],swingA:[[2,2],[13,4]],swingB:[[2,4],[13,2]],up:[[2,1],[2,0],[13,1],[13,0]],
+           chest:[[2,3],[8,3],[9,3]],chin:[[2,3],[12,2],[11,2]],none:[]}[o.arms||"down"];
+  A.forEach(([x,y])=>put(g,X+x,by+y,"W"));
+  // legs
+  const L={stand:[[5,7],[5,8],[10,7],[10,8]],walkA:[[4,7],[4,8],[10,7]],walkB:[[5,7],[10,7],[11,8]],tuck:[[5,7],[10,7]],none:[]}[o.legs||"stand"];
+  L.forEach(([x,y])=>put(g,X+x,by+y,"K"));
+  (o.extra||[]).forEach(([x,y,c])=>put(g,x,y,c));
+  return g;
+}
+const S={
+ idle:{label:"待机",note:"站着，偶尔眨眼",frames:[[{},700],[{},700],[{eyes:"blink"},120],[{},600],[{eyeDx:1},500]]},
+ walk:{label:"走路",note:"两条腿交替，身体上下一颠",frames:[[{legs:"walkA",arms:"swingA"},150],[{dy:-1,legs:"stand"},150],[{legs:"walkB",arms:"swingB"},150],[{dy:-1,legs:"stand"},150]]},
+ hop:{label:"开心跳",note:"蹲、起跳、叶子翘起",frames:[[{dy:1,legs:"tuck"},140],[{dy:-2,eyes:"happy",arms:"up",leaf:"up",legs:"tuck"},140],[{dy:-3,eyes:"happy",arms:"up",leaf:"up",legs:"tuck"},180],[{dy:-1,eyes:"happy",arms:"up",leaf:"up"},120],[{eyes:"happy"},300]]},
+ bow:{label:"行礼",note:"招牌动作：帽子往前一倾，闭眼，手放胸前",frames:[[{},400],[{lean:1,capDy:1,eyes:"closed",arms:"chest"},160],[{lean:2,capDy:1,eyes:"closed",arms:"chest"},700],[{lean:1,capDy:1,eyes:"closed",arms:"chest"},160],[{},500]]},
+ think:{label:"思考",note:"眼睛往上，手托下巴，冒点点",frames:[[{eyes:"up",arms:"chin"},400],[{eyes:"up",arms:"chin",extra:[[15,4,"K"]]},400],[{eyes:"up",arms:"chin",extra:[[15,4,"K"],[16,2,"K"]]},400],[{eyes:"up",arms:"chin",extra:[[15,4,"K"],[16,2,"K"],[17,0,"K"]]},600]]},
+ sleep:{label:"睡觉",note:"帽子滑下来盖住眼睛，冒 z",frames:[[{capDy:2,eyes:"none",extra:[[14,2,"Z"],[15,2,"Z"],[14,4,"Z"],[15,3,"Z"]]},700],[{capDy:2,dy:0,eyes:"none",extra:[[15,0,"Z"],[16,0,"Z"],[15,2,"Z"],[16,1,"Z"]]},700]]},
+ sad:{label:"难过",note:"眉眼下垂，叶子耷拉，掉眼泪",frames:[[{eyes:"sad",leaf:"droop"},500],[{eyes:"sad",leaf:"droop",extra:[[12,8,"T"]]},300],[{eyes:"sad",leaf:"droop",extra:[[12,9,"T"]]},300],[{eyes:"sad",leaf:"droop",extra:[[12,10,"T"]]},300]]},
+ wave:{label:"打招呼",note:"举起一只手挥一挥",frames:[[{arms:"down"},300],[{extra:[[15,8,"W"],[15,7,"W"]],arms:"none",leaf:"up"},200],[{extra:[[15,8,"W"],[16,7,"W"]],arms:"none",leaf:"up"},200],[{extra:[[15,8,"W"],[15,7,"W"]],arms:"none",leaf:"up"},200],[{extra:[[15,8,"W"],[16,7,"W"]],arms:"none",leaf:"up"},200]]}
+};
+// wave keeps the left arm
+S.wave.frames.forEach(f=>{if(f[0].arms==="none")f[0].extra.push([3,9,"W"])});
+
+return {sprite,S,COL,GW,GH};
+})();
 /* ---------- Noble (tree rings) ---------- */
 function buildH(svg){
   svg.innerHTML="";
   el("rect",{width:1600,height:900,fill:"#F4EFE6"},svg);
   const COL="#5A3E2B", GREEN="#1F8A70", FS=180, BASE=520;
   const chars=[..."noble"], w=measure(`700 ${FS}px Fraunces`,chars), total=w.reduce((a,b)=>a+b,0);
-  const MARK_S=1.6, gap=70, markW=160*MARK_S, groupW=markW+gap+total, gx=800-groupW/2;
+  const MARK_S=1.6, gap=70, markW=160*MARK_S, PX=12, NOB_GAP=36, nobW=13*PX, groupW=markW+gap+total+NOB_GAP+nobW, gx=800-groupW/2;
   const finalC={x:gx+markW/2,y:450}, startC={x:800,y:450}, S0=2.3;
   const defs=el("defs",{},svg);
   const wipe=el("linearGradient",{id:"hWipe",gradientUnits:"userSpaceOnUse",x1:0,x2:1600,y1:0,y2:0},defs);
@@ -200,6 +251,11 @@ function buildH(svg){
     const ct=el("text",{x,y:BASE,"font-family":"Fraunces","font-weight":700,"font-size":FS},clip);ct.textContent=c;x+=w[i]});
   const sweep=el("rect",{x:0,y:BASE-FS,width:240,height:FS*1.3,fill:"url(#hShine)","clip-path":"url(#hText)"},svg);
   const textX0=gx+markW+gap, textX1=textX0+total;
+  const nob=el("g",{"shape-rendering":"crispEdges"},svg);
+  const NOB_X=textX1+NOB_GAP-4*PX, NOB_Y=BASE-19*PX+PX*0.6;   // grid col 4 = sprite's left edge; row 19 = under the feet
+  const frameAt=(key,t)=>{const fr=NOBBY.S[key].frames;let tot=fr.reduce((a,f)=>a+f[1],0),m=(t*1000)%tot;for(const f of fr){if(m<f[1])return f[0];m-=f[1]}return fr[0][0]};
+  const drawNob=o=>{let h="";NOBBY.sprite(o).forEach((row,y)=>row.forEach((c,x)=>{if(c)h+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${NOBBY.COL[c]}"/>`}));nob.innerHTML=h};
+  const WALK_A=5.0, WALK_B=6.1, BOW_A=6.2, BOW_DUR=1.92;
   return function(t){
     // particles converge
     parts.forEach((p,k)=>{const s=seg(t,p.delay,p.delay+.8),u=eIn(s);
@@ -225,6 +281,18 @@ function buildH(svg){
     w0.setAttribute("offset",clamp((edge-30)/1600));w1.setAttribute("offset",clamp((edge+30)/1600));
     const sh=seg(t,4.25,5.1);
     sweep.setAttribute("x",lerp(textX0-260,textX1+20,eInOut(sh)));sweep.setAttribute("opacity",t<4.25||t>5.1?0:1);
+    // Nobby walks in from the right, stops beside the word, bows, then idles
+    if(t<WALK_A){nob.setAttribute("opacity",0)}else{
+      nob.setAttribute("opacity",1);
+      const w=seg(t,WALK_A,WALK_B), x=lerp(1640,NOB_X,w);
+      nob.setAttribute("transform",`translate(${Math.round(x/PX)*PX} ${NOB_Y}) scale(${PX})`);
+      let o;
+      if(t<WALK_B)o=frameAt("walk",t-WALK_A);
+      else if(t<BOW_A)o={};
+      else if(t<BOW_A+BOW_DUR)o=frameAt("bow",Math.min(t-BOW_A,BOW_DUR-.01));
+      else o=frameAt("idle",t-BOW_A-BOW_DUR);
+      drawNob(o);
+    }
   };
 }
 

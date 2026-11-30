@@ -1,0 +1,138 @@
+<title>Nobby 像素版</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Noto+Serif+SC:wght@700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<style>
+/* Layout: one big live sprite with state buttons, then a grid of every state looping, then the frame strips. Pixel colors are Noble's; page chrome follows the viewer theme. */
+:root{--bg:#F4EFE6;--panel:#FBF8F2;--ink:#3B2A1E;--muted:#7A6A5C;--line:#E2D8C8;--stage:#EFE7DA;--green:#1F8A70;
+  --f-pixel:"Silkscreen","Courier New",monospace;--f-head:"Noto Serif SC",Georgia,serif;--f-body:"Noto Sans SC",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1511;--panel:#221C17;--ink:#F1E8DA;--muted:#B3A391;--line:#3A3027;--stage:#2A221C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1511;--panel:#221C17;--ink:#F1E8DA;--muted:#B3A391;--line:#3A3027;--stage:#2A221C;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.75;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 4rem}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:3rem}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-family:var(--f-pixel);font-weight:400;font-size:clamp(2.6rem,8vw,4.6rem);letter-spacing:.02em}
+h2{font-family:var(--f-head);font-size:clamp(1.4rem,3.2vw,2rem)}
+h3{font-family:var(--f-pixel);font-weight:400;font-size:.95rem;letter-spacing:.04em}
+p{margin:0}
+.eyebrow{font-family:var(--f-pixel);font-size:.8rem;color:var(--green);letter-spacing:.06em}
+.lede{color:var(--muted);max-width:40em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:6px;aspect-ratio:1;display:grid;place-items:center;max-width:100%}
+.stage svg{width:78%;height:auto;shape-rendering:crispEdges}
+.btns{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem}
+.btns button{font-family:var(--f-pixel);font-size:.8rem;border:2px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:0;padding:.35rem .7rem;cursor:pointer}
+.btns button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btns button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+section{display:grid;gap:1.1rem}
+.sec-head{display:grid;gap:.4rem;border-top:2px dashed var(--line);padding-top:1.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.8rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.8rem;display:grid;gap:.4rem;align-content:start;min-width:0}
+.card svg{width:100%;height:auto;aspect-ratio:1;background:var(--stage);shape-rendering:crispEdges}
+.card p{font-size:.84rem;color:var(--muted)}
+.strip{overflow-x:auto}
+.strip table{border-collapse:collapse}
+.strip td{padding:4px}
+.strip td:first-child{font-family:var(--f-pixel);font-size:.78rem;padding-right:12px;white-space:nowrap}
+.strip svg{width:64px;height:64px;background:var(--stage);shape-rendering:crispEdges;display:block}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.compare{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+<section class="hero">
+  <div class="stage"><svg id="big" viewBox="0 0 22 22" role="img" aria-label="像素小诺动画"></svg></div>
+  <div style="display:grid;gap:.6rem;min-width:0">
+    <p class="eyebrow">NOBLE · PIXEL MASCOT</p>
+    <h1>NOBBY</h1>
+    <p class="lede">小诺的像素版，走 AI 产品里常见的那种像素小生物路线：分辨率压到 16 格，纯色块、不描边、不做阴影，表情只靠一两颗像素。动作是一帧一帧切的，像终端里蹦来蹦去的小角色。</p>
+    <p class="lede">颜色只有五个：胡桃棕帽子、深棕眼睛和腿、浅木色身体、种子绿的叶子和领结。</p>
+    <div class="btns" role="group" aria-label="切换动作" id="btns"></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">ALL STATES</p><h2>八个动作</h2><p class="lede">每个动作 2 到 5 帧，循环播放。</p></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">FRAMES</p><h2>逐帧拆解</h2><p class="lede">每一格就是一帧，美术或程序可以直接照着做成游戏里的精灵图。</p></div>
+  <div class="strip"><table id="strip"></table></div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="eyebrow">SIZES</p><h2>不同尺寸</h2></div>
+  <div class="compare" id="sizes"></div>
+</section>
+</div>
+
+<script>
+const COL={B:"#5A3E2B",K:"#3B2A1E",W:"#C99B6D",G:"#1F8A70",T:"#7FB6E0",Z:"#3B2A1E"};
+const GW=22,GH=22,OX=2,OY=4;
+function blank(){return Array.from({length:GH},()=>Array(GW).fill(null))}
+function put(g,x,y,c){x+=OX;y+=OY;if(x>=0&&x<GW&&y>=0&&y<GH)g[y][x]=c}
+function art(g,x0,y0,rows){rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!==".")put(g,x0+i,y0+j,ch)}))}
+const CAP=["....BBBBBBBB....","...BBBBBBBBBB...","...BBBBBBBBBB..."];
+const BODY=["....WWWWWWWW....","....WWWWWWWW....","...WWWWWWWWWW...","...WWWWWWWWWW...","....WWWWWWWW....",".....WWWWWW.....","......WWWW......"];
+/* o: dy (whole), capDy, eyes, arms, legs, leaf, extra[] */
+function sprite(o={}){
+  const g=blank(), X=1, dy=o.dy||0, by=6+dy, cy=3+dy+(o.capDy||0), lx=o.lean||0;
+  // leaf + stem
+  const leaf={norm:[[8,1,"K"],[8,2,"K"],[10,1,"G"],[11,1,"G"],[9,2,"G"],[10,2,"G"]],
+              up:[[8,1,"K"],[8,2,"K"],[9,0,"G"],[10,0,"G"],[9,1,"G"],[10,1,"G"]],
+              droop:[[8,1,"K"],[8,2,"K"],[9,2,"G"],[10,2,"G"],[11,2,"G"],[12,3,"G"]]}[o.leaf||"norm"];
+  leaf.forEach(([x,y,c])=>put(g,X+x+lx,y+dy+(o.capDy||0),c));
+  art(g,X+lx,cy,CAP);
+  art(g,X,by,BODY);
+  // eyes (relative to body)
+  const E={open:[[5,0],[5,1],[10,0],[10,1]],blink:[[5,1],[10,1]],happy:[[5,0],[4,1],[6,1],[10,0],[9,1],[11,1]],
+           closed:[[4,1],[5,1],[6,1],[9,1],[10,1],[11,1]],up:[[6,0],[11,0]],sad:[[5,1],[10,1],[4,0],[11,0]],none:[]}[o.eyes||"open"];
+  E.forEach(([x,y])=>put(g,X+x+(o.eyeDx||0),by+y,"K"));
+  // bow tie
+  if(!o.noTie){put(g,X+7,by+4,"G");put(g,X+8,by+4,"G")}
+  // arms
+  const A={down:[[2,3],[13,3]],swingA:[[2,2],[13,4]],swingB:[[2,4],[13,2]],up:[[2,1],[2,0],[13,1],[13,0]],
+           chest:[[2,3],[8,3],[9,3]],chin:[[2,3],[12,2],[11,2]],none:[]}[o.arms||"down"];
+  A.forEach(([x,y])=>put(g,X+x,by+y,"W"));
+  // legs
+  const L={stand:[[5,7],[5,8],[10,7],[10,8]],walkA:[[4,7],[4,8],[10,7]],walkB:[[5,7],[10,7],[11,8]],tuck:[[5,7],[10,7]],none:[]}[o.legs||"stand"];
+  L.forEach(([x,y])=>put(g,X+x,by+y,"K"));
+  (o.extra||[]).forEach(([x,y,c])=>put(g,x,y,c));
+  return g;
+}
+const S={
+ idle:{label:"待机",note:"站着，偶尔眨眼",frames:[[{},700],[{},700],[{eyes:"blink"},120],[{},600],[{eyeDx:1},500]]},
+ walk:{label:"走路",note:"两条腿交替，身体上下一颠",frames:[[{legs:"walkA",arms:"swingA"},150],[{dy:-1,legs:"stand"},150],[{legs:"walkB",arms:"swingB"},150],[{dy:-1,legs:"stand"},150]]},
+ hop:{label:"开心跳",note:"蹲、起跳、叶子翘起",frames:[[{dy:1,legs:"tuck"},140],[{dy:-2,eyes:"happy",arms:"up",leaf:"up",legs:"tuck"},140],[{dy:-3,eyes:"happy",arms:"up",leaf:"up",legs:"tuck"},180],[{dy:-1,eyes:"happy",arms:"up",leaf:"up"},120],[{eyes:"happy"},300]]},
+ bow:{label:"行礼",note:"招牌动作：帽子往前一倾，闭眼，手放胸前",frames:[[{},400],[{lean:1,capDy:1,eyes:"closed",arms:"chest"},160],[{lean:2,capDy:1,eyes:"closed",arms:"chest"},700],[{lean:1,capDy:1,eyes:"closed",arms:"chest"},160],[{},500]]},
+ think:{label:"思考",note:"眼睛往上，手托下巴，冒点点",frames:[[{eyes:"up",arms:"chin"},400],[{eyes:"up",arms:"chin",extra:[[15,4,"K"]]},400],[{eyes:"up",arms:"chin",extra:[[15,4,"K"],[16,2,"K"]]},400],[{eyes:"up",arms:"chin",extra:[[15,4,"K"],[16,2,"K"],[17,0,"K"]]},600]]},
+ sleep:{label:"睡觉",note:"帽子滑下来盖住眼睛，冒 z",frames:[[{capDy:2,eyes:"none",extra:[[14,2,"Z"],[15,2,"Z"],[14,4,"Z"],[15,3,"Z"]]},700],[{capDy:2,dy:0,eyes:"none",extra:[[15,0,"Z"],[16,0,"Z"],[15,2,"Z"],[16,1,"Z"]]},700]]},
+ sad:{label:"难过",note:"眉眼下垂，叶子耷拉，掉眼泪",frames:[[{eyes:"sad",leaf:"droop"},500],[{eyes:"sad",leaf:"droop",extra:[[12,8,"T"]]},300],[{eyes:"sad",leaf:"droop",extra:[[12,9,"T"]]},300],[{eyes:"sad",leaf:"droop",extra:[[12,10,"T"]]},300]]},
+ wave:{label:"打招呼",note:"举起一只手挥一挥",frames:[[{arms:"down"},300],[{extra:[[15,8,"W"],[15,7,"W"]],arms:"none",leaf:"up"},200],[{extra:[[15,8,"W"],[16,7,"W"]],arms:"none",leaf:"up"},200],[{extra:[[15,8,"W"],[15,7,"W"]],arms:"none",leaf:"up"},200],[{extra:[[15,8,"W"],[16,7,"W"]],arms:"none",leaf:"up"},200]]}
+};
+// wave keeps the left arm
+S.wave.frames.forEach(f=>{if(f[0].arms==="none")f[0].extra.push([3,9,"W"])});
+function svgOf(g){let s="";g.forEach((row,y)=>row.forEach((c,x)=>{if(c)s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${COL[c]}"/>`}));return s}
+const players=[];
+function animate(svg,key){const st={svg,key,i:0,next:0};players.push(st);return st}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(now){players.forEach(p=>{const fr=S[p.key].frames;if(now>=p.next){p.svg.innerHTML=svgOf(sprite(fr[p.i][0]));p.next=now+fr[p.i][1];p.i=(p.i+1)%fr.length}});if(!reduce)requestAnimationFrame(loop)}
+// hero
+const big=document.getElementById("big"), hero=animate(big,"idle");
+const btns=document.getElementById("btns");
+btns.innerHTML=Object.keys(S).map(k=>`<button data-k="${k}" aria-pressed="${k==="idle"}">${S[k].label}</button>`).join("");
+btns.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;hero.key=b.dataset.k;hero.i=0;hero.next=0;
+  btns.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(reduce)big.innerHTML=svgOf(sprite(S[hero.key].frames[0][0]))});
+// grid
+const grid=document.getElementById("grid");
+grid.innerHTML=Object.keys(S).map(k=>`<div class="card"><svg viewBox="0 0 22 22" id="g-${k}" role="img" aria-label="像素小诺·${S[k].label}"></svg><h3>${k.toUpperCase()}</h3><p>${S[k].label}：${S[k].note}</p></div>`).join("");
+Object.keys(S).forEach(k=>animate(document.getElementById("g-"+k),k));
+// strips
+document.getElementById("strip").innerHTML=Object.keys(S).map(k=>`<tr><td>${k.toUpperCase()}</td>${S[k].frames.map(f=>`<td><svg viewBox="0 0 22 22" aria-hidden="true">${svgOf(sprite(f[0]))}</svg></td>`).join("")}</tr>`).join("");
+// sizes
+document.getElementById("sizes").innerHTML=[[16,"16 px · 终端 / 状态栏"],[48,"48 px · 头像"],[144,"144 px · 欢迎页"]].map(([n,l])=>`<div class="card"><div style="display:grid;place-items:center;background:var(--stage);aspect-ratio:2"><svg viewBox="0 0 22 22" width="${n}" height="${n}" style="width:${n}px;height:${n}px;background:none;aspect-ratio:auto">${svgOf(sprite({}))}</svg></div><p>${l}</p></div>`).join("");
+players.forEach(p=>p.svg.innerHTML=svgOf(sprite(S[p.key].frames[0][0])));
+if(!reduce)requestAnimationFrame(loop);
+window.SPR={S,sprite,svgOf};
+</script>
