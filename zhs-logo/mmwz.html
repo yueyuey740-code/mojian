@@ -1,0 +1,141 @@
+<title>名门望组 MMWZ 标志</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Unbounded:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@900&display=swap">
+<style>
+/* Layout: a designer's presentation board. Shared-stroke analysis first, then three proposals, each a 4-step derivation strip + final mark on light/dark tiles. */
+:root{
+  --bg:#F2F2EF; --panel:#FFFFFF; --ink:#16161A; --muted:#6B6B72; --line:#DEDED8;
+  --dark:#141418; --on-dark:#F4F4F6; --ghost:#C9C9CF; --hi:#FF5A36; --coin:#FFC83D;
+  --ga1:#5B5CFF; --ga2:#FF6A5C;
+  --f-display:"Unbounded","Space Grotesk",system-ui,sans-serif;
+  --f-head:"Space Grotesk","Noto Sans SC",system-ui,sans-serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F0F12; --panel:#18181D; --ink:#EDEDF0; --muted:#9A9AA3; --line:#2A2A31;
+  --dark:#050507; --on-dark:#F4F4F6; --ghost:#3A3A43; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F0F12; --panel:#18181D; --ink:#EDEDF0; --muted:#9A9AA3; --line:#2A2A31;
+  --dark:#050507; --on-dark:#F4F4F6; --ghost:#3A3A43; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:4.5rem}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+.lede{max-width:40em;color:var(--muted)}
+.eyebrow{font-family:var(--f-head);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+header{padding-top:3.5rem;display:grid;gap:1.2rem}
+header h1{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.02em}
+.method{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.method span{border:1px solid var(--line);padding:.35rem .75rem;border-radius:999px;font-size:.85rem;background:var(--panel)}
+.method b{font-family:var(--f-head);color:var(--hi);margin-right:.35rem}
+section{display:grid;gap:1.6rem}
+.sec-head{display:grid;gap:.6rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}
+.tag{font-family:var(--f-display);font-weight:800;color:var(--hi);margin-right:.5rem}
+svg{display:block}
+.shared{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem;display:grid;gap:.8rem;min-width:0}
+.card svg{width:100%;height:auto;max-width:220px;margin:0 auto}
+.card h3{font-size:1.05rem}
+.card p{font-size:.9rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem;display:grid;gap:.6rem;align-content:start}
+.step svg{width:100%;height:auto;aspect-ratio:1}
+.step p{font-size:.85rem;color:var(--muted)}
+.step p::before{counter-increment:s;content:counter(s) "  ";font-family:var(--f-head);font-weight:700;color:var(--ink)}
+.show{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem}
+.tile{border-radius:16px;display:grid;place-items:center;padding:2rem 1rem;gap:1rem;min-height:300px}
+.tile.light{background:#FAFAF8;color:#16161A;border:1px solid var(--line)}
+.tile.dark{background:var(--dark);color:var(--on-dark)}
+.lockup{display:flex;align-items:center;gap:1.1rem}
+.lockup svg{width:96px;height:96px}
+.word{display:grid;line-height:1}
+.word b{font-family:var(--f-display);font-weight:800;font-size:2.6rem;letter-spacing:.04em}
+.word small{font-family:var(--f-head);font-size:.72rem;letter-spacing:.42em;margin-top:.5rem;opacity:.7}
+.side{display:grid;gap:1rem}
+.apps{display:flex;gap:1rem;align-items:end;flex-wrap:wrap}
+.app{display:grid;gap:.35rem;justify-items:center;font-size:.72rem;color:var(--muted)}
+.app i{display:grid;place-items:center;border-radius:22%;width:72px;height:72px}
+.app i svg{width:70%;height:70%}.app i[style*="transparent"] svg{width:100%;height:100%}
+.app.s i{width:40px;height:40px}.app.xs i{width:24px;height:24px;border-radius:6px}
+.notes{display:grid;gap:.7rem;font-size:.92rem}
+.notes div{display:grid;grid-template-columns:5.5em 1fr;gap:.8rem}
+.notes dt{font-family:var(--f-head);font-weight:700;font-size:.8rem;letter-spacing:.06em;color:var(--muted);padding-top:.15rem}
+.notes dd{margin:0;min-width:0}
+dl{margin:0}
+.verdict{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--hi);border-radius:4px 14px 14px 4px;padding:1.4rem;display:grid;gap:.6rem}
+.verdict h2{font-size:1.4rem}
+.coin{fill:var(--coin)}
+.ghost{stroke:var(--ghost)}
+.ink{stroke:var(--ink)}
+.hiS{stroke:var(--hi)}
+.fillInk{fill:var(--ink)}
+@media (max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.show{grid-template-columns:1fr}.lockup svg{width:72px;height:72px}.word b{font-size:2rem}}
+@media (prefers-reduced-motion:no-preference){.tile.dark .spin{transform-origin:100px 100px;transform-box:view-box;animation:turn 1.2s cubic-bezier(.6,0,.2,1) .4s both}@keyframes turn{from{transform:rotate(-180deg)}to{transform:none}}}
+.vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem}.var{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem;display:grid;gap:.6rem;align-content:start}.var svg{width:100%;height:auto;aspect-ratio:1}.var figcaption{font-size:.8rem;color:var(--muted)}.var b{font-family:var(--f-head);color:var(--ink);margin-right:.2rem}
+.word b.cn{font-family:"Noto Sans SC",var(--f-body);font-weight:900;font-size:2.3rem;letter-spacing:.06em}.word b.cn.serif{font-family:"Noto Serif SC",serif}
+@media (max-width:760px){.word b.cn{font-size:1.55rem}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="176" y2="0"><stop offset="0" stop-color="#5B5CFF"/><stop offset="1" stop-color="#FF6A5C"/></linearGradient>
+<clipPath id="cc"><circle cx="100" cy="100" r="80"/></clipPath>
+<symbol id="mK" viewBox="0 0 200 200"><path d="M40 138 V62 L70 98 L100 56 L130 98 L160 62 V138Z" fill="currentColor" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/><path d="M58 122 H96 L104 108 H142" fill="none" stroke="#D9A93A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="mL" viewBox="0 0 200 200"><g clip-path="url(#cc)"><rect width="200" height="200" fill="#F3E9DA"/><circle cx="142" cy="58" r="12" fill="#E0573A"/><path d="M14 104 L54 56 L84 86 L114 50 L150 104Z" fill="#1E3A5F"/><path d="M90 104 L126 70 L150 90 L170 74 L196 104Z" fill="#4F6E91"/><path d="M14 104 L54 152 L84 122 L114 158 L150 104Z" fill="#1E3A5F" opacity=".3"/><path d="M90 104 L126 138 L150 118 L170 134 L196 104Z" fill="#4F6E91" opacity=".3"/><path d="M36 104 H118 M96 116 H164" stroke="#F3E9DA" stroke-width="4" stroke-linecap="round"/></g></symbol>
+<symbol id="mM" viewBox="0 0 200 200"><path d="M24 100 L62 56 L100 100 L138 144 L176 100 L138 56 L100 100 L62 144Z" fill="none" stroke="url(#gw)" stroke-width="18" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+  <p class="eyebrow">名门望组 · 游戏小组标志提案 · MMWZ 版</p>
+  <h1>名门望组：M、M、W、Z 的折线</h1>
+  <p class="lede">这一版用组名「名门望组」的拼音首字母 MMWZ 代替三位组员的首字母 ZHS。做法不变：先找字母之间相似的笔画，合并成一笔，再变形成和组名有关的形状。字母藏在结构里，第一眼看到的是一个图形。</p>
+</header>
+<section>
+  <div class="sec-head"><p class="eyebrow">第一步 · 拆字母</p><h2>四个字母的共同点</h2></div>
+  <div class="shared">
+    <div class="card"><svg viewBox="0 0 300 120" role="img" aria-label="M 上下翻转得到 W"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="ink" d="M30 95 V25 L70 70 L110 25 V95"/><path class="hiS" d="M190 25 L210 95 L230 50 L250 95 L270 25"/><path class="ghost" d="M130 60 H170 M160 50 L170 60 L160 70"/></g></svg><h3>M 翻过来就是 W</h3><p>M 上下翻转、或者转 180°，都会变成 W。四个字母里有三个其实是同一个形。</p></div>
+    <div class="card"><svg viewBox="0 0 300 120" role="img" aria-label="M W Z 都是一笔折线"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="ink" d="M20 95 V25 L50 70 L80 25 V95"/><path class="ink" d="M110 25 L125 95 L140 50 L155 95 L170 25"/><path class="ink" d="M210 25 H270 L210 95 H270"/><path class="hiS" d="M50 70 L80 25 M140 50 L155 95 M270 25 L210 95"/></g></svg><h3>都是一笔折线</h3><p>M、W、Z 都能一笔写完，全是斜线来回折。标红的斜笔是它们共用的笔画。</p></div>
+    <div class="card"><svg viewBox="0 0 300 120" role="img" aria-label="Z 转 90 度是 N，N 是 M 的一半"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="ink" d="M30 30 H90 L30 90 H90"/><path class="ghost" d="M110 60 H140 M130 50 L140 60 L130 70"/><path class="hiS" d="M170 95 V25 L215 95 V25"/><path class="ghost" d="M215 25 L250 70 L270 25 V95"/></g></svg><h3>Z 转一下就在 M 里</h3><p>Z 转 90° 是 N，N 正是 M 的前半截。所以 Z 也能藏进 M 的结构里。</p></div>
+  </div>
+</section>
+<section>
+  <div class="sec-head"><p class="eyebrow">方案 K · 推荐</p><h2><span class="tag">K</span>王冠</h2><p class="lede">两个 M 并排、共用中间那根竖笔，上沿就是三个尖的王冠。王冠的上沿从左尖走到右尖，正好是一个 W。冠身上一条金色绶带走 Z 字形。名门望族，戴冠。</p></div>
+  <div class="steps"><div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="ghost" d="M40 140 V62 L70 98 L100 62 V140"/><path class="ink" d="M100 140 V62 L130 98 L160 62 V140"/></g></svg><p>两个 M 并排，共用中间一竖。</p></div><div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="ghost" d="M40 140 V62 M160 62 V140 M40 140 H160"/><path class="hiS" d="M40 62 L70 98 L100 56 L130 98 L160 62"/></g></svg><p>上沿从左到右读，是一个 W。</p></div><div class="step"><svg viewBox="0 0 200 200"><g style="color:var(--ink)"><path d="M40 138 V62 L70 98 L100 56 L130 98 L160 62 V138Z" fill="currentColor" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/></g></svg><p>填实，就是一顶王冠。</p></div><div class="step"><svg viewBox="0 0 200 200"><g style="color:var(--ink)"><use href="#mK"/></g></svg><p>加一条 Z 字形的金色绶带。</p></div></div>
+  <div class="show">
+    <div class="tile dark"><div class="lockup"><svg viewBox="0 0 200 200" role="img" aria-label="方案 K 标志" style="color:#F4F4F6"><use href="#mK"/></svg><div class="word"><b class="cn">名门望组</b><small>MMWZ · GAME CREW</small></div></div></div>
+    <div class="side">
+      <div class="tile light" style="min-height:0"><div class="apps"><span class="app"><i style="background:#16161A;color:#F4F4F6"><svg viewBox="0 0 200 200"><use href="#mK"/></svg></i>应用图标</span><span class="app"><i style="background:#FFFFFF;color:#16161A;border:1px solid #E2E2DE"><svg viewBox="0 0 200 200"><use href="#mK"/></svg></i>浅色版</span><span class="app s"><i style="background:#16161A;color:#F4F4F6"><svg viewBox="0 0 200 200"><use href="#mK"/></svg></i>40px</span><span class="app xs"><i style="background:#16161A;color:#F4F4F6"><svg viewBox="0 0 200 200"><use href="#mK"/></svg></i>24px</span></div></div>
+      <dl class="notes"><div><dt>藏了什么</dt><dd>冠身是 MM，上沿是 W，金色绶带是 Z。四个字母都在，第一眼只看到王冠。</dd></div><div><dt>组名呼应</dt><dd>王冠 = 名门望族的身份。在游戏里，王冠也是排名第一、通关、成就的符号。</dd></div><div><dt>风格参考</dt><dd>参考 AI 图标的单色实心几何，只留一处金色点题。</dd></div></dl>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="sec-head"><p class="eyebrow">方案 L · 国风</p><h2><span class="tag">L</span>望山</h2><p class="lede">「望」是远望。M 是两座山峰，倒映在水里就成了 W：M 上下翻转正好是 W。水面上两道错开的波光，是 Z 的上横和下横。</p></div>
+  <div class="steps"><div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="ink" d="M30 100 L60 56 L100 92 L140 56 L170 100"/></g></svg><p>M 看成两座山峰。</p></div><div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="ink" d="M30 100 L60 56 L100 92 L140 56 L170 100"/><path class="hiS" d="M30 100 L60 144 L100 108 L140 144 L170 100"/></g></svg><p>倒影就是 W：M 上下翻转。</p></div><div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="ghost" d="M30 100 L60 56 L100 92 L140 56 L170 100 M30 100 L60 144 L100 108 L140 144 L170 100"/><path class="hiS" d="M40 100 H120 L80 116 H160"/></g></svg><p>水面波光：Z 的上下两横。</p></div><div class="step"><svg viewBox="0 0 200 200"><use href="#mL"/></svg><p>放进圆形画面，配远山和落日。</p></div></div>
+  <div class="show">
+    <div class="tile dark"><div class="lockup"><svg viewBox="0 0 200 200" role="img" aria-label="方案 L 标志" style=""><use href="#mL"/></svg><div class="word"><b class="cn serif">名门望组</b><small>MMWZ · GAME CREW</small></div></div></div>
+    <div class="side">
+      <div class="tile light" style="min-height:0"><div class="apps"><span class="app"><i style="background:transparent;color:#fff;width:84px;height:84px"><svg viewBox="0 0 200 200"><use href="#mL"/></svg></i>应用图标</span><span class="app s"><i style="background:transparent;color:#fff;width:48px;height:48px"><svg viewBox="0 0 200 200"><use href="#mL"/></svg></i>40px</span><span class="app xs"><i style="background:transparent;color:#fff;width:28px;height:28px"><svg viewBox="0 0 200 200"><use href="#mL"/></svg></i>24px</span></div></div>
+      <dl class="notes"><div><dt>藏了什么</dt><dd>主峰是 M，后面的远山是第二个 M，水里的倒影是 W，波光是 Z。</dd></div><div><dt>组名呼应</dt><dd>望 = 远望山水；山也象征「名门」的高度和底气。</dd></div><div><dt>适合</dt><dd>国风、山水、解谜、治愈类游戏。小尺寸时可以去掉落日和波光，只留山和倒影。</dd></div></dl>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="sec-head"><p class="eyebrow">方案 M · 科技感</p><h2><span class="tag">M</span>不息</h2><p class="lede">M 是「/\/\」，W 是「\/\/」。把 M 放上面、W 放下面，首尾相接，就闭合成一个有棱角的「∞」。一笔画完，转个不停，意思是这个小组一直做下去。</p></div>
+  <div class="steps"><div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="ink" d="M24 100 L62 56 L100 100 L138 56 L176 100"/></g></svg><p>M 写成一条折线。</p></div><div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="ghost" d="M24 100 L62 56 L100 100 L138 56 L176 100"/><path class="hiS" d="M24 100 L62 144 L100 100 L138 144 L176 100"/></g></svg><p>下面放一个 W，就是 M 上下翻转。</p></div><div class="step"><svg viewBox="0 0 200 200"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="ink" d="M24 100 L62 56 L100 100 L138 144 L176 100 L138 56 L100 100 L62 144Z"/><path class="hiS" d="M138 56 L62 144"/></g></svg><p>改成一笔：中间交叉的斜线是 Z 的那一撇。</p></div><div class="step"><svg viewBox="0 0 200 200"><use href="#mM"/></svg><p>加粗、圆角、渐变。</p></div></div>
+  <div class="show">
+    <div class="tile dark"><div class="lockup"><svg viewBox="0 0 200 200" role="img" aria-label="方案 M 标志" style=""><use href="#mM"/></svg><div class="word"><b class="cn">名门望组</b><small>MMWZ · GAME CREW</small></div></div></div>
+    <div class="side">
+      <div class="tile light" style="min-height:0"><div class="apps"><span class="app"><i style="background:#16161A;color:#fff"><svg viewBox="0 0 200 200"><use href="#mM"/></svg></i>应用图标</span><span class="app"><i style="background:#FFFFFF;color:#16161A;border:1px solid #E2E2DE"><svg viewBox="0 0 200 200"><use href="#mM"/></svg></i>浅色版</span><span class="app s"><i style="background:#16161A;color:#fff"><svg viewBox="0 0 200 200"><use href="#mM"/></svg></i>40px</span><span class="app xs"><i style="background:#16161A;color:#fff"><svg viewBox="0 0 200 200"><use href="#mM"/></svg></i>24px</span></div></div>
+      <dl class="notes"><div><dt>藏了什么</dt><dd>上半是 M，下半是 W，中间交叉的斜线是 Z；两个菱形对应两个 M。</dd></div><div><dt>风格参考</dt><dd>延续 A 回旋的语言：一笔画、圆角粗线、蓝紫到珊瑚色的渐变，AI 科技感最强。</dd></div><div><dt>联想</dt><dd>无限、循环、两个菱形宝石并排，也像游戏里的「继续」。</dd></div></dl>
+    </div>
+  </div>
+</section>
+<div class="verdict">
+  <p class="eyebrow">建议</p>
+  <h2>MMWZ 版首选 K 王冠</h2>
+  <p>K 的推导最干净：两个 M 共用一竖就是王冠，上沿读出 W，绶带是 Z。王冠又直接对上「名门望族」，在游戏里也是第一名的符号。想走国风选 L 望山；想要 AI 科技感选 M 不息。ZHS 版的十个方向（包括 J 门第）仍然可以用，比如主标志用 MMWZ 版，三位成员的个人头像用 ZHS 版。</p>
+</div>
+</div>
