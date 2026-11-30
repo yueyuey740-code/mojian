@@ -1,8 +1,8 @@
-<title>开场动画 · Zenith House / Heirloom</title>
+<title>开场动画 · Zenyth / Heirloom</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Fraunces:opsz,wght@9..144,700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
 <style>
-/* Layout: two 16:9 stages stacked, each with a transport bar (replay + scrubber). Stage colors are the brands' own; page chrome follows the viewer theme. */
+/* Layout: two 16:9 stages stacked, each with a transport bar and a beat list naming the reference. Stage colors are the brands' own; page chrome follows the viewer theme. */
 :root{--bg:#F2F2EF;--panel:#FFFFFF;--ink:#16161A;--muted:#6B6B72;--line:#DEDED8;--accent:#FF6A1F;
   --f-head:"Space Grotesk","Noto Sans SC",system-ui,sans-serif;--f-body:"Noto Sans SC",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0F12;--panel:#18181D;--ink:#EDEDF0;--muted:#9A9AA3;--line:#2A2A31;color-scheme:dark}}
@@ -14,7 +14,7 @@ h1,h2{font-family:var(--f-head);margin:0;line-height:1.15;text-wrap:balance}
 h1{font-size:clamp(1.9rem,5vw,3rem)}
 h2{font-size:1.4rem}
 p{margin:0}
-.lede{color:var(--muted);max-width:40em}
+.lede{color:var(--muted);max-width:42em}
 .eyebrow{font-family:var(--f-head);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 section{display:grid;gap:.9rem}
 .stage{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
@@ -24,41 +24,43 @@ section{display:grid;gap:.9rem}
 .bar button:focus-visible,.bar input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .bar input{flex:1;min-width:0;accent-color:var(--accent)}
 .bar output{font-family:var(--f-head);font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted);width:4.2em;text-align:right;flex:none}
-.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;font-size:.88rem;color:var(--muted)}
-.beats div{border-top:1px solid var(--line);padding-top:.5rem}
-.beats b{font-family:var(--f-head);color:var(--ink);font-variant-numeric:tabular-nums;margin-right:.4rem}
+.beats{display:grid;gap:0;font-size:.9rem}
+.beats div{display:grid;grid-template-columns:3.6em minmax(0,1fr) minmax(0,.9fr);gap:.8rem;border-top:1px solid var(--line);padding:.55rem 0}
+.beats b{font-family:var(--f-head);font-variant-numeric:tabular-nums}
+.beats i{font-style:normal;color:var(--muted)}
+@media (max-width:640px){.beats div{grid-template-columns:3.2em minmax(0,1fr)}.beats i{grid-column:2}}
 </style>
 
 <div class="wrap">
 <header style="display:grid;gap:.8rem">
   <p class="eyebrow">开场动画 · 纯代码绘制</p>
-  <h1>Zenith House 与 Heirloom 的开场</h1>
-  <p class="lede">两段动画都用 SVG 加 JavaScript 逐帧计算，没有用视频素材。每段约 5 秒，可以重播，也可以拖动进度条一帧一帧地看。</p>
+  <h1>Zenyth 与 Heirloom 的开场</h1>
+  <p class="lede">两段动画都参考了大公司片头和开机动画的手法，比如 Pixar 的弹跳挤压、Google 的弹性字母、Netflix 落定时的光束、PlayStation 开机时粒子汇聚、电影公司的金属扫光，但动作都是围绕自己的 logo 重新设计的。每一拍参考了谁，写在动画下面。</p>
 </header>
 
 <section>
-  <p class="eyebrow">Z7 · 日出天顶</p>
-  <h2>zenith house</h2>
-  <div class="stage"><svg id="svgZ" viewBox="0 0 1600 900" role="img" aria-label="zenith house 开场动画"></svg></div>
-  <div class="bar"><button id="playZ">重播</button><input id="scrubZ" type="range" min="0" max="5" step="0.01" value="0" aria-label="zenith house 动画进度"><output id="timeZ">0.00s</output></div>
+  <p class="eyebrow">Zenyth · 太阳跳上天顶</p>
+  <h2>zenyth</h2>
+  <div class="stage"><svg id="svgZ" viewBox="0 0 1600 900" role="img" aria-label="zenyth 开场动画"></svg></div>
+  <div class="bar"><button id="playZ">重播</button><input id="scrubZ" type="range" min="0" max="5.6" step="0.01" value="0" aria-label="zenyth 动画进度"><output id="timeZ">0.00s</output></div>
   <div class="beats">
-    <div><b>0.0s</b>一条地平线从中间向两边展开。</div>
-    <div><b>0.5s</b>字母一个接一个从地平线下升起来，i 没有点。</div>
-    <div><b>1.6s</b>橙色太阳从左边地平线升起，沿弧线升到 i 的正上方。</div>
-    <div><b>2.9s</b>太阳到达天顶，回弹一下，光圈向外扩散。</div>
+    <div><b>0.0s</b><span>zenyth 六个字母依次弹出来，带一点回弹。</span><i>Google 字标动画里有弹性、像玩具的字母</i></div>
+    <div><b>0.9s</b><span>橙色太阳从左上方落下，在每个字母头顶跳一下，被踩到的字母会被压扁再弹回。</span><i>Pixar 片头的挤压与拉伸；不同的是太阳只是路过，不会替换字母</i></div>
+    <div><b>2.7s</b><span>从 h 上起跳，一个大弧线飞到画面中央；i 的竖笔同时从下面长出来。</span><i>游戏开机动画的「蓄力、起跳」节奏</i></div>
+    <div><b>3.45s</b><span>太阳落在 i 的顶上成为那个点，压扁回弹，光圈扩散，一圈细光束向外一闪。</span><i>Netflix 片头落定时的光束爆开，只闪一下、很克制</i></div>
   </div>
 </section>
 
 <section>
-  <p class="eyebrow">H6 · 年轮生长</p>
+  <p class="eyebrow">Heirloom · 种子落水，年轮荡开</p>
   <h2>heirloom</h2>
   <div class="stage"><svg id="svgH" viewBox="0 0 1600 900" role="img" aria-label="heirloom 开场动画"></svg></div>
-  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="5" step="0.01" value="0" aria-label="heirloom 动画进度"><output id="timeH">0.00s</output></div>
+  <div class="bar"><button id="playH">重播</button><input id="scrubH" type="range" min="0" max="5.6" step="0.01" value="0" aria-label="heirloom 动画进度"><output id="timeH">0.00s</output></div>
   <div class="beats">
-    <div><b>0.2s</b>绿色的种子弹出来。</div>
-    <div><b>0.6s</b>三圈年轮从种子一圈一圈长出来，一边长一边画线。</div>
-    <div><b>2.6s</b>标志移到左边、缩小。</div>
-    <div><b>3.3s</b>heirloom 一个字母一个字母浮现。</div>
+    <div><b>0.0s</b><span>画面四周飘来几十粒微光，汇聚到中心，凝成绿色的种子。</span><i>PlayStation 开机动画里粒子汇聚成形</i></div>
+    <div><b>1.1s</b><span>种子像落进水里，三圈年轮像水波一样荡开，先冲过头再收回到原位；还有一圈很淡的波纹一直散到消失。</span><i>水波和年轮的双关是自己的想法；冲过头再收回借了 iOS 动效里的弹簧手感</i></div>
+    <div><b>2.8s</b><span>标志缩小、移到左边。</span><i>大多数品牌片头的收尾都是「图形让位给字标」</i></div>
+    <div><b>3.3s</b><span>heirloom 从左到右被擦亮显现，最后一道暖光从字面上扫过。</span><i>电影公司片头的金属扫光，这里换成柔和的暖色</i></div>
   </div>
 </section>
 </div>
@@ -69,46 +71,92 @@ const el=(tag,attrs,parent)=>{const n=document.createElementNS(NS,tag);for(const
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const seg=(t,a,b)=>clamp((t-a)/(b-a));
 const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x*x;
 const eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const eBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eElastic=x=>x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1;
 const lerp=(a,b,x)=>a+(b-a)*x;
+const bump=(t,a,d)=>Math.sin(Math.PI*seg(t,a,a+d));
 function measure(font,chars){const c=document.createElement("canvas").getContext("2d");c.font=font;return chars.map(ch=>c.measureText(ch).width)}
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
+const DUR=5.6;
 
-/* ---------- Zenith House ---------- */
+/* ---------- Zenyth ---------- */
 function buildZ(svg){
   svg.innerHTML="";
   el("rect",{width:1600,height:900,fill:"#FFFFFF"},svg);
-  const FS=190, BASE=600, chars=[..."zenıth house"];
+  const ORANGE="#FF6A1F", INK="#16161A";
+  const FS=150, BASE=680, chars=[..."zenyth"];
   const w=measure(`900 ${FS}px Rubik`,chars), total=w.reduce((a,b)=>a+b,0);
   let x=800-total/2; const xs=[]; chars.forEach((c,i)=>{xs.push(x);x+=w[i]});
+  const xh=FS*.53, asc=FS*.73;
+  const tops=chars.map(c=>"th".includes(c)?BASE-asc:BASE-xh);
   const defs=el("defs",{},svg);
-  const cp=el("clipPath",{id:"zClip"},defs); el("rect",{x:0,y:0,width:1600,height:BASE+6},cp);
   const glow=el("radialGradient",{id:"zGlow"},defs);
-  el("stop",{offset:"0","stop-color":"#FF6A1F","stop-opacity":".35"},glow);el("stop",{offset:"1","stop-color":"#FF6A1F","stop-opacity":"0"},glow);
-  const horizon=el("line",{x1:800,x2:800,y1:BASE+2,y2:BASE+2,stroke:"#16161A","stroke-width":4,"stroke-linecap":"round"},svg);
-  const g=el("g",{"clip-path":"url(#zClip)"},svg);
-  const letters=chars.map((c,i)=>{const t=el("text",{x:xs[i],y:BASE,"font-family":"Rubik","font-weight":900,"font-size":FS,fill:"#16161A"},g);t.textContent=c;return t});
-  const iIdx=3, ix=xs[iIdx]+w[iIdx]/2, xh=FS*.52, sunY=BASE-xh-150;
-  const halo=el("circle",{cx:ix,cy:sunY,r:0,fill:"url(#zGlow)"},svg);
-  const trail=[0,1,2,3,4].map(k=>el("circle",{r:0,fill:"#FF6A1F",opacity:0},svg));
-  const pulse=el("circle",{cx:ix,cy:sunY,r:0,fill:"none",stroke:"#FF6A1F","stroke-width":4,opacity:0},svg);
-  const ring=el("circle",{cx:ix,cy:sunY,r:44,fill:"none",stroke:"#FF6A1F","stroke-width":5,opacity:0},svg);
-  const sun=el("circle",{cx:0,cy:0,r:30,fill:"#FF6A1F",opacity:0},svg);
-  const P0={x:xs[0]-40,y:BASE}, P1={x:xs[0]+60,y:sunY-170}, P2={x:ix,y:sunY};
-  const bez=u=>({x:(1-u)**2*P0.x+2*(1-u)*u*P1.x+u*u*P2.x,y:(1-u)**2*P0.y+2*(1-u)*u*P1.y+u*u*P2.y});
-  const halfW=total/2+60;
+  el("stop",{offset:"0","stop-color":ORANGE,"stop-opacity":".32"},glow);el("stop",{offset:"1","stop-color":ORANGE,"stop-opacity":"0"},glow);
+  // i icon
+  const IX=800, STEM_W=52, STEM_TOP=318, STEM_BOT=468, SUN_R=34, SUN_Y=240;
+  const halo=el("circle",{cx:IX,cy:SUN_Y,r:0,fill:"url(#zGlow)"},svg);
+  const rays=el("g",{stroke:ORANGE,"stroke-linecap":"round"},svg);
+  const rayEls=[...Array(12)].map((_,k)=>el("line",{"stroke-width":5},rays));
+  const stem=el("rect",{x:IX-STEM_W/2,width:STEM_W,rx:13,fill:INK},svg);
+  const letters=chars.map((c,i)=>{const g=el("g",{},svg);const t=el("text",{x:xs[i],y:BASE,"font-family":"Rubik","font-weight":900,"font-size":FS,fill:INK},g);t.textContent=c;return g});
+  const pulse=el("circle",{cx:IX,cy:SUN_Y,fill:"none",stroke:ORANGE,"stroke-width":4},svg);
+  const ring=el("circle",{cx:IX,cy:SUN_Y,r:50,fill:"none",stroke:ORANGE,"stroke-width":5},svg);
+  const sun=el("ellipse",{fill:ORANGE},svg);
+  // hop schedule: drop in, hop on each letter, leap to i
+  const T0=.9, HOP=.3;
+  const hits=chars.map((c,i)=>({t:T0+.25+i*HOP,x:xs[i]+w[i]/2,y:tops[i]-SUN_R}));
+  const start={t:T0,x:xs[0]-120,y:80};
+  const leap={t:hits[5].t+.12,dur:.7};
+  const land={t:leap.t+leap.dur};
+  function sunPos(t){
+    if(t<start.t)return null;
+    let a=start,b=hits[0];
+    for(let k=0;k<hits.length;k++){if(t>=hits[k].t){a=hits[k];b=hits[k+1]||null}}
+    if(b){const u=seg(t,a.t,b.t);const peak=Math.min(a.y,b.y)-(a===start?0:110);
+      if(a===start){return{x:lerp(a.x,b.x,u),y:lerp(a.y,b.y,eIn(u))}}
+      const y=(1-u)*(1-u)*a.y+2*(1-u)*u*peak+u*u*b.y;return{x:lerp(a.x,b.x,u),y}}
+    // after last hit: short pause then leap
+    const h=hits[5];
+    if(t<leap.t)return{x:h.x,y:h.y};
+    const u=eInOut(seg(t,leap.t,land.t)), c={x:(h.x+IX)/2+120,y:SUN_Y-260};
+    return{x:(1-u)**2*h.x+2*(1-u)*u*c.x+u*u*IX,y:(1-u)**2*h.y+2*(1-u)*u*c.y+u*u*SUN_Y};
+  }
   return function(t){
-    const h=eOut(seg(t,0,.7)); horizon.setAttribute("x1",800-halfW*h); horizon.setAttribute("x2",800+halfW*h);
-    horizon.setAttribute("opacity",1-seg(t,1.9,2.5));
-    letters.forEach((L,i)=>{const s=seg(t,.45+i*.07,1.05+i*.07);L.setAttribute("transform",`translate(0 ${(1-eOut(s))*(FS*1.05)})`)});
-    const s=seg(t,1.6,2.9), u=eInOut(s), p=bez(u);
-    sun.setAttribute("opacity",t<1.6?0:1);
-    sun.setAttribute("cx",p.x);sun.setAttribute("cy",p.y);
-    sun.setAttribute("r",30*(t<2.9?lerp(.55,1,u):1+.35*Math.sin(Math.PI*seg(t,2.9,3.3))));
-    trail.forEach((c,k)=>{const uu=eInOut(clamp(s-(k+1)*.045));const q=bez(uu);c.setAttribute("cx",q.x);c.setAttribute("cy",q.y);c.setAttribute("r",30*(1-(k+1)*.15));c.setAttribute("opacity",(t>1.6&&t<3.1)?(.22-k*.04)*(1-seg(t,2.8,3.1)):0)});
-    const pu=seg(t,2.9,3.9); pulse.setAttribute("r",30+110*eOut(pu)); pulse.setAttribute("opacity",t<2.9?0:.6*(1-pu));
-    ring.setAttribute("opacity",.4*eOut(seg(t,3.2,3.8)));
-    halo.setAttribute("r",160*eOut(seg(t,2.9,3.8)));
+    // letters pop in with spring
+    letters.forEach((g,i)=>{const s=seg(t,.05+i*.08,.6+i*.08),k=t<.05+i*.08?0:eBack(s);
+      const cx=xs[i]+w[i]/2;
+      // squash when the sun lands on it
+      const q=bump(t,hits[i].t,.2)+ (i===5?bump(t,leap.t-.12,.2)*.6:0);
+      const sx=k*(1+.08*q), sy=k*(1-.16*q);
+      g.setAttribute("transform",`translate(${cx} ${BASE}) scale(${sx} ${sy}) translate(${-cx} ${-BASE})`);
+      g.setAttribute("opacity",clamp(s*3))});
+    // stem grows while the sun leaps
+    const gs=eOut(seg(t,leap.t+.1,land.t+.05));
+    const top=lerp(STEM_BOT,STEM_TOP,gs), sq=bump(t,land.t,.22);
+    stem.setAttribute("y",top+14*sq);stem.setAttribute("height",Math.max(0,STEM_BOT-top-14*sq));
+    stem.setAttribute("opacity",gs>0?1:0);
+    // sun
+    const p=sunPos(t);
+    if(!p){sun.setAttribute("opacity",0)}else{
+      sun.setAttribute("opacity",1);
+      let rx=SUN_R,ry=SUN_R;
+      hits.forEach(h=>{const b=bump(t,h.t-.04,.14);rx*=1+.22*b;ry*=1-.25*b});
+      const lb=bump(t,land.t-.03,.24);rx*=1+.25*lb;ry*=1-.28*lb;
+      const inAir=t>leap.t&&t<land.t?Math.sin(Math.PI*seg(t,leap.t,land.t)):0;ry*=1+.12*inAir;rx*=1-.08*inAir;
+      sun.setAttribute("cx",p.x);sun.setAttribute("cy",p.y+(SUN_R-ry));sun.setAttribute("rx",rx);sun.setAttribute("ry",ry);
+    }
+    // landing effects
+    const pu=seg(t,land.t,land.t+1);
+    pulse.setAttribute("r",SUN_R+120*eOut(pu));pulse.setAttribute("opacity",t<land.t?0:.55*(1-pu));
+    ring.setAttribute("opacity",.4*eOut(seg(t,land.t+.25,land.t+.8)));
+    halo.setAttribute("r",170*eOut(seg(t,land.t,land.t+.9)));
+    const rs=seg(t,land.t,land.t+.55);
+    rayEls.forEach((L,k)=>{const a=k/12*Math.PI*2+.13, r0=SUN_R+20+90*eOut(rs), r1=r0+lerp(60,10,rs);
+      L.setAttribute("x1",IX+Math.cos(a)*r0);L.setAttribute("y1",SUN_Y+Math.sin(a)*r0);
+      L.setAttribute("x2",IX+Math.cos(a)*r1);L.setAttribute("y2",SUN_Y+Math.sin(a)*r1);
+      L.setAttribute("opacity",t<land.t?0:(1-rs)*.8)});
   };
 }
 
@@ -116,34 +164,62 @@ function buildZ(svg){
 function buildH(svg){
   svg.innerHTML="";
   el("rect",{width:1600,height:900,fill:"#F4EFE6"},svg);
-  const COL="#5A3E2B", FS=180, BASE=520;
+  const COL="#5A3E2B", GREEN="#1F8A70", FS=180, BASE=520;
   const chars=[..."heirloom"], w=measure(`700 ${FS}px Fraunces`,chars), total=w.reduce((a,b)=>a+b,0);
   const MARK_S=1.6, gap=70, markW=160*MARK_S, groupW=markW+gap+total, gx=800-groupW/2;
-  const finalC={x:gx+markW/2,y:450}, startC={x:800,y:450};
+  const finalC={x:gx+markW/2,y:450}, startC={x:800,y:450}, S0=2.3;
+  const defs=el("defs",{},svg);
+  const wipe=el("linearGradient",{id:"hWipe",gradientUnits:"userSpaceOnUse",x1:0,x2:1600,y1:0,y2:0},defs);
+  const w0=el("stop",{offset:0,"stop-color":"#fff"},wipe), w1=el("stop",{offset:0,"stop-color":"#000"},wipe);
+  const mask=el("mask",{id:"hMask",maskUnits:"userSpaceOnUse",x:0,y:0,width:1600,height:900},defs);
+  el("rect",{width:1600,height:900,fill:"url(#hWipe)"},mask);
+  const shine=el("linearGradient",{id:"hShine",gradientUnits:"userSpaceOnUse",x1:0,x2:240,y1:0,y2:-60},defs);
+  el("stop",{offset:0,"stop-color":"#FFE7B8","stop-opacity":0},shine);el("stop",{offset:.5,"stop-color":"#FFE7B8","stop-opacity":.85},shine);el("stop",{offset:1,"stop-color":"#FFE7B8","stop-opacity":0},shine);
+  const clip=el("clipPath",{id:"hText"},defs);
+  // particles
+  const R=rng(7), parts=[...Array(36)].map(()=>{const a=R()*Math.PI*2,d=380+R()*420;return{x:800+Math.cos(a)*d*1.4,y:450+Math.sin(a)*d*.8,r:2+R()*4,delay:R()*.35}});
+  const pEls=parts.map(p=>el("circle",{r:p.r,fill:GREEN},svg));
+  const ghost=el("ellipse",{fill:"none",stroke:COL,"stroke-width":3},svg);
   const mark=el("g",{},svg);
-  const rings=[{rx:34,ry:32,cx:102,cy:100},{rx:55,ry:51,cx:99,cy:102},{rx:76,ry:72,cx:96,cy:104}].map(r=>{
-    const e=el("ellipse",{cx:r.cx,cy:r.cy,rx:r.rx,ry:r.ry,fill:"none",stroke:COL,"stroke-width":7,"stroke-linecap":"round"},mark);
-    const L=e.getTotalLength?e.getTotalLength():2*Math.PI*Math.sqrt((r.rx*r.rx+r.ry*r.ry)/2);
-    e.setAttribute("stroke-dasharray",L);return {e,L,r};
-  });
-  const seed=el("circle",{cx:106,cy:98,r:12,fill:"#1F8A70"},mark);
-  let x=gx+markW+gap; const letters=chars.map((c,i)=>{const t=el("text",{x:x,y:BASE,"font-family":"Fraunces","font-weight":700,"font-size":FS,fill:COL},svg);t.textContent=c;x+=w[i];return t});
+  const rings=[{rx:34,ry:32,cx:102,cy:100},{rx:55,ry:51,cx:99,cy:102},{rx:76,ry:72,cx:96,cy:104}].map(r=>
+    ({e:el("ellipse",{cx:r.cx,cy:r.cy,rx:r.rx,ry:r.ry,fill:"none",stroke:COL,"stroke-width":7},mark),r}));
+  const seed=el("circle",{cx:106,cy:98,r:12,fill:GREEN},mark);
+  const txt=el("g",{mask:"url(#hMask)"},svg);
+  let x=gx+markW+gap; const xs=[];
+  chars.forEach((c,i)=>{xs.push(x);const t=el("text",{x,y:BASE,"font-family":"Fraunces","font-weight":700,"font-size":FS,fill:COL},txt);t.textContent=c;
+    const ct=el("text",{x,y:BASE,"font-family":"Fraunces","font-weight":700,"font-size":FS},clip);ct.textContent=c;x+=w[i]});
+  const sweep=el("rect",{x:0,y:BASE-FS,width:240,height:FS*1.3,fill:"url(#hShine)","clip-path":"url(#hText)"},svg);
+  const textX0=gx+markW+gap, textX1=textX0+total;
   return function(t){
-    const m=eInOut(seg(t,2.6,3.4));
-    const cx=lerp(startC.x,finalC.x,m), cy=lerp(startC.y,finalC.y,m), sc=lerp(2.3,MARK_S,m);
+    // particles converge
+    parts.forEach((p,k)=>{const s=seg(t,p.delay,p.delay+.8),u=eIn(s);
+      pEls[k].setAttribute("cx",lerp(p.x,startC.x+6*S0*0,u));pEls[k].setAttribute("cy",lerp(p.y,startC.y,u));
+      pEls[k].setAttribute("opacity",t<p.delay?0:(s<1?clamp(s*4)*.8:0))});
+    const m=eInOut(seg(t,2.8,3.5));
+    const cx=lerp(startC.x,finalC.x,m), cy=lerp(startC.y,finalC.y,m), sc=lerp(S0,MARK_S,m);
     mark.setAttribute("transform",`translate(${cx} ${cy}) scale(${sc}) translate(-100 -100)`);
-    const sp=seg(t,.2,.65); seed.setAttribute("transform",`translate(106 98) scale(${t<.2?0:eBack(sp)}) translate(-106 -98)`);
-    rings.forEach((R,i)=>{const s=seg(t,.6+i*.45,1.6+i*.45), k=eOut(s);
-      R.e.setAttribute("stroke-dashoffset",R.L*(1-k));
-      R.e.setAttribute("transform",`translate(${R.r.cx} ${R.r.cy}) scale(${lerp(.35,1,k)}) translate(${-R.r.cx} ${-R.r.cy})`);
-      R.e.setAttribute("opacity",t<.6+i*.45?0:1)});
-    const bump=seg(t,3.9,4.5); seed.setAttribute("r",12+3*Math.sin(Math.PI*bump));
-    letters.forEach((L,i)=>{const s=eOut(seg(t,3.3+i*.07,3.95+i*.07));L.setAttribute("opacity",s);L.setAttribute("transform",`translate(0 ${(1-s)*36})`)});
+    const sp=seg(t,1.0,1.35);
+    seed.setAttribute("transform",`translate(106 98) scale(${t<1.0?0:eBack(sp)}) translate(-106 -98)`);
+    // ripples: overshoot then settle
+    rings.forEach((R,i)=>{const st=1.1+i*.22, s=seg(t,st,st+1.1);
+      const k=t<st?0:eElastic(s*.9+.1*s);
+      R.e.setAttribute("transform",`translate(${R.r.cx} ${R.r.cy}) scale(${Math.max(.001,k)}) translate(${-R.r.cx} ${-R.r.cy})`);
+      R.e.setAttribute("opacity",t<st?0:clamp(s*5))});
+    // ghost ripple drifting away
+    const gr=seg(t,1.25,2.9);
+    ghost.setAttribute("cx",startC.x-4*S0);ghost.setAttribute("cy",startC.y+4*S0);
+    ghost.setAttribute("rx",S0*(80+170*eOut(gr)));ghost.setAttribute("ry",S0*(76+160*eOut(gr)));
+    ghost.setAttribute("opacity",t<1.25?0:.35*(1-gr));
+    // text wipe + shine
+    const wp=eInOut(seg(t,3.3,4.2)), edge=lerp(textX0-40,textX1+40,wp);
+    w0.setAttribute("offset",clamp((edge-30)/1600));w1.setAttribute("offset",clamp((edge+30)/1600));
+    const sh=seg(t,4.25,5.1);
+    sweep.setAttribute("x",lerp(textX0-260,textX1+20,eInOut(sh)));sweep.setAttribute("opacity",t<4.25||t>5.1?0:1);
   };
 }
 
 /* ---------- playback ---------- */
-const DUR=5, capture=location.search.includes("capture"), reduce=capture||matchMedia("(prefers-reduced-motion: reduce)").matches;
+const capture=location.search.includes("capture"), reduce=capture||matchMedia("(prefers-reduced-motion: reduce)").matches;
 function player(id,build){
   const svg=document.getElementById("svg"+id), scrub=document.getElementById("scrub"+id), out=document.getElementById("time"+id), btn=document.getElementById("play"+id);
   const render=build(svg); let start=null, raf=0;
@@ -156,7 +232,7 @@ function player(id,build){
   if(reduce)show(DUR);else{show(0);
     const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();io.disconnect()}},{threshold:.5});io.observe(svg)}
 }
-(document.fonts?Promise.all([document.fonts.load("900 190px Rubik"),document.fonts.load("700 180px Fraunces")]).catch(()=>{}):Promise.resolve()).then(()=>{
+(document.fonts?Promise.all([document.fonts.load("900 150px Rubik"),document.fonts.load("700 180px Fraunces")]).catch(()=>{}):Promise.resolve()).then(()=>{
   player("Z",buildZ);player("H",buildH);window.introReady=true;
 });
 </script>
