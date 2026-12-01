@@ -13,12 +13,15 @@ h1{font-size:clamp(1.9rem,4.6vw,2.8rem)}
 p{margin:0}
 .kicker{font-family:var(--f-display);font-style:italic;color:var(--seed)}
 .lead{max-width:40em;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem}
-.card{background:#FBF8F2;border:1px solid var(--line);border-radius:18px;padding:1rem;display:grid;gap:.8rem;align-content:start;min-width:0}
-.card.current{border-style:dashed}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem 1.5rem}
+.card{display:grid;gap:.4rem;align-content:start;min-width:0;text-align:center}
+.card svg{width:100%;height:auto;display:block;margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card.current svg{opacity:.55}
 .poses{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .poses svg{width:100%;height:auto;background:var(--paper-2);border-radius:12px;display:block}
-.card h2{font-size:1.35rem;display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap}
+.card h2{font-size:1.3rem;display:flex;gap:.5rem;align-items:baseline;justify-content:center;flex-wrap:wrap}
 .card h2 small{font-family:var(--f-display);font-weight:700;color:var(--muted);font-size:.85rem}
 .tags{display:flex;gap:.35rem;flex-wrap:wrap}
 .tags span{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:.05rem .6rem;color:var(--walnut)}
@@ -38,26 +41,14 @@ td:first-child{font-weight:700;color:var(--walnut);white-space:nowrap}
 <filter id="boil"><feTurbulence id="boilN" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
 <clipPath id="nbCap"><path d="M42 112 Q42 62 100 60 Q158 62 158 112 Q100 124 42 112Z"/></clipPath>
 </defs></svg>
-<div class="wrap">
-<header style="display:grid;gap:.6rem">
+<div class="wrap" style="gap:3.5rem">
+<header style="display:grid;gap:.6rem;text-align:center;justify-items:center">
   <p class="kicker">Nobby · casting</p>
   <h1>小诺的五个新造型</h1>
-  <p class="lead">现在的小诺可爱，主要因为圆头大眼、腮红和白色圆手。下面五个版本都去掉了腮红，改了眼睛和身形，并加了有性格的道具，往成熟、酷、有气场的方向走。每个版本两个动作，线条会像手绘动画一样轻轻抖动。配色和墨线风格都没变，换哪一个都能直接放进现在的开场动画和品牌页。</p>
+  <p class="lead">更简洁的版本：统一线宽、纯色平涂，没有排线和装饰细节，每个角色只留一个标志性道具。</p>
 </header>
 <div class="cards" id="cards"></div>
-<section style="display:grid;gap:1rem">
-  <h2>放在一起比</h2>
-  <div class="tablewrap"><table>
-    <tr><th>版本</th><th>可爱</th><th>酷 / 气场</th><th>贴合「名门」</th><th>适合的游戏</th></tr>
-    <tr><td>现在的小诺</td><td class="dots">●●●●●</td><td class="dots">●○○○○</td><td class="dots">●●●○○</td><td>休闲、治愈</td></tr>
-    <tr><td>绅士</td><td class="dots">●○○○○</td><td class="dots">●●●○○</td><td class="dots">●●●●●</td><td>叙事、解谜、策略</td></tr>
-    <tr><td>守卫</td><td class="dots">●●○○○</td><td class="dots">●●●●○</td><td class="dots">●●●○○</td><td>动作、冒险、RPG</td></tr>
-    <tr><td>极简</td><td class="dots">●●○○○</td><td class="dots">●●●○○</td><td class="dots">●●○○○</td><td>任何类型，最像大公司的品牌角色</td></tr>
-    <tr><td>冷少年</td><td class="dots">●○○○○</td><td class="dots">●●●●●</td><td class="dots">●●○○○</td><td>动作、竞技、潮流</td></tr>
-    <tr><td>长老</td><td class="dots">●●○○○</td><td class="dots">●●○○○</td><td class="dots">●●●●○</td><td>奇幻、养成、剧情</td></tr>
-  </table></div>
-  <div class="note"><h3>我的建议</h3><p>想保留「名门」的味道，选<b>绅士</b>：单片眼镜、手杖、窄领带，一看就是名门子弟，又不幼稚。想更有游戏感，选<b>守卫</b>：头盔上的观察缝、刻着年轮的盾，适合动作和冒险。也可以组合：平时用绅士当品牌形象，游戏里用守卫当主角。</p></div>
-</section>
+<p class="lead" style="text-align:center;margin:0 auto">建议：保留名门味道选<b>绅士</b>，想要游戏感选<b>守卫</b>。</p>
 </div>
 <script>
 const INK="#2A1D14";
@@ -101,9 +92,9 @@ function nobbyHD(o={}){
 
 /* Five alternative Nobby designs, hand-drawn ink style. Each function returns SVG markup in a 200×260 box (feet at y≈240). */
 const NV={INK:"#2A1D14",WOOD:"#C99B6D",WOODHI:"#DDB88F",CAP:"#5A3E2B",HATCH:"#7A5A44",GREEN:"#1F8A70",GOLD:"#C9A44C",PAPER:"#FBF6EC"};
-const nvHatch=(clip,x0,x1,y0,y1)=>{let s="";for(let x=x0-80;x<x1;x+=13){s+=`<path d="M${x} ${y1} L${x+60} ${y0}"/><path d="M${x+60} ${y1} L${x} ${y0}"/>`}return `<g clip-path="url(#${clip})" stroke="${NV.HATCH}" stroke-width="2.4">${s}</g>`};
-const nvShape=(d,fill,{w=4.5,dx=4,dy=3,extra=""}={})=>`<path d="${d}" fill="${fill}" transform="translate(${dx} ${dy})"/>${extra}<path d="${d}" fill="none" stroke="${NV.INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
-const nvLine=(d,w=4.5,c=NV.INK)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const nvHatch=(clip,x0,x1,y0,y1)=>{if(NV.clean)return "";let s="";for(let x=x0-80;x<x1;x+=13){s+=`<path d="M${x} ${y1} L${x+60} ${y0}"/><path d="M${x+60} ${y1} L${x} ${y0}"/>`}return `<g clip-path="url(#${clip})" stroke="${NV.HATCH}" stroke-width="2.4">${s}</g>`};
+const nvShape=(d,fill,{w=4.5,dx=4,dy=3,extra=""}={})=>NV.clean?`<path d="${d}" fill="${fill}" stroke="${NV.INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`:`<path d="${d}" fill="${fill}" transform="translate(${dx} ${dy})"/>${extra}<path d="${d}" fill="none" stroke="${NV.INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const nvLine=(d,w=4.5,c=NV.INK)=>(NV.clean&&(w<3||c===NV.WOODHI))?"":`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 /* 1. Gentleman — tall, slim, half-lidded eyes, monocle, cane, narrow green tie */
 function nvGentleman(pose=0,id="g"){
@@ -202,21 +193,19 @@ function nvElder(pose=0,id="e"){
   ${nvLine("M100 75 q-6 -8 -2 -16",5)}`;
 }
 
+NV.clean=true;
 const V=[
- {f:null,name:"现在的小诺",en:"Nobby",tags:["圆头大眼","腮红","白色圆手"],what:"作为对照放在这里。",fit:"休闲、治愈、表情包"},
- {f:nvGentleman,name:"绅士",en:"Sir Nobby",tags:["半睁眼","单片眼镜","手杖","窄领带"],what:"身形拉长，眼睛半睁、眉毛微挑，帽子当礼帽戴。第二个动作是脱帽致意。",fit:"最贴「名门望族」，适合叙事、解谜、策略类"},
- {f:nvGuardian,name:"守卫",en:"Guardian",tags:["头盔","观察缝","年轮盾","木剑"],what:"帽子变成头盔，脸藏在一道观察缝后面，只露两道亮光。盾上刻着 Noble 的年轮。第二个动作是举剑。",fit:"最有游戏感，适合动作、冒险、RPG"},
- {f:nvMono,name:"极简",en:"Mono",tags:["纯几何","无描边","两笔五官"],what:"只剩椭圆、半圆、一根柄，脸只有两笔，没有手脚的细节。第二个动作是歪头眯眼。",fit:"最像大公司的品牌角色，缩到很小也认得出"},
- {f:nvCool,name:"冷少年",en:"Cool Nobby",tags:["帽檐压眼","手插口袋","长围巾"],what:"帽子压得很低，看不见眼睛，双手插兜，绿围巾飘在一边，站姿有点懒。第二个动作是抬了抬帽檐。",fit:"最酷，适合动作、竞技、潮流风"},
- {f:nvElder,name:"长老",en:"Elder Nobby",tags:["旧帽子","圆眼镜","苔藓胡子","树枝拐杖"],what:"家族里最年长的那颗橡果：帽子有裂纹，戴圆眼镜，留着苔藓胡子，拄着长出叶子的树枝。第二个动作是举杖。",fit:"有故事感，适合奇幻、养成、剧情类"}
+ {f:null,name:"现在的小诺",en:"Nobby",tags:["圆头大眼","腮红","白色圆手"],what:"作为对照放在这里。",fit:"休闲、治愈、表情包",short:"对照：圆头大眼、腮红、白色圆手。"},
+ {f:nvGentleman,name:"绅士",en:"Sir Nobby",tags:["半睁眼","单片眼镜","手杖","窄领带"],what:"身形拉长，眼睛半睁、眉毛微挑，帽子当礼帽戴。第二个动作是脱帽致意。",fit:"最贴「名门望族」，适合叙事、解谜、策略类",short:"单片眼镜、手杖、窄领带，最贴「名门」。"},
+ {f:nvGuardian,name:"守卫",en:"Guardian",tags:["头盔","观察缝","年轮盾","木剑"],what:"帽子变成头盔，脸藏在一道观察缝后面，只露两道亮光。盾上刻着 Noble 的年轮。第二个动作是举剑。",fit:"最有游戏感，适合动作、冒险、RPG",short:"头盔加年轮盾，最有游戏感。"},
+ {f:nvMono,name:"极简",en:"Mono",tags:["纯几何","无描边","两笔五官"],what:"只剩椭圆、半圆、一根柄，脸只有两笔，没有手脚的细节。第二个动作是歪头眯眼。",fit:"最像大公司的品牌角色，缩到很小也认得出",short:"只剩几何形和两笔五官，最像品牌角色。"},
+ {f:nvCool,name:"冷少年",en:"Cool Nobby",tags:["帽檐压眼","手插口袋","长围巾"],what:"帽子压得很低，看不见眼睛，双手插兜，绿围巾飘在一边，站姿有点懒。第二个动作是抬了抬帽檐。",fit:"最酷，适合动作、竞技、潮流风",short:"帽檐压眼、双手插兜，最酷。"},
+ {f:nvElder,name:"长老",en:"Elder Nobby",tags:["旧帽子","圆眼镜","苔藓胡子","树枝拐杖"],what:"家族里最年长的那颗橡果：帽子有裂纹，戴圆眼镜，留着苔藓胡子，拄着长出叶子的树枝。第二个动作是举杖。",fit:"有故事感，适合奇幻、养成、剧情类",short:"圆眼镜、苔藓胡子、树枝拐杖，有故事感。"}
 ];
 const cards=document.getElementById("cards");
 cards.innerHTML=V.map((v,i)=>{
-  const poses=v.f?[v.f(0,"a"+i),v.f(1,"b"+i)]:[nobbyHD({}),nobbyHD({arms:"chest",eyes:"closed",lean:14})];
-  const vb=v.f?"0 40 200 220":"0 20 200 220";
-  return `<article class="card${v.f?"":" current"}"><div class="poses">${poses.map(p=>`<svg viewBox="${vb}" role="img" aria-label="${v.name}"><g filter="url(#boil)">${p}</g></svg>`).join("")}</div>
-  <h2>${v.name}<small>${v.en}</small></h2><div class="tags">${v.tags.map(t=>`<span>${t}</span>`).join("")}</div>
-  <dl><div><dt>改了什么</dt><dd>${v.what}</dd></div><div><dt>适合</dt><dd>${v.fit}</dd></div></dl></article>`}).join("");
-// boil: re-seed the line wobble 8 times a second
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const n=document.getElementById("boilN");let k=0;setInterval(()=>n.setAttribute("seed",1+(k++%5)),125)}
+  const pose=v.f?v.f(0,"a"+i):nobbyHD({});
+  const vb=v.f?"10 50 180 205":"10 25 180 205";
+  return `<article class="card${v.f?"":" current"}"><svg viewBox="${vb}" role="img" aria-label="${v.name}">${pose}</svg>
+  <h2>${v.name}<small>${v.en}</small></h2><p>${v.short}</p></article>`}).join("");
 </script>

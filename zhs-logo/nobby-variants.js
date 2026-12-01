@@ -1,8 +1,8 @@
 /* Five alternative Nobby designs, hand-drawn ink style. Each function returns SVG markup in a 200×260 box (feet at y≈240). */
 const NV={INK:"#2A1D14",WOOD:"#C99B6D",WOODHI:"#DDB88F",CAP:"#5A3E2B",HATCH:"#7A5A44",GREEN:"#1F8A70",GOLD:"#C9A44C",PAPER:"#FBF6EC"};
-const nvHatch=(clip,x0,x1,y0,y1)=>{let s="";for(let x=x0-80;x<x1;x+=13){s+=`<path d="M${x} ${y1} L${x+60} ${y0}"/><path d="M${x+60} ${y1} L${x} ${y0}"/>`}return `<g clip-path="url(#${clip})" stroke="${NV.HATCH}" stroke-width="2.4">${s}</g>`};
-const nvShape=(d,fill,{w=4.5,dx=4,dy=3,extra=""}={})=>`<path d="${d}" fill="${fill}" transform="translate(${dx} ${dy})"/>${extra}<path d="${d}" fill="none" stroke="${NV.INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
-const nvLine=(d,w=4.5,c=NV.INK)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const nvHatch=(clip,x0,x1,y0,y1)=>{if(NV.clean)return "";let s="";for(let x=x0-80;x<x1;x+=13){s+=`<path d="M${x} ${y1} L${x+60} ${y0}"/><path d="M${x+60} ${y1} L${x} ${y0}"/>`}return `<g clip-path="url(#${clip})" stroke="${NV.HATCH}" stroke-width="2.4">${s}</g>`};
+const nvShape=(d,fill,{w=4.5,dx=4,dy=3,extra=""}={})=>NV.clean?`<path d="${d}" fill="${fill}" stroke="${NV.INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`:`<path d="${d}" fill="${fill}" transform="translate(${dx} ${dy})"/>${extra}<path d="${d}" fill="none" stroke="${NV.INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const nvLine=(d,w=4.5,c=NV.INK)=>(NV.clean&&(w<3||c===NV.WOODHI))?"":`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 /* 1. Gentleman — tall, slim, half-lidded eyes, monocle, cane, narrow green tie */
 function nvGentleman(pose=0,id="g"){
