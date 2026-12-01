@@ -1,0 +1,115 @@
+<title>小诺简化版</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500&display=swap">
+<style>
+/* Layout: one row per simplification level, the current Nobby first for reference; each row = name + one line, then four poses. */
+:root{--paper:#F4EFE6;--tile:#EBE2D3;--walnut:#5A3E2B;--ink:#2A1D14;--seed:#1F8A70;--muted:#7A6654;--line:#DCCFBB;
+  --f-display:"Fraunces","Noto Serif SC",Georgia,serif;--f-head:"Noto Serif SC",Georgia,serif;--f-body:"Noto Sans SC",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);line-height:1.7;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem 4rem}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:3rem}
+h1,h2{margin:0;font-family:var(--f-head);color:var(--walnut);line-height:1.25}
+h1{font-size:clamp(1.8rem,4.4vw,2.6rem)}
+h2{font-size:1.25rem;display:flex;gap:.6rem;align-items:baseline}
+h2 small{font-family:var(--f-display);color:var(--seed);font-size:.95rem}
+p{margin:0}
+.muted{color:var(--muted)}
+.row{display:grid;gap:.8rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.poses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.poses svg{width:100%;height:auto;background:var(--tile);border-radius:14px;display:block}
+.row.ref .poses svg{opacity:.6}
+@media (max-width:640px){.poses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="nbCap"><path d="M42 112 Q42 62 100 60 Q158 62 158 112 Q100 124 42 112Z"/></clipPath></defs></svg>
+<div class="wrap">
+<header style="display:grid;gap:.5rem">
+  <h1>小诺简化版</h1>
+  <p class="muted">造型和比例不变，只做减法。从上到下越来越简洁，每一档都是待机、开心、行礼、眯眼笑四个动作。</p>
+</header>
+<div id="rows" style="display:grid;gap:2.2rem"></div>
+</div>
+<script>
+const INK="#2A1D14";
+function nobbyHD(o={}){
+  const C={wood:"#D6A46B",woodHi:"#E8C08C",cap:"#5A3E2B",hatch:"#7A5A44",green:"#1F8A70",cheek:"#E9997E"};
+  const sh={L:[58,150],R:[142,150]};
+  const hands={down:[[38,182],[162,182]],carry:[[74,34],[126,34]],up:[[26,96],[174,96]],reach:[[40,182],[186,196]],pour:[[40,182],[178,150]],chest:[[40,182],[110,170]]}[o.arms||"down"];
+  const arm=(s,h,dir)=>`<path d="M${s[0]} ${s[1]} Q${(s[0]+h[0])/2+dir*14} ${(s[1]+h[1])/2+10} ${h[0]} ${h[1]}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="${h[0]}" cy="${h[1]}" r="10" fill="#FFFDF6" stroke="${INK}" stroke-width="4"/>`;
+  const p=o.walk??null, f1=p==null?0:Math.sin(p*2*Math.PI), lift1=p==null?0:Math.max(0,Math.sin(p*2*Math.PI))*8, lift2=p==null?0:Math.max(0,-Math.sin(p*2*Math.PI))*8;
+  const feet=`<path d="M92 204 L${88+f1*9} ${212-lift1} M108 204 L${112-f1*9} ${212-lift2}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="${84+f1*9}" cy="${216-lift1}" rx="12" ry="6" fill="${INK}"/><ellipse cx="${116-f1*9}" cy="${216-lift2}" rx="12" ry="6" fill="${INK}"/>`;
+  const body="M100 208 C70 200 54 172 54 140 C54 116 72 102 100 102 C128 102 146 116 146 140 C146 172 130 200 100 208Z";
+  const capD="M42 112 Q42 62 100 60 Q158 62 158 112 Q100 124 42 112Z";
+  const eyes={open:`<ellipse cx="86" cy="140" rx="7" ry="9" fill="${INK}"/><ellipse cx="114" cy="140" rx="7" ry="9" fill="${INK}"/><circle cx="88.5" cy="136" r="2.6" fill="#fff"/><circle cx="116.5" cy="136" r="2.6" fill="#fff"/>`,
+    look:`<ellipse cx="90" cy="138" rx="7" ry="9" fill="${INK}"/><ellipse cx="118" cy="138" rx="7" ry="9" fill="${INK}"/><circle cx="92.5" cy="134" r="2.6" fill="#fff"/><circle cx="120.5" cy="134" r="2.6" fill="#fff"/>`,
+    happy:`<path d="M79 143 q7 -10 14 0 M107 143 q7 -10 14 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`,
+    closed:`<path d="M79 141 q7 6 14 0 M107 141 q7 6 14 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`}[o.eyes||"open"];
+  const mouth={smile:`<path d="M93 157 q7 7 14 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
+    open:`<path d="M90 153 q10 16 20 0z" fill="${INK}"/><path d="M95 160 q5 4 10 0" fill="${C.cheek}"/>`,
+    o:`<ellipse cx="100" cy="158" rx="5" ry="6" fill="${INK}"/>`}[o.mouth||"smile"];
+  const hatch=[...Array(9)].map((_,k)=>`<path d="M${46+k*14} 62 l18 52"/><path d="M${154-k*14} 62 l-18 52"/>`).join("");
+  const sq=o.squash||0, sy=1-.14*sq, sx=1+.1*sq;
+  return `<g transform="translate(100 214) rotate(${o.lean||0}) scale(${sx} ${sy}) translate(-100 -214)">
+   ${feet}
+   ${arm(sh.L,hands[0],-1)}
+   <path d="${body}" fill="${C.wood}" transform="translate(4 3)"/>
+   <path d="M70 168 C64 150 66 128 80 116" fill="none" stroke="${C.woodHi}" stroke-width="7" stroke-linecap="round" transform="translate(4 3)"/>
+   <path d="${body}" fill="none" stroke="${INK}" stroke-width="4.5"/>
+   <g stroke="${INK}" stroke-width="1.8" opacity=".55"><path d="M128 178 l10 -10 M122 188 l12 -12 M116 196 l12 -12"/></g>
+   <circle cx="77" cy="154" r="7" fill="${C.cheek}" opacity=".75"/><circle cx="123" cy="154" r="7" fill="${C.cheek}" opacity=".75"/>
+   ${eyes}${mouth}
+   <g transform="translate(100 184)"><path d="M0 0 L-17 -9 L-17 9Z M0 0 L17 -9 L17 9Z" fill="${C.green}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><circle r="5" fill="${C.green}" stroke="${INK}" stroke-width="3"/></g>
+   <path d="${capD}" fill="${C.cap}" transform="translate(3 2)"/>
+   <g clip-path="url(#nbCap)" stroke="${C.hatch}" stroke-width="2.6">${hatch}</g>
+   <path d="${capD}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+   <path d="M100 61 q2 -12 8 -18" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
+   <g transform="rotate(${o.leaf||0} 107 44)"><path d="M107 44 q6 -24 30 -26 q-4 24 -30 26z" fill="${C.green}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M109 42 q10 -10 22 -20" stroke="${INK}" stroke-width="2" fill="none"/></g>
+   ${arm(sh.R,hands[1],1)}
+  </g>`;
+}
+
+/* Nobby, simplified. Same proportions as the current Nobby; level 1–3 removes detail step by step.
+   opts: arms ("down" | "up" | "chest"), eyes ("open" | "happy" | "closed"), mouth ("smile" | "open"), leaf (deg), lean (deg) */
+function nobbyClean(level=1,o={}){
+  const INK="#2A1D14",WOOD="#D6A46B",CAP="#5A3E2B",GREEN="#1F8A70",CHEEK="#EBA58E";
+  const lw=level===1?4.5:level===2?4:0;
+  const stroke=lw?`stroke="${INK}" stroke-width="${lw}" stroke-linejoin="round" stroke-linecap="round"`:"";
+  const body="M100 208 C70 200 54 172 54 140 C54 116 72 102 100 102 C128 102 146 116 146 140 C146 172 130 200 100 208Z";
+  const cap=level===3?"M44 114 A56 52 0 0 1 156 114Z":"M42 112 Q42 62 100 60 Q158 62 158 112 Q100 124 42 112Z";
+  const hands={down:[[38,182],[162,182]],up:[[28,98],[172,98]],chest:[[38,182],[110,170]]}[o.arms||"down"];
+  const handR=level===1?10:level===2?7:0;
+  const arm=(sx,sy,h,dir)=>level===3?"":`<path d="M${sx} ${sy} Q${(sx+h[0])/2+dir*14} ${(sy+h[1])/2+10} ${h[0]} ${h[1]}" fill="none" stroke="${INK}" stroke-width="${lw}" stroke-linecap="round"/>`+
+    (handR?`<circle cx="${h[0]}" cy="${h[1]}" r="${handR}" fill="${level===1?"#FFFDF6":INK}" ${level===1?stroke:""}/>`:"");
+  const ey=level===3?144:140;
+  const eyes={
+    open: level===1?`<ellipse cx="86" cy="${ey}" rx="7" ry="9" fill="${INK}"/><ellipse cx="114" cy="${ey}" rx="7" ry="9" fill="${INK}"/><circle cx="88.5" cy="${ey-4}" r="2.4" fill="#fff"/><circle cx="116.5" cy="${ey-4}" r="2.4" fill="#fff"/>`
+          : level===2?`<ellipse cx="86" cy="${ey}" rx="5.5" ry="7.5" fill="${INK}"/><ellipse cx="114" cy="${ey}" rx="5.5" ry="7.5" fill="${INK}"/>`
+          : `<circle cx="86" cy="${ey}" r="5" fill="${INK}"/><circle cx="114" cy="${ey}" r="5" fill="${INK}"/>`,
+    happy:`<path d="M80 ${ey+3} q6 -9 12 0 M108 ${ey+3} q6 -9 12 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
+    closed:`<path d="M80 ${ey} q6 5 12 0 M108 ${ey} q6 5 12 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`}[o.eyes||"open"];
+  const mouth=level===3?"":{smile:`<path d="M94 157 q6 6 12 0" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`,
+    open:`<path d="M92 154 q8 13 16 0z" fill="${INK}"/>`}[o.mouth||"smile"];
+  const cheeks=level===1?`<circle cx="77" cy="153" r="7" fill="${CHEEK}" opacity=".7"/><circle cx="123" cy="153" r="7" fill="${CHEEK}" opacity=".7"/>`:"";
+  const tie=level===3?`<rect x="92" y="180" width="16" height="6" rx="1" fill="${GREEN}"/>`
+    :`<g transform="translate(100 184)"><path d="M0 0 L-15 -8 L-15 8Z M0 0 L15 -8 L15 8Z" fill="${GREEN}" ${level===1?`stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"`:""}/>${level===1?`<circle r="4.5" fill="${GREEN}" stroke="${INK}" stroke-width="3"/>`:""}</g>`;
+  const feet=level===3?"":`<path d="M92 204 L88 212 M108 204 L112 212" stroke="${INK}" stroke-width="${lw}" stroke-linecap="round"/><ellipse cx="84" cy="216" rx="${level===1?12:10}" ry="${level===1?6:5}" fill="${INK}"/><ellipse cx="116" cy="216" rx="${level===1?12:10}" ry="${level===1?6:5}" fill="${INK}"/>`;
+  const stem=level===3?`<rect x="97" y="40" width="6" height="22" fill="${CAP}"/>`:`<path d="M100 61 q2 -12 8 -18" fill="none" stroke="${INK}" stroke-width="${lw+1}" stroke-linecap="round"/>`;
+  const leaf=level===3?"":`<g transform="rotate(${o.leaf||0} 107 44)"><path d="M107 44 q6 -24 30 -26 q-4 24 -30 26z" fill="${GREEN}" ${level===1?`stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"`:""}/></g>`;
+  return `<g transform="translate(100 216) rotate(${o.lean||0}) translate(-100 -216)">
+   ${feet}${arm(58,150,hands[0],-1)}
+   <path d="${body}" fill="${WOOD}" ${stroke}/>
+   ${cheeks}${eyes}${mouth}${tie}
+   ${stem}${leaf}<path d="${cap}" fill="${CAP}" ${stroke}/>
+   ${arm(142,150,hands[1],1)}</g>`;
+}
+
+const P=[{},{arms:"up",eyes:"happy",mouth:"open",leaf:-20},{arms:"chest",eyes:"closed",lean:14},{eyes:"happy"}];
+const R=[
+ {ref:true,name:"现在",tag:"对照",line:"帽子排线、身体高光、套色错位、腮红、白色圆手。",draw:o=>nobbyHD(o)},
+ {name:"简化一",tag:"Clean",line:"去掉帽子排线、身体高光、套色错位和侧面阴影线。保留大眼睛的高光、腮红和白色圆手，可爱感基本不变。",draw:o=>nobbyClean(1,o)},
+ {name:"简化二",tag:"Simple",line:"再去掉腮红和眼睛高光，手变成小黑点，领结去掉描边，线条细一点。更像图标，干净利落。",draw:o=>nobbyClean(2,o)},
+ {name:"简化三",tag:"Icon",line:"只剩形状：不描边、没有手脚和叶子，眼睛是两个圆点，领结是一条绿。适合做头像和很小的图标。",draw:o=>nobbyClean(3,o)}
+];
+document.getElementById("rows").innerHTML=R.map(r=>`<section class="row${r.ref?" ref":""}"><h2>${r.name}<small>${r.tag}</small></h2><p class="muted">${r.line}</p>
+<div class="poses">${P.map(o=>`<svg viewBox="10 20 180 212" role="img" aria-label="${r.name}小诺">${r.draw(o)}</svg>`).join("")}</div></section>`).join("");
+</script>
